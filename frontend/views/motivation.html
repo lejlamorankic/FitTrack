@@ -1,0 +1,348 @@
+<!-- MOTIVATION PAGE -->
+
+<h1 class="mt-4">Motivation</h1>
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">
+        Daily Fitness Motivation
+    </li>
+</ol>
+
+<div id="motivationMessage"></div>
+
+<div class="alert alert-info">
+    <i class="fas fa-heart me-2"></i>
+    Stay motivated and inspired throughout
+    your fitness journey.
+</div>
+
+
+<!-- RANDOM QUOTE - EXTERNAL API -->
+
+<div class="card mb-4">
+
+    <div class="card-header">
+
+        <i class="fas fa-quote-left me-1"></i>
+        Random Motivational Quote
+
+    </div>
+
+    <div class="card-body text-center py-5">
+
+        <i class="fas fa-quote-left fa-2x text-primary mb-3"></i>
+
+        <h4 id="randomQuoteText" class="mb-3">
+
+            Generate a quote to inspire your day.
+
+        </h4>
+
+        <p
+            id="randomQuoteAuthor"
+            class="text-muted">
+
+        </p>
+
+        <button
+            id="generateQuoteButton"
+            type="button"
+            class="btn btn-primary">
+
+            <i class="fas fa-sync-alt me-1"></i>
+            Get Random Quote
+
+        </button>
+
+        <button
+            id="saveRandomQuoteButton"
+            type="button"
+            class="btn btn-success"
+            disabled>
+
+            <i class="fas fa-bookmark me-1"></i>
+            Save Quote
+
+        </button>
+
+        <p class="text-muted mt-3 mb-0">
+
+            Powered by DummyJSON External API
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="row mb-3">
+
+    <div class="col-md-6">
+
+        <div class="card bg-primary text-white mb-3">
+
+            <div class="card-body">
+
+                <h6>Saved Quotes</h6>
+
+                <h2 id="totalQuotes">0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card bg-success text-white mb-3">
+
+            <div class="card-body">
+
+                <h6>Quotes Saved Today</h6>
+
+                <h2 id="todayQuotes">0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SAVED MOTIVATIONAL QUOTES -->
+
+<div class="card mb-4">
+
+    <div class="card-header">
+
+        <i class="fas fa-bookmark me-1"></i>
+
+        <span id="motivationTableTitle">
+
+            My Saved Quotes
+
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        <button
+            id="addMotivationButton"
+            type="button"
+            class="btn btn-primary mb-3"
+            data-bs-toggle="modal"
+            data-bs-target="#motivationModal">
+
+            <i class="fas fa-plus me-1"></i>
+            Add Quote
+
+        </button>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th
+                            id="motivationUserHeader"
+                            class="d-none">
+
+                            User ID
+
+                        </th>
+
+                        <th>Quote</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="motivationTableBody">
+
+                    <tr>
+
+                        <td colspan="4" class="text-center">
+
+                            Loading motivational quotes...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD / EDIT MOTIVATION MODAL -->
+
+<div
+    class="modal fade"
+    id="motivationModal"
+    tabindex="-1"
+    aria-labelledby="motivationModalTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title"
+                    id="motivationModalTitle">
+
+                    Add Motivational Quote
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div id="motivationFormMessage"></div>
+
+                <form id="motivationForm">
+
+                    <input
+                        type="hidden"
+                        id="motivationId">
+
+
+                    <!-- ADMIN USER SELECTION -->
+
+                    <div
+                        id="motivationUserGroup"
+                        class="mb-3 d-none">
+
+                        <label
+                            for="motivationUserId"
+                            class="form-label">
+
+                            User
+
+                        </label>
+
+                        <select
+                            id="motivationUserId"
+                            class="form-select">
+
+                            <option value="">
+                                Select user
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- QUOTE -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="motivationQuote"
+                            class="form-label">
+
+                            Motivational Quote
+
+                        </label>
+
+                        <textarea
+                            id="motivationQuote"
+                            class="form-control"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Enter your motivational quote"
+                            required></textarea>
+
+                        <small class="text-muted">
+
+                            Maximum 500 characters.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="motivationDate"
+                            class="form-label">
+
+                            Date
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="motivationDate"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    id="saveMotivationButton"
+                    type="submit"
+                    form="motivationForm"
+                    class="btn btn-primary">
+
+                    Save Quote
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,5 +1,28 @@
-
 <?php
+
+// =====================================
+// CORS CONFIGURATION
+// =====================================
+
+$allowed_origins = [
+    'http://localhost:5500',
+    'http://127.0.0.1:5500'
+];
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if (in_array($origin, $allowed_origins, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+}
+
+header('Vary: Origin');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 require_once __DIR__ . '/vendor/autoload.php';
 
@@ -14,6 +37,12 @@ require_once __DIR__ . '/services/HydrationService.php';
 require_once __DIR__ . '/services/MotivationService.php';
 require_once __DIR__ . '/services/ProgressService.php';
 require_once __DIR__ . '/services/ExerciseService.php';
+require_once __DIR__ . '/services/AuthService.php';
+require_once __DIR__ . '/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/utils/Roles.php';
+require_once __DIR__ . '/middleware/RoleMiddleware.php';
+require_once __DIR__ . '/middleware/RequestLogMiddleware.php';
+require_once __DIR__ . '/middleware/ErrorMiddleware.php';
 
 // =====================================
 // REGISTER SERVICES
@@ -26,44 +55,27 @@ Flight::register('hydration_service', HydrationService::class);
 Flight::register('motivation_service', MotivationService::class);
 Flight::register('progress_service', ProgressService::class);
 Flight::register('exercise_service', ExerciseService::class);
+Flight::register('auth_service', AuthService::class);
+
 
 // =====================================
-// ERROR HANDLER
+// REQUEST LOGGING
 // =====================================
 
-Flight::map('error', function (Throwable $e) {
+$request_logger = new RequestLogMiddleware();
 
-    $status = (int) $e->getCode();
-
-    if ($status < 400 || $status > 599) {
-        $status = 500;
-    }
-
-    Flight::response()
-        ->clearBody()
-        ->status($status)
-        ->header('Content-Type', 'application/json; charset=utf-8')
-        ->write(json_encode([
-            'error' => $e->getMessage()
-        ]))
-        ->send();
+Flight::before('start', function () use ($request_logger) {
+    $request_logger->before();
 });
 
 // =====================================
-// NOT FOUND HANDLER
+// ERROR HANDLING
 // =====================================
 
-Flight::map('notFound', function () {
+$error_handler = new ErrorMiddleware();
 
-    Flight::response()
-        ->clearBody()
-        ->status(404)
-        ->header('Content-Type', 'application/json; charset=utf-8')
-        ->write(json_encode([
-            'error' => 'Route not found'
-        ]))
-        ->send();
-});
+Flight::map('error', [$error_handler, 'handle']);
+Flight::map('notFound', [$error_handler, 'not_found']);
 
 // =====================================
 // API ROUTES
@@ -76,6 +88,7 @@ require_once __DIR__ . '/routes/HydrationRoutes.php';
 require_once __DIR__ . '/routes/MotivationRoutes.php';
 require_once __DIR__ . '/routes/ProgressRoutes.php';
 require_once __DIR__ . '/routes/ExerciseRoutes.php';
+require_once __DIR__ . '/routes/AuthRoutes.php';
 
 // =====================================
 // HOME

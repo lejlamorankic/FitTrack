@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,9 +15,7 @@
     <link href="css/styles.css" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
-    <script
-        src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
-        crossorigin="anonymous">
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous">
     </script>
 </head>
 
@@ -33,10 +30,7 @@
         </a>
 
         <!-- Sidebar Toggle -->
-        <button
-            class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0"
-            id="sidebarToggle"
-            type="button">
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" type="button">
             <i class="fas fa-bars"></i>
         </button>
 
@@ -45,20 +39,13 @@
 
             <li class="nav-item dropdown">
 
-                <a
-                    class="nav-link dropdown-toggle"
-                    id="navbarDropdown"
-                    href="#"
-                    role="button"
-                    data-bs-toggle="dropdown"
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
 
                     <i class="fas fa-user fa-fw"></i>
                 </a>
 
-                <ul
-                    class="dropdown-menu dropdown-menu-end"
-                    aria-labelledby="navbarDropdown">
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
 
                     <li>
                         <a class="dropdown-item" href="#profile">
@@ -81,6 +68,17 @@
                         </a>
                     </li>
 
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#login" id="logoutButton">
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Logout
+                        </a>
+                    </li>
+
                 </ul>
             </li>
 
@@ -94,9 +92,7 @@
         <!-- SIDEBAR -->
         <div id="layoutSidenav_nav">
 
-            <nav
-                class="sb-sidenav accordion sb-sidenav-dark"
-                id="sidenavAccordion">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
 
                 <div class="sb-sidenav-menu">
 
@@ -152,6 +148,17 @@
                                 <i class="fas fa-chart-line"></i>
                             </div>
                             Progress
+                        </a>
+                        <a class="nav-link" href="#motivation">
+
+                            <div class="sb-nav-link-icon">
+
+                                <i class="fas fa-quote-left"></i>
+
+                            </div>
+
+                            Motivation
+
                         </a>
 
                         <div class="sb-sidenav-menu-heading">
@@ -229,8 +236,7 @@
 
                 <div class="container-fluid px-4">
 
-                    <div
-                        class="d-flex align-items-center justify-content-between small">
+                    <div class="d-flex align-items-center justify-content-between small">
 
                         <div class="text-muted">
                             Copyright &copy; 2026 FitTrack
@@ -251,16 +257,33 @@
     </div>
 
     <!-- Bootstrap JavaScript -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous">
     </script>
 
     <!-- SB Admin JavaScript -->
     <script src="js/scripts.js"></script>
 
     <!-- FitTrack SPA Navigation -->
+    <script src="js/config/api.js"></script>
+    <script src="js/utils/rest-client.js"></script>
+    <script src="js/services/auth-service.js"></script>
+    <script src="js/services/profile-service.js"></script>
+    <script src="js/services/exercise-service.js"></script>
+    <script src="js/controllers/exercise-controller.js"></script>
+    <script src="js/controllers/workout-controller.js"></script>
     <script src="js/spa.js"></script>
+    <script src="js/services/workout-service.js"></script>
+    <script src="js/services/user-service.js"></script>
+    <script src="js/services/meal-service.js"></script>
+    <script src="js/controllers/meal-controller.js"></script>
+    <script src="js/services/hydration-service.js"></script>
+    <script src="js/controllers/hydration-controller.js"></script>
+    <script src="js/services/progress-service.js"></script>
+    <script src="js/controllers/progress-controller.js"></script>
+    <script src="js/services/motivation-service.js"></script>
+    <script src="js/controllers/motivation-controller.js"></script>
+    <script src="js/controllers/dashboard-controller.js"></script>
 
 </body>
+
 </html>
