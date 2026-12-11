@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../../../vendor/autoload.php';
@@ -13,7 +12,8 @@ $files = [
     __DIR__ . '/../../../docs/MealPaths.php',
     __DIR__ . '/../../../docs/HydrationPaths.php',
     __DIR__ . '/../../../docs/MotivationPaths.php',
-    __DIR__ . '/../../../docs/ProgressPaths.php'
+    __DIR__ . '/../../../docs/ProgressPaths.php',
+    __DIR__ . '/../../../docs/AuthPaths.php'
 ];
 
 

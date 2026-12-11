@@ -1,16 +1,20 @@
-
 <?php
 
 require_once __DIR__ . '/../dao/MotivationDao.php';
+require_once __DIR__ . '/../config/ApiConfig.php';
 
 class MotivationService
 {
     private MotivationDao $motivationDao;
 
+    public function __construct()
+    {
+        $this->motivationDao = new MotivationDao();
+    }
 
-public function get_random_quote()
+    public function get_random_quote()
 {
-    $url = 'https://zenquotes.io/api/random';
+    $url = ApiConfig::QUOTES_URL;
 
     $context = stream_context_create([
         'http' => [
@@ -33,7 +37,7 @@ public function get_random_quote()
 
     if (
         !is_array($data) ||
-        !isset($data[0]['q'], $data[0]['a'])
+        !isset($data['quote'], $data['author'])
     ) {
         throw new RuntimeException(
             "Invalid response from motivation API",
@@ -42,16 +46,10 @@ public function get_random_quote()
     }
 
     return [
-        'quote' => $data[0]['q'],
-        'author' => $data[0]['a']
+        'quote' => $data['quote'],
+        'author' => $data['author']
     ];
 }
-
-
-    public function __construct()
-    {
-        $this->motivationDao = new MotivationDao();
-    }
 
     public function get_all()
     {

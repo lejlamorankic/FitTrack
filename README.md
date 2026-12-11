@@ -1,105 +1,100 @@
+
 # FitTrack – Fitness Tracking Web Application
 
 **GitHub Repository:** https://github.com/lejlamorankic/FitTrack
 
-**Course:** Web Programming  
-
-**University:** International Burch University  
-
-**Project:** Semester Project  
-
-**Current Milestone:** Milestone 2
+**Course:** Web Programming  
+**University:** International Burch University  
+**Project:** Semester Project  
+**Current Milestone:** Milestone 4  
+**Author:** Lejla Morankic
 
 ---
 
 ## 1. Project Overview
 
-FitTrack is a fitness tracking web application designed to help users monitor their physical activities, nutrition, hydration, and personal fitness progress in one centralized platform.
+FitTrack is a fitness tracking web application designed to help users monitor their physical activities, nutrition, hydration, motivation, and personal fitness progress in one centralized platform.
 
-The application provides interfaces for managing exercises, recording workouts, tracking meals and nutritional information, monitoring daily water intake, and following changes in body weight.
+The application allows users to manage workouts, record meals and calories, monitor daily water intake, track body weight, browse exercises, and receive motivational quotes.
 
 FitTrack is developed as a semester project for the Web Programming course at International Burch University.
 
-The project is developed incrementally across five milestones, beginning with a static Single Page Application (SPA) and progressing toward a fully functional web application with a database, REST API, authentication, and deployment.
+The project is developed incrementally across five milestones, beginning with a static Single Page Application (SPA) and progressing toward a functional web application with a database, REST API, secure authentication, authorization, frontend integration, and deployment.
+
+---
 
 ## 2. Project Objectives
 
 The main objectives of FitTrack are to:
 
 - Provide a centralized fitness tracking platform.
-
-- Allow users to view and manage exercises.
-
-- Record workouts, including exercises, sets, repetitions, and duration.
-
-- Track meals, calories, and protein intake.
-
+- Allow users to browse exercises.
+- Allow administrators to manage the exercise catalog.
+- Record workouts, duration, calories burned, and workout dates.
+- Track meals and calorie intake.
 - Monitor daily hydration and water consumption goals.
-
 - Track body weight and fitness progress over time.
+- Provide motivational quotes using an external API.
+- Support user registration, login, and profile management.
+- Implement secure JWT authentication.
+- Implement role-based access control.
+- Protect personal fitness records from unauthorized access.
+- Connect frontend pages to the REST API.
+- Provide a responsive and user-friendly interface.
 
-- Provide recipe inspiration using an external API.
-
-- Support user registration, login, and account management.
-
-- Implement secure authentication and role-based authorization in later milestones.
+---
 
 ## 3. Technologies
 
 ### Frontend
 
 - HTML5
-
 - CSS3
-
 - JavaScript
-
 - Bootstrap 5
-
 - Start Bootstrap SB Admin Template
-
 - Font Awesome Icons
-
 - Fetch API
+- Hash-based Single Page Application
+- Session Storage
+- MVC-inspired frontend architecture
 
-- Hash-based Single Page Application (SPA) navigation
+### Backend
 
-### Backend (Milestone 2 implemented; later features planned)
-
-- PHP
-- PHP Data Objects (PDO) with prepared statements
-
+- PHP 8.2
 - FlightPHP Framework
-
+- PHP Data Objects (PDO)
+- PDO prepared statements
 - REST API
-
-- PDO for database access
-
+- Composer
+- Firebase PHP-JWT
+- Swagger/OpenAPI
 - JWT authentication
+- Role-Based Access Control (RBAC)
+- Authentication and authorization middleware
+- Request and error logging
 
-- Role-based access control (RBAC)
-
-### Database (Implemented in Milestone 2)
+### Database
 
 - MySQL / MariaDB-compatible SQL
 
-### External API (Planned)
+### External API
 
-- TheMealDB API – Recipe inspiration and meal discovery
+- DummyJSON Quotes API
 
 ### Development Tools
 
 - Visual Studio Code
-
-- Live Server Extension
-
 - XAMPP
-
+- phpMyAdmin
+- PHP Built-in Web Server
+- Swagger UI
+- Thunder Client
 - Git
-
 - GitHub
-
 - Microsoft Edge Developer Tools
+
+---
 
 ## 4. Project Structure
 
@@ -110,6 +105,28 @@ FitTrack/
 │   ├── css/
 │   │   └── styles.css
 │   ├── js/
+│   │   ├── config/
+│   │   │   └── api.js
+│   │   ├── utils/
+│   │   │   └── rest-client.js
+│   │   ├── services/
+│   │   │   ├── auth-service.js
+│   │   │   ├── user-service.js
+│   │   │   ├── profile-service.js
+│   │   │   ├── exercise-service.js
+│   │   │   ├── workout-service.js
+│   │   │   ├── meal-service.js
+│   │   │   ├── hydration-service.js
+│   │   │   ├── progress-service.js
+│   │   │   └── motivation-service.js
+│   │   ├── controllers/
+│   │   │   ├── dashboard-controller.js
+│   │   │   ├── exercise-controller.js
+│   │   │   ├── workout-controller.js
+│   │   │   ├── meal-controller.js
+│   │   │   ├── hydration-controller.js
+│   │   │   ├── progress-controller.js
+│   │   │   └── motivation-controller.js
 │   │   ├── scripts.js
 │   │   └── spa.js
 │   ├── views/
@@ -119,6 +136,7 @@ FitTrack/
 │   │   ├── meals.html
 │   │   ├── hydration.html
 │   │   ├── progress.html
+│   │   ├── motivation.html
 │   │   ├── profile.html
 │   │   ├── login.html
 │   │   └── register.html
@@ -127,7 +145,9 @@ FitTrack/
 │   ├── config/
 │   │   ├── Database.php
 │   │   ├── config.example.php
-│   │   └── config.php          # Local only; excluded from Git
+│   │   ├── config.php
+│   │   ├── ApiConfig.php
+│   │   └── JwtConfig.php
 │   ├── dao/
 │   │   ├── BaseDao.php
 │   │   ├── UserDao.php
@@ -137,19 +157,55 @@ FitTrack/
 │   │   ├── HydrationDao.php
 │   │   ├── MotivationDao.php
 │   │   └── ProgressDao.php
-│   ├── logs/
-│   ├── middleware/
-│   ├── routes/
 │   ├── services/
-│   ├── test_connection.php
-│   ├── test_crud.php
-│   ├── test_exercise_dao.php
-│   ├── test_hydration_dao.php
-│   ├── test_meal_dao.php
-│   ├── test_motivation_dao.php
-│   ├── test_progress_dao.php
-│   ├── test_user_dao.php
-│   └── test_workout_dao.php
+│   │   ├── AuthService.php
+│   │   ├── UserService.php
+│   │   ├── ExerciseService.php
+│   │   ├── WorkoutService.php
+│   │   ├── MealService.php
+│   │   ├── HydrationService.php
+│   │   ├── MotivationService.php
+│   │   └── ProgressService.php
+│   ├── routes/
+│   │   ├── AuthRoutes.php
+│   │   ├── UserRoutes.php
+│   │   ├── ExerciseRoutes.php
+│   │   ├── WorkoutRoutes.php
+│   │   ├── MealRoutes.php
+│   │   ├── HydrationRoutes.php
+│   │   ├── MotivationRoutes.php
+│   │   └── ProgressRoutes.php
+│   ├── middleware/
+│   │   ├── AuthMiddleware.php
+│   │   ├── RoleMiddleware.php
+│   │   ├── RequestLogMiddleware.php
+│   │   └── ErrorMiddleware.php
+│   ├── utils/
+│   │   ├── Roles.php
+│   │   └── Logger.php
+│   ├── docs/
+│   │   ├── OpenApi.php
+│   │   ├── AuthPaths.php
+│   │   ├── UserPaths.php
+│   │   ├── ExercisePaths.php
+│   │   ├── WorkoutPaths.php
+│   │   ├── MealPaths.php
+│   │   ├── HydrationPaths.php
+│   │   ├── MotivationPaths.php
+│   │   └── ProgressPaths.php
+│   ├── public/
+│   │   └── v1/
+│   │       └── docs/
+│   │           ├── index.html
+│   │           └── swagger.php
+│   ├── logs/
+│   │   └── .gitkeep
+│   ├── vendor/
+│   ├── .htaccess
+│   ├── composer.json
+│   ├── composer.lock
+│   ├── index.php
+│   └── server.php
 ├── database/
 │   └── fittrack.sql
 ├── docs/
@@ -160,708 +216,1282 @@ FitTrack/
 └── README.md
 ```
 
-The frontend contains the SPA interface, assets, templates, and navigation logic. The backend now includes a working PDO database connection, a reusable DAO base class, entity-specific DAOs, and local test scripts. The `routes`, `services`, and `middleware` directories are reserved for later milestones. The `database` directory contains the SQL schema and sample data. The `docs` directory contains database planning and AI usage documentation.
+Private configuration files, runtime logs, and installed Composer dependencies are excluded from Git.
 
-The frontend also retains supporting files from the original SB Admin template. The FitTrack SPA uses `frontend/index.html` as its main entry point.
+---
 
-## 5. Single Page Application Architecture
+## 5. Application Architecture
 
-FitTrack uses a hash-based Single Page Application architecture.
+### 5.1 Backend Architecture
 
-The main entry point is:
+The backend follows a layered architecture.
+
+```text
+HTTP Request
+      ↓
+Authentication Middleware
+      ↓
+Authorization / Ownership Check
+      ↓
+Route Handler
+      ↓
+Service Layer
+      ↓
+DAO Layer
+      ↓
+MySQL Database
+      ↓
+JSON Response
+```
+
+Authentication middleware is applied to protected endpoints. Registration and login are public endpoints.
+
+The route layer handles incoming HTTP requests and returns JSON responses.
+
+The service layer contains business logic, validation, and application-specific rules.
+
+The DAO layer communicates with the database using PDO prepared statements.
+
+Request and error logging operate alongside the application request lifecycle.
+
+### 5.2 Frontend Architecture
+
+The frontend uses an MVC-inspired architecture.
+
+```text
+HTML View
+    ↕
+JavaScript Controller
+    ↓
+Frontend Service
+    ↓
+RestClient
+    ↓
+REST API
+    ↓
+Backend
+```
+
+Responsibilities are separated into:
+
+- Views: HTML page templates and forms.
+- Controllers: User interactions, page initialization, and rendering.
+- Services: Communication with backend API endpoints.
+- RestClient: Centralized HTTP requests, JWT headers, and error handling.
+- API configuration: Centralized backend URL.
+- SPA router: Navigation, authentication guards, and page loading.
+
+Authentication and profile interactions are currently handled in `spa.js` using their respective frontend services.
+
+Business API requests are routed through frontend services and the shared RestClient.
+
+---
+
+## 6. Single Page Application
+
+The main frontend entry point is:
 
 `frontend/index.html`
 
-Individual page templates are stored in:
+Individual HTML templates are stored in:
 
 `frontend/views/`
 
-The JavaScript navigation logic is implemented in:
+SPA navigation is implemented in:
 
 `frontend/js/spa.js`
 
-### How SPA Navigation Works
+The application loads page templates dynamically using the Fetch API without requiring a complete browser refresh.
 
-1. The user opens `frontend/index.html`.
+### Available SPA Routes
 
-2. The application displays the main navigation layout.
+| Route | Page | Authentication |
+|---|---|---|
+| `#dashboard` | Dashboard | Required |
+| `#exercises` | Exercises | Required |
+| `#workouts` | Workouts | Required |
+| `#meals` | Meals | Required |
+| `#hydration` | Hydration | Required |
+| `#progress` | Progress | Required |
+| `#motivation` | Motivation | Required |
+| `#profile` | My Profile | Required |
+| `#login` | Login | Public |
+| `#register` | Registration | Public |
 
-3. The user selects a page from the sidebar.
+Unauthenticated users attempting to access protected pages are redirected to the login page.
 
-4. The URL hash changes, for example from `#dashboard` to `#meals`.
+Authenticated users attempting to access login or registration are redirected to the dashboard.
 
-5. JavaScript loads the corresponding HTML template using the Fetch API.
+---
 
-6. The content is displayed inside the main application container.
+## 7. Application Features
 
-7. The main page layout remains loaded without a full browser page refresh.
+### 7.1 Dashboard
 
-### Example Routes
+The dashboard displays fitness information retrieved from the backend.
 
-- `#dashboard`
+Features include:
 
-- `#exercises`
+- Weekly workout count.
+- Daily calorie intake.
+- Daily water consumption.
+- Latest recorded body weight.
+- Weight change.
+- Total workout count.
+- Recent workouts.
+- Weekly workout goal.
+- Daily hydration goal.
+- Latest saved motivational quote.
+- Quick navigation to fitness tracking pages.
 
-- `#workouts`
+Dashboard statistics are calculated using the authenticated user's records.
 
-- `#meals`
+### 7.2 Exercises
 
-- `#hydration`
+The exercise page provides:
 
-- `#progress`
+- Exercise catalog.
+- Exercise names.
+- Muscle groups.
+- Difficulty levels.
+- Filtering by muscle group.
+- Exercise creation, editing, and deletion for administrators.
 
-- `#profile`
+Regular users can browse and filter exercises but cannot modify the exercise catalog.
 
-- `#login`
+### 7.3 Workouts
 
-- `#register`
+The workout page supports:
 
-The navigation system has been tested locally in the browser.
+- Viewing workout records.
+- Creating workouts.
+- Updating workouts.
+- Deleting workouts.
+- Selecting an exercise.
+- Recording workout duration.
+- Recording calories burned.
+- Recording workout dates.
+- Workout statistics.
 
-## 6. Application Pages
+Regular users manage their own workouts.
 
-### 6.1 Dashboard
+Administrators can access records belonging to different users and select a user when creating a workout.
 
-The Dashboard provides an overview of the user's fitness activity.
+### 7.4 Meals
 
-It includes:
+The meals page supports:
 
-- Workout summary
+- Viewing meal records.
+- Adding meals.
+- Editing meals.
+- Deleting meals.
+- Recording meal names.
+- Recording calorie intake.
+- Recording meal dates.
+- Daily calorie and meal statistics.
 
-- Calorie tracking summary
+Meal information is stored in the database through the REST API.
 
-- Hydration summary
+### 7.5 Hydration
 
-- Exercise statistics
+The hydration page supports:
 
-- Daily goals
+- Recording water consumption in milliliters.
+- Viewing hydration history.
+- Updating hydration records.
+- Deleting hydration records.
+- Displaying daily water consumption.
+- Displaying remaining water consumption.
+- Visual hydration progress bar.
 
-- Quick navigation actions
+The application uses a fixed daily tracking goal of 2000 ml.
 
-### 6.2 Exercises
+This is an application goal rather than an individualized medical recommendation.
 
-The Exercises page displays an exercise catalog.
+### 7.6 Progress
 
-It includes:
+The progress page supports:
 
-- Exercise list
+- Recording body weight in kilograms.
+- Recording measurement dates.
+- Adding optional progress notes.
+- Updating progress records.
+- Deleting progress records.
+- Viewing weight history.
+- Displaying starting weight.
+- Displaying current weight.
+- Calculating weight change.
+- Displaying workout and hydration goal summaries.
 
-- Exercise names
+### 7.7 Motivation
 
-- Muscle groups
+The motivation page supports:
 
-- Difficulty levels
+- Generating random motivational quotes.
+- Displaying quote authors.
+- Saving motivational quotes.
+- Creating custom motivational records.
+- Editing saved records.
+- Deleting saved records.
+- Viewing motivational history.
 
-- Add Exercise interface
+Random quotes are retrieved through the FitTrack backend from the DummyJSON Quotes API.
 
-- Edit and Delete buttons
+### 7.8 My Profile
 
-The management controls are currently part of the static frontend prototype.
+The profile page displays:
 
-### 6.3 Workouts
+- User ID.
+- User name.
+- Email address.
+- Account role.
 
-The Workouts page provides an interface for tracking completed workouts.
+Authenticated users can update their name and email address.
 
-Planned workout information includes:
+User ID and account role are displayed as read-only information.
 
-- Exercise
+### 7.9 Login
 
-- Workout date
+The login page allows registered users to authenticate using their email address and password.
 
-- Sets
+Successful authentication:
 
-- Repetitions
+1. Returns a JWT access token.
+2. Stores the token and user information in sessionStorage.
+3. Redirects the user to the dashboard.
+4. Enables access to protected pages.
 
-- Duration
+### 7.10 Registration
 
-### 6.4 Meals
+The registration page allows new users to create accounts.
 
-The Meals page provides an interface for recording food consumption.
+Registration includes:
 
-It includes or plans to support:
+- Name validation.
+- Email validation.
+- Password validation.
+- Password confirmation.
+- Minimum password length of eight characters.
+- Duplicate email checking.
+- Secure password hashing.
+- Automatic USER role assignment.
 
-- Meal names
+Successful registration authenticates the user and redirects them to the dashboard.
 
-- Meal categories
+### 7.11 Logout
 
-- Calorie information
+Logout removes the JWT token and stored user information from sessionStorage and redirects the user to the login page.
 
-- Protein information
-
-- Meal history
-
-- Recipe inspiration
-
-The recipe inspiration feature is reserved for the planned external API integration.
-
-### 6.5 Hydration
-
-The Hydration page provides an interface for monitoring water consumption.
-
-Planned functionality includes:
-
-- Daily water intake
-
-- Hydration history
-
-- Water intake entries
-
-- Daily hydration goals
-
-### 6.6 Progress
-
-The Progress page provides an interface for monitoring fitness development over time.
-
-Planned functionality includes:
-
-- Weight history
-
-- Progress entries
-
-- Weight goals
-
-- Fitness progress information
-
-### 6.7 My Profile
-
-The Profile page contains interfaces for:
-
-- Personal information
-
-- Email address
-
-- Fitness information
-
-- Height and weight
-
-- Activity level
-
-- Fitness goals
-
-- Account security settings
-
-### 6.8 Login
-
-The Login page includes:
-
-- Email input
-
-- Password input
-
-- Remember Me checkbox
-
-- Login button
-
-- Navigation to registration
-
-Authentication is not yet connected to a backend.
-
-### 6.9 Register
-
-The Register page includes:
-
-- Full name
-
-- Email address
-
-- Password
-
-- Password confirmation
-
-- Primary fitness goal
-
-- Registration button
-
-- Navigation to login
-
-Account creation will be implemented in a later milestone.
-
-## 7. Responsive Design
-
-FitTrack uses Bootstrap 5 and the SB Admin template to provide a consistent and responsive user interface.
-
-The application includes:
-
-- Responsive page layouts
-
-- Bootstrap cards and forms
-
-- Responsive navigation
-
-- Collapsible sidebar
-
-- Mobile-friendly navigation controls
-
-The application was tested locally using Microsoft Edge Developer Tools with a mobile viewport width of 400 pixels.
-
-The sidebar was successfully opened and closed in the mobile view.
-
-Additional responsive testing will continue as the project develops.
+---
 
 ## 8. Database Design
 
-The database is implemented using MySQL-compatible SQL. The initial Milestone 1 design contained six main entities; Milestone 2 also includes motivation data and its DAO.
+The database is implemented using MySQL-compatible SQL.
+
+FitTrack contains seven main database entities.
 
 | Entity | Description |
-
 |---|---|
+| Users | Stores user accounts, password hashes, and roles |
+| Exercises | Stores the exercise catalog |
+| Workouts | Stores workout records |
+| Meals | Stores meal and calorie information |
+| Hydration | Stores water consumption records |
+| Motivation | Stores motivational records |
+| Progress | Stores body weight and progress notes |
 
-| users | Stores user accounts and roles |
+### Main Database Fields
 
-| exercises | Stores the exercise catalog |
-
-| workouts | Stores workout records |
-
-| meals | Stores recorded meals and nutritional information |
-
-| hydration_entries | Stores water consumption records |
-
-| progress_entries | Stores body weight and progress records |
+| Entity | Main Fields |
+|---|---|
+| Users | user_id, name, email, password, role |
+| Exercises | exercise_id, name, muscle_group, difficulty |
+| Workouts | workout_id, user_id, name, duration, calories, date, exercise_id |
+| Meals | meal_id, user_id, name, calories, date |
+| Hydration | hydration_id, user_id, amount_ml, date |
+| Motivation | motivation_id, user_id, quote, date |
+| Progress | progress_id, user_id, weight_kg, notes, recorded_at |
 
 ### Entity Relationships
 
 - One user can have multiple workout records.
-
 - One user can have multiple meal records.
-
-- One user can have multiple hydration entries.
-
-- One user can have multiple progress entries.
-
+- One user can have multiple hydration records.
+- One user can have multiple motivation records.
+- One user can have multiple progress records.
 - One exercise can be referenced by multiple workout records.
 
 Each entity has a primary key.
 
-Related entities use foreign keys to define their relationships.
+Related entities use foreign keys.
 
 ### Entity Relationship Diagram
 
-The initial ERD is available here:
-
 [View Database ERD](docs/erd.md)
 
-The ERD was created using Mermaid and successfully rendered in VS Code Markdown Preview.
-
-The SQL schema and sample records are implemented in `database/fittrack.sql` for Milestone 2.
-
-## 9. External API Integration
-
-FitTrack plans to integrate the public TheMealDB API.
-
-**API Website:** https://www.themealdb.com/api.php
-
-### Purpose
-
-The external API will provide recipe inspiration for users interested in discovering meal ideas.
-
-### Planned Features
-
-- Search for recipes.
-
-- Display recipe names and images.
-
-- View ingredients.
-
-- View recipe preparation instructions.
-
-- Explore meal ideas from an external source.
-
-### API Placement
-
-The external API feature will appear in the Meals section of FitTrack.
-
-### Current Status
-
-The frontend location for recipe inspiration is planned.
-
-Actual API requests and error handling will be implemented in a later milestone.
-
-TheMealDB provides recipe information but is not used as a verified source of calorie or protein values.
-
-## 10. How to Run the Frontend
-
-### Requirements
-
-- Visual Studio Code
-
-- Live Server extension
-
-- Modern web browser
-
-### Installation and Setup
-
-1. Clone the GitHub repository:
-
-```bash
-
-git clone https://github.com/lejlamorankic/FitTrack.git
-
-```
-
-2. Open the project in Visual Studio Code.
-
-3. Navigate to the `frontend` directory.
-
-4. Open `index.html` using the Live Server extension.
-
-5. Use the FitTrack sidebar to navigate between application pages.
-
-### Local Development URL
-
-When Live Server is started from the parent workspace, the application can be accessed at:
-
-`http://127.0.0.1:5500/FitTrack/frontend/index.html#dashboard`
-
-The exact URL depends on the Live Server workspace root and configuration.
-
-### Important Note
-
-The application should be opened through a local web server rather than directly using a `file://` URL because the SPA uses the Fetch API to load HTML templates.
-
-The static frontend can still be previewed without a running PHP backend or database. The Milestone 2 DAO tests require a running database and configured PDO connection.
-
-## 11. Current Implementation – Milestone 1
-
-Milestone 1 focuses on initial project setup, static frontend development, and database planning.
-
-### Completed Locally
-
-- Frontend folder structure
-
-- Backend folder structure
-
-- `.gitignore` configuration
-
-- Responsive Bootstrap interface
-
-- SPA navigation using JavaScript
-
-- Dashboard page
-
-- Exercises page
-
-- Workouts page
-
-- Meals page
-
-- Hydration page
-
-- Progress page
-
-- Profile page
-
-- Login page
-
-- Register page
-
-- External API feature placement
-
-- Initial database ERD with six entities
-
-- README documentation
-
-- AGENTS.md development guidelines
-
-- AI usage documentation
-
-### Testing Performed
-
-- Dashboard loaded successfully in the browser.
-
-- All nine SPA pages were opened through navigation.
-
-- Navigation between pages worked without full page reloads.
-
-- Mobile sidebar opening and closing was tested.
-
-- The Mermaid ERD was rendered successfully.
-
-- Git repository and branch were checked locally.
-
-## 11.1 Milestone 2 – Database and DAO Implementation
-
-### Database Implementation
-
-FitTrack uses MySQL for persistent data storage.
-
-The database schema is available in:
+The database schema and sample data are available in:
 
 `database/fittrack.sql`
 
-The SQL script includes:
+---
 
-- Tables with primary keys
+## 9. External API Integration
 
-- Foreign key relationships
+FitTrack integrates the DummyJSON Quotes API.
 
-- Sample data for testing
+**API Website:** https://dummyjson.com/
 
-- Relationships between users and fitness records
+**External API Endpoint:**
 
-### Database Connection
+`https://dummyjson.com/quotes/random`
 
-The backend uses PHP PDO to connect to MySQL.
+### Backend Implementation
 
-Configuration files:
+The integration is implemented through:
 
-- `backend/config/Database.php`
+- `backend/config/ApiConfig.php`
+- `backend/services/MotivationService.php`
+- `backend/routes/MotivationRoutes.php`
+- `backend/docs/MotivationPaths.php`
 
-- `backend/config/config.example.php`
+### Frontend Implementation
 
-The private `config.php` file is excluded from Git.
+- `frontend/js/services/motivation-service.js`
+- `frontend/js/controllers/motivation-controller.js`
+- `frontend/views/motivation.html`
 
-### DAO Layer
+### FitTrack Endpoint
 
-The DAO layer separates database operations from application logic.
+```http
+GET /motivation/random
+```
 
-`BaseDao.php` implements reusable methods:
+The endpoint requires a valid JWT token.
 
-- `query()`
+Both ADMIN and USER roles can retrieve random motivational quotes.
 
-- `query_unique()`
+### Example Response
 
-- `get_all()`
+```json
+{
+  "quote": "Believe in yourself.",
+  "author": "Example Author"
+}
+```
 
-- `get_by_id()`
+The actual quote and author depend on the external API response.
 
-- `add()`
+### External API Correction
 
-- `update()`
+The original ZenQuotes integration was replaced with DummyJSON because of external API connectivity issues.
 
-- `delete()`
+The updated integration was tested during Milestone 4 and successfully returned HTTP 200 with a valid JSON response.
 
-Entity-specific DAO classes:
+The frontend also supports generating and saving quotes retrieved through the backend.
 
-1. UserDao
+---
 
-2. ExerciseDao
+## 10. Installation and Setup
 
-3. WorkoutDao
+### Requirements
 
-4. MealDao
+- PHP 8.2 or a compatible version
+- Composer
+- MySQL or MariaDB
+- XAMPP or another local database environment
+- Required PHP extensions, including PDO MySQL and mbstring
+- Git
+- Modern web browser
+- Internet connection for external API requests and externally hosted frontend resources
 
-5. HydrationDao
+### 10.1 Clone the Repository
 
-6. MotivationDao
+```bash
+git clone https://github.com/lejlamorankic/FitTrack.git
+cd FitTrack
+```
 
-7. ProgressDao
+### 10.2 Database Setup
 
-Database queries use PDO prepared statements.
+1. Start MySQL using XAMPP.
+2. Start Apache if phpMyAdmin is required.
+3. Open phpMyAdmin.
+4. Create the `fittrack` database.
+5. Import `database/fittrack.sql`.
+6. Copy `backend/config/config.example.php` to `backend/config/config.php`.
+7. Configure the database connection according to the local environment.
 
-### Database Setup
+The development environment uses MySQL port 3307.
 
-1. Install and start XAMPP.
+Other environments may use the default MySQL port 3306.
 
-2. Start Apache and MySQL.
+Private database credentials must not be committed to GitHub.
 
-3. Create the `fittrack` database.
+### 10.3 Install Backend Dependencies
 
-4. Import `database/fittrack.sql`.
+Navigate to the backend directory:
 
-5. Copy `config.example.php` to `config.php`.
+```bash
+cd backend
+```
 
-6. Configure the database host, port, username, and password.
+Install Composer dependencies:
 
-7. Keep private credentials out of GitHub.
+```bash
+composer install
+```
 
-### Testing
+For Windows installations where PHP is not available in PATH, configure the appropriate PHP installation directory.
 
-The following tests were performed locally:
+Example:
 
-- PHP syntax validation
+```powershell
+$env:Path = "C:\xampp82\php;" + $env:Path
+composer install
+```
 
-- Database connection testing
+### 10.4 JWT Secret Configuration
 
-- CRUD operations: Create, Read, Update, Delete
+Before starting the backend, generate a secure JWT secret.
 
-- ExerciseDao data retrieval
+Windows PowerShell:
 
-- HydrationDao data retrieval
+```powershell
+$env:JWT_SECRET = php -r "echo bin2hex(random_bytes(32));"
+```
 
-- MealDao CRUD testing
+Linux or macOS:
 
-- MotivationDao data retrieval
+```bash
+export JWT_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+```
 
-- ProgressDao data retrieval
+The configured JWT secret must contain at least 32 bytes.
 
-- UserDao data retrieval
+FitTrack uses:
 
-- WorkoutDao data retrieval
+- Signing algorithm: HS256.
+- Token expiration: 3600 seconds.
+- Environment-based secret configuration.
 
-The executed tests completed successfully.
+The JWT secret must never be committed to GitHub.
 
-### Current Backend Status
+Generating a new secret invalidates previously issued tokens.
 
-The MySQL database and DAO layer are implemented.
+### 10.5 Start the Backend
 
-REST API endpoints, authentication, and frontend-to-backend
+Open a terminal in the backend directory.
 
-integration are planned for later milestones.
+Ensure that MySQL is running and the JWT secret is configured in the same terminal.
 
-## 12. Current Limitations
+```bash
+php -S localhost:8000 server.php
+```
 
-Milestone 2 implements persistent MySQL database storage and a PHP PDO-based DAO layer. CRUD functionality is available at the database access layer and was tested locally.
+For the local Windows XAMPP installation:
 
-The following functionality is not yet implemented or connected end to end:
+```powershell
+$env:JWT_SECRET = & "C:\xampp82\php\php.exe" -r "echo bin2hex(random_bytes(32));"
 
-- REST API endpoints using FlightPHP
-- Service-layer business logic and validation
-- Real user registration, login, and JWT authentication
-- Role-based authorization and middleware
-- Frontend-to-backend REST API integration
-- Frontend forms connected to database persistence
-- Persistent profile changes through the user interface
-- External TheMealDB API requests and error handling
-- Production deployment
+& "C:\xampp82\php\php.exe" -S localhost:8000 server.php
+```
 
-The frontend currently uses demonstration data. Its Add, Edit, Delete, and Save controls are not yet connected to the implemented DAO layer. These features are scheduled for subsequent milestones.
+Backend URL:
 
-## 13. Milestone Roadmap
+http://localhost:8000
+
+Keep the backend terminal running.
+
+### 10.6 Open Swagger Documentation
+
+Swagger UI:
+
+http://localhost:8000/public/v1/docs/
+
+Generated OpenAPI documentation:
+
+http://localhost:8000/public/v1/docs/swagger.php
+
+Swagger supports endpoint documentation, request examples, response examples, and JWT authorization.
+
+### 10.7 Start the Frontend
+
+Open a second terminal.
+
+Navigate to the frontend directory from the project root:
+
+```bash
+cd frontend
+```
+
+Start the frontend server:
+
+```bash
+php -S 127.0.0.1:5500
+```
+
+For the local Windows XAMPP installation:
+
+```powershell
+& "C:\xampp82\php\php.exe" -S 127.0.0.1:5500
+```
+
+Open:
+
+http://127.0.0.1:5500/index.html
+
+Both frontend and backend servers must remain running.
+
+The frontend should not be opened directly using a `file://` URL.
+
+### 10.8 API Configuration
+
+The frontend backend URL is configured in:
+
+`frontend/js/config/api.js`
+
+```javascript
+const ApiConfig = {
+    BASE_URL: "http://localhost:8000"
+};
+```
+
+The local backend permits frontend requests from:
+
+- http://localhost:5500
+- http://127.0.0.1:5500
+
+The API URL and CORS configuration must be updated for production deployment.
+
+### 10.9 Initial Application Access
+
+After starting both servers:
+
+1. Open the frontend URL.
+2. Register a new user account.
+3. Log in if necessary.
+4. Access the dashboard.
+5. Create fitness records using the available pages.
+
+Administrator access requires an existing ADMIN account with a valid password hash.
+
+Public registration always creates a regular USER account.
+
+---
+
+## 11. Authentication
+
+### 11.1 Registration
+
+```http
+POST /auth/register
+```
+
+Example request:
+
+```json
+{
+  "name": "Example User",
+  "email": "user@example.com",
+  "password": "ExamplePassword123!"
+}
+```
+
+Registration includes:
+
+- Required field validation.
+- Email validation.
+- Duplicate email checking.
+- Minimum password length validation.
+- Secure password hashing.
+- Automatic USER role assignment.
+- JWT token generation.
+
+Passwords are hashed using PHP's `password_hash()` function.
+
+### 11.2 Login
+
+```http
+POST /auth/login
+```
+
+Example request:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "ExamplePassword123!"
+}
+```
+
+The application verifies submitted passwords using `password_verify()`.
+
+Successful authentication returns user information and a JWT access token.
+
+Passwords are not included in authentication responses.
+
+### 11.3 Authenticated Profile
+
+```http
+GET /auth/me
+```
+
+Returns information about the authenticated user.
+
+A valid JWT token is required.
+
+### 11.4 JWT Authorization Header
+
+Protected API requests must include:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+The frontend RestClient automatically includes the stored JWT token in protected requests.
+
+### 11.5 Token Management
+
+The frontend stores authentication information in sessionStorage.
+
+When a protected API request returns HTTP 401, the frontend clears the session and redirects the user to the login page.
+
+HTTP 403 responses are handled as insufficient permission errors.
+
+Logout removes authentication information from sessionStorage.
+
+### 11.6 Swagger Authentication
+
+1. Execute `POST /auth/register` or `POST /auth/login`.
+2. Copy the returned JWT token.
+3. Click Authorize in Swagger.
+4. Paste the JWT token.
+5. Click Authorize.
+6. Execute protected endpoints.
+
+Do not manually include the `Bearer` prefix in the Swagger bearer authentication field.
+
+---
+
+## 12. Role-Based Access Control
+
+FitTrack implements two user roles.
+
+### ADMIN
+
+Administrators can:
+
+- Access the list of users.
+- Manage user accounts through authorized API endpoints.
+- Access fitness records belonging to different users.
+- Create fitness records for selected users.
+- Update and delete fitness records.
+- Create, update, and delete exercises.
+- Retrieve motivational quotes.
+
+### USER
+
+Regular users can:
+
+- Access and update their own profile.
+- Access their own fitness records.
+- Create, update, and delete their own fitness records.
+- Browse and filter exercises.
+- Retrieve motivational quotes.
+
+Regular users cannot access administrative endpoints or manage records belonging to other users.
+
+### Access Control Matrix
+
+| Operation | Public | USER | ADMIN |
+|---|---|---|---|
+| Register | Yes | Yes | Yes |
+| Login | Yes | Yes | Yes |
+| Access own profile | No | Yes | Yes |
+| Update own profile | No | Yes | Yes |
+| List all users | No | No | Yes |
+| Create users through admin endpoint | No | No | Yes |
+| Delete users | No | No | Yes |
+| Access another user's profile | No | No | Yes |
+| Manage own fitness records | No | Yes | Yes |
+| Manage other users' fitness records | No | No | Yes |
+| View exercises | No | Yes | Yes |
+| Create exercises | No | No | Yes |
+| Update exercises | No | No | Yes |
+| Delete exercises | No | No | Yes |
+| Access motivational quotes | No | Yes | Yes |
+
+### Record Ownership
+
+For regular users, the backend assigns the authenticated user's ID when creating fitness records.
+
+Administrators can specify the user ID when creating records.
+
+Existing record ownership cannot be changed through update requests.
+
+### Frontend Role-Based Controls
+
+The frontend displays administrative controls according to the authenticated user's role.
+
+Examples include:
+
+- Exercise creation buttons.
+- Exercise editing and deletion buttons.
+- User selection fields.
+- Administrative user columns in fitness record tables.
+
+Frontend visibility controls improve usability but do not replace backend authorization.
+
+The backend remains responsible for enforcing access permissions.
+
+### Middleware
+
+Authentication:
+
+`backend/middleware/AuthMiddleware.php`
+
+Role-based authorization:
+
+`backend/middleware/RoleMiddleware.php`
+
+Role constants:
+
+`backend/utils/Roles.php`
+
+Record ownership checks are implemented in protected route handlers.
+
+---
+
+## 13. REST API Endpoints
+
+### Authentication
+
+| Method | Endpoint |
+|---|---|
+| POST | `/auth/register` |
+| POST | `/auth/login` |
+| GET | `/auth/me` |
+
+### Users
+
+| Method | Endpoint |
+|---|---|
+| GET | `/users` |
+| GET | `/users/{id}` |
+| POST | `/users` |
+| PUT | `/users/{id}` |
+| DELETE | `/users/{id}` |
+
+### Exercises
+
+| Method | Endpoint |
+|---|---|
+| GET | `/exercises` |
+| GET | `/exercises/{id}` |
+| GET | `/exercises/muscle/{muscle_group}` |
+| POST | `/exercises` |
+| PUT | `/exercises/{id}` |
+| DELETE | `/exercises/{id}` |
+
+### Fitness Records
+
+The following resources support CRUD operations:
+
+- `/workouts`
+- `/meals`
+- `/hydration`
+- `/motivation`
+- `/progress`
+
+Each resource supports:
+
+| Method | Endpoint Pattern |
+|---|---|
+| GET | `/{resource}` |
+| GET | `/{resource}/{id}` |
+| GET | `/{resource}/user/{user_id}` |
+| POST | `/{resource}` |
+| PUT | `/{resource}/{id}` |
+| DELETE | `/{resource}/{id}` |
+
+### External API
+
+| Method | Endpoint |
+|---|---|
+| GET | `/motivation/random` |
+
+The documented application resources contain 45 API operations, including authentication and external API integration.
+
+---
+
+## 14. Swagger and OpenAPI Documentation
+
+The REST API is documented using Swagger/OpenAPI PHP attributes.
+
+Documentation files include:
+
+- `OpenApi.php`
+- `AuthPaths.php`
+- `UserPaths.php`
+- `ExercisePaths.php`
+- `WorkoutPaths.php`
+- `MealPaths.php`
+- `HydrationPaths.php`
+- `ProgressPaths.php`
+- `MotivationPaths.php`
+
+The documentation includes:
+
+- API endpoint descriptions.
+- HTTP methods.
+- Path parameters.
+- Request body schemas.
+- Required fields.
+- Example JSON requests.
+- Response descriptions and selected response schemas.
+- HTTP status codes.
+- JWT bearer authentication.
+- Role-based access descriptions.
+- Record ownership restrictions.
+
+During Milestone 4, generic request body definitions were replaced with concrete application-specific fields for workouts, meals, hydration, progress, and motivation.
+
+The updated Swagger documentation was successfully generated and displayed locally.
+
+---
+
+## 15. HTTP Status Codes
+
+| Status | Description |
+|---|---|
+| 200 OK | Successful request |
+| 201 Created | Resource successfully created |
+| 400 Bad Request | Invalid request or input data |
+| 401 Unauthorized | Missing, invalid, or expired authentication |
+| 403 Forbidden | Insufficient permissions |
+| 404 Not Found | Requested resource does not exist |
+| 500 Internal Server Error | Unexpected server error |
+
+Error responses are returned in JSON format.
+
+Example:
+
+```json
+{
+  "error": "Missing authentication token"
+}
+```
+
+The frontend RestClient processes unsuccessful HTTP responses and provides error messages to the application.
+
+---
+
+## 16. Input Validation
+
+Validation is implemented in the backend service layer and frontend forms.
+
+### Backend Validation
+
+| Resource | Validation |
+|---|---|
+| Users | Name, email, password length, duplicate email |
+| Exercises | Name, muscle group, difficulty |
+| Workouts | Name, positive duration, non-negative calories, valid date |
+| Meals | Name, non-negative calories, valid date |
+| Hydration | Positive integer water amount, valid date |
+| Progress | Positive weight up to 500 kg, valid recording date |
+| Motivation | Non-empty quote, maximum 500 characters, valid date |
+
+Exercise difficulty values:
+
+- beginner
+- intermediate
+- advanced
+
+### Frontend Validation
+
+Frontend validation includes:
+
+- Required form fields.
+- Email input validation.
+- Password confirmation.
+- Minimum password length.
+- Positive numeric values.
+- Non-negative calorie values.
+- Date inputs.
+- User selection for administrative record creation.
+- Confirmation before deleting records.
+
+Backend validation remains authoritative because frontend validation can be bypassed.
+
+---
+
+## 17. Request and Error Logging
+
+FitTrack implements centralized request and error logging.
+
+### Request Logging
+
+Implemented in:
+
+`backend/middleware/RequestLogMiddleware.php`
+
+Request logs are stored in:
+
+`backend/logs/info.log`
+
+Recorded information includes:
+
+- Date and time.
+- HTTP request method.
+- Requested endpoint.
+- HTTP response status.
+- Authenticated user ID.
+- User role.
+- Request execution time.
+
+### Error Logging
+
+Implemented in:
+
+`backend/middleware/ErrorMiddleware.php`
+
+Error logs are stored in:
+
+`backend/logs/error.log`
+
+The error logging mechanism records authentication failures, authorization failures, and unexpected server errors.
+
+### Logger Utility
+
+Reusable logging functionality is implemented in:
+
+`backend/utils/Logger.php`
+
+Passwords and JWT tokens are not intentionally recorded in application logs.
+
+Runtime log files are excluded from Git.
+
+The logs directory is retained through `.gitkeep`.
+
+---
+
+## 18. Security and Git Configuration
+
+FitTrack implements the following security measures:
+
+- PDO prepared statements.
+- Backend input validation.
+- Secure password hashing.
+- Secure password verification.
+- JWT authentication.
+- JWT token expiration.
+- Role-based authorization.
+- Record ownership protection.
+- Password removal from user API responses.
+- Centralized error handling.
+- Request and error logging.
+- Environment-based JWT secret configuration.
+- Local CORS configuration.
+- Apache access restriction configuration.
+- Frontend authentication guards.
+
+The `.gitignore` file excludes sensitive and unnecessary files.
+
+The following files and directories must not be committed:
+
+```text
+backend/config/config.php
+backend/logs/info.log
+backend/logs/error.log
+backend/vendor/
+.env
+```
+
+Composer dependency definitions and the lock file are included so that dependencies can be installed after cloning.
+
+Real database credentials, JWT secrets, and private passwords must never be committed to GitHub.
+
+The local PHP built-in server is intended for development only.
+
+Production deployment requires HTTPS, secure server configuration, appropriate document-root restrictions, and protected environment variables.
+
+---
+
+## 19. Testing
+
+### Milestone 1 Testing
+
+- SPA navigation.
+- Dashboard loading.
+- Responsive sidebar.
+- Mobile viewport testing.
+- ERD rendering.
+
+### Milestone 2 Testing
+
+- Database connection.
+- DAO methods.
+- Database CRUD operations.
+- PHP syntax validation.
+
+### Milestone 3 Testing
+
+- REST API endpoints.
+- Service-layer functionality.
+- JSON responses.
+- Swagger documentation.
+- External API integration.
+
+### Milestone 4 Backend Testing
+
+The following tests were performed locally during development:
+
+| Test | Expected Result | Status |
+|---|---|---|
+| User registration | 201 | Passed |
+| Invalid registration data | 400 | Passed |
+| User login | 200 | Passed |
+| Admin login | 200 | Passed |
+| Invalid login credentials | 401 | Passed |
+| Protected endpoint without token | 401 | Passed |
+| Protected endpoint with valid token | 200 | Passed |
+| USER accessing admin endpoint | 403 | Passed |
+| USER accessing own profile | 200 | Passed |
+| USER accessing another user's profile | 403 | Passed |
+| ADMIN accessing user list | 200 | Passed |
+| GET workouts | 200 | Passed |
+| GET meals | 200 | Passed |
+| GET hydration | 200 | Passed |
+| GET motivation | 200 | Passed |
+| GET progress | 200 | Passed |
+| GET exercises | 200 | Passed |
+| Create exercise | 201 | Passed |
+| Update exercise | 200 | Passed |
+| Delete exercise | 200 | Passed |
+| Retrieve deleted exercise | 404 | Passed |
+| Create hydration record | 201 | Passed |
+| Retrieve hydration record | 200 | Passed |
+| Update hydration record | 200 | Passed |
+| Delete hydration record | 200 | Passed |
+| External API request | 200 | Passed |
+| Request logging | Log generated | Passed |
+| Authentication and authorization error logging | Log generated | Passed |
+| PHP syntax validation during development | No syntax errors | Passed |
+| Updated Swagger request schema generation | Schema displayed | Passed |
+
+### Frontend Integration Testing
+
+| Feature | Status |
+|---|---|
+| User registration | Passed |
+| User login | Passed |
+| Admin login | Passed |
+| Dashboard data loading | Passed |
+| Exercise catalog loading | Passed |
+| Exercise filtering | Passed |
+| Admin exercise CRUD | Passed |
+| Workout management | Passed |
+| Meal management | Passed |
+| Hydration management | Passed |
+| Progress management | Passed |
+| Random motivational quote generation | Passed |
+| Saving motivational quotes | Passed |
+| Motivation page functionality | Passed |
+| Administrative page controls | Passed |
+
+Testing was performed manually using Swagger UI and the local frontend.
+
+A complete automated regression test suite has not been implemented.
+
+Individual administrative CRUD operations for every resource and token expiration behavior require additional verification before final deployment.
+
+---
+
+## 20. Milestone Implementation and Roadmap
+
+### Milestone 1 – Project Setup and Static Frontend
+
+Implemented:
+
+- Project folder structure.
+- Responsive Bootstrap interface.
+- Hash-based SPA navigation.
+- Initial application pages.
+- Initial database ERD.
+- README documentation.
+- AGENTS.md development guidelines.
+- AI usage documentation.
 
 ### Milestone 2 – Database and DAO Layer
 
-Implemented and tested locally:
+Implemented:
 
-- Create the MySQL database.
+- MySQL database.
+- Seven database entities.
+- Primary and foreign keys.
+- Sample database records.
+- PDO database connection.
+- Reusable BaseDao class.
+- Entity-specific DAO classes.
+- CRUD operations.
+- Prepared SQL statements.
+- Database configuration example.
+- SQL schema and sample data.
 
-- Implement at least five related tables.
+BaseDao provides reusable methods:
 
-- Define primary and foreign keys.
+- `query()`
+- `query_unique()`
+- `get_all()`
+- `get_by_id()`
+- `add()`
+- `update()`
+- `delete()`
 
-- Insert sample data.
+### Milestone 3 – Business Logic, REST API and OpenAPI
 
-- Implement PDO database connectivity.
+Implemented:
 
-- Create a BaseDao class.
+- Service classes for all seven entities.
+- Application-specific business logic.
+- Input validation.
+- FlightPHP REST API routes.
+- CRUD operations.
+- JSON responses.
+- HTTP status codes.
+- Swagger/OpenAPI documentation.
+- External API integration.
 
-- Implement DAO classes and CRUD operations.
+### Milestone 4 – Authentication and Authorization
 
-- Provide an SQL export.
+Implemented:
 
-- Keep sensitive database configuration out of Git.
+- User registration.
+- User login.
+- Secure password hashing.
+- Password verification.
+- JWT token generation.
+- JWT token validation.
+- Token expiration configuration.
+- Authentication middleware.
+- Role-based authorization middleware.
+- ADMIN and USER roles.
+- Record ownership checks.
+- Protected REST API endpoints.
+- Request logging.
+- Error logging.
+- JWT environment configuration.
+- Updated Swagger security documentation.
+- Improved Swagger request body schemas.
+- External API correction using DummyJSON.
 
-### Milestone 3 – Services and REST API
+Additional frontend work completed during Milestone 4:
 
-Planned tasks:
-
-- Implement service classes.
-
-- Add business logic and validation.
-
-- Create REST API endpoints using FlightPHP.
-
-- Implement CRUD operations.
-
-- Return JSON responses and appropriate HTTP status codes.
-
-- Document endpoints using Swagger/OpenAPI.
-
-- Implement the external API service and endpoint.
-
-- Handle external API errors and timeouts.
-
-### Milestone 4 – Authentication and Frontend Integration
-
-Planned tasks:
-
-- Implement user registration and login.
-
-- Hash passwords securely.
-
-- Implement JWT authentication.
-
-- Implement role-based access control.
-
-- Add authentication and authorization middleware.
-
-- Implement request and error logging.
-
-- Connect frontend pages to backend REST endpoints.
-
-- Replace demonstration data with real database data.
-
-- Implement AJAX-based CRUD operations.
-
-- Display external API results in the frontend.
+- Centralized API configuration.
+- Shared RestClient.
+- Frontend service classes.
+- Frontend controllers.
+- Login and registration integration.
+- JWT session management.
+- Protected SPA navigation.
+- Role-based interface controls.
+- Database-connected fitness pages.
+- Dashboard statistics.
+- Profile integration.
+- Motivational quote integration.
+- Frontend form validation.
 
 ### Milestone 5 – Finalization and Deployment
 
-Planned tasks:
+Remaining work:
 
-- Organize frontend JavaScript using an MVC-style structure.
-
-- Implement client-side and server-side validation.
-
-- Complete integration testing.
-
-- Deploy the application.
-
+- Review and finalize frontend MVC organization.
+- Complete frontend and backend validation review.
+- Perform additional integration and security testing.
+- Review remaining interface limitations.
 - Configure the production database.
+- Configure production environment variables.
+- Configure HTTPS and production CORS.
+- Deploy the application.
+- Provide a public application URL.
+- Complete final documentation.
 
-- Document test accounts.
+---
 
-- Provide the live application URL.
+## 21. Current Limitations
 
-- Complete the final README and documentation.
+The database, DAO layer, service layer, REST API, authentication, authorization, logging, Swagger documentation, and core frontend integration are implemented.
 
-## 14. Security and Git Configuration
+The following areas require further work or verification:
 
-The project includes a `.gitignore` file to prevent sensitive and unnecessary files from being committed.
+- Complete automated regression testing.
+- Additional administrative CRUD testing.
+- Additional record ownership and security testing.
+- Token expiration testing.
+- Final frontend MVC review.
+- Final frontend validation review.
+- Production server configuration.
+- Production deployment.
+- Public application URL.
 
-Ignored files include:
+The application currently uses fixed workout and hydration goals.
 
-- Environment files containing secrets
+Workout sets, repetitions, meal protein tracking, and personalized fitness goals are not implemented as database-backed features.
 
-- Private PHP configuration files
+Persistent remember-me authentication is not implemented.
 
-- Dependency directories
+The external API requires an active internet connection.
 
-- Runtime logs
+The current application is configured for local development.
 
-- Temporary files
+---
 
-- Local editor configuration
+## 22. AI Usage
 
-Empty backend folders are preserved using `.gitkeep` files.
-
-Real database credentials and JWT secrets must not be committed to GitHub.
-
-## 15. AI Usage
-
-ChatGPT was used as a development assistant during Milestone 1.
+ChatGPT was used as a development assistant during the project.
 
 AI assistance included:
 
-- Project structure planning
+- Project structure planning.
+- SPA navigation.
+- Database design.
+- DAO implementation assistance.
+- Service and route implementation assistance.
+- Authentication and authorization assistance.
+- JWT configuration.
+- Middleware implementation.
+- Role-based access control.
+- Swagger documentation.
+- External API troubleshooting.
+- Frontend REST API integration.
+- Frontend services and controllers.
+- Form validation.
+- Dashboard calculations.
+- Debugging and troubleshooting.
+- Security configuration.
+- Documentation improvements.
 
-- SPA navigation
+AI-generated suggestions were reviewed and manually tested during development.
 
-- Bootstrap page development
-
-- Database ERD planning
-
-- Documentation
-
-- Debugging and troubleshooting
-
-AI-generated suggestions were reviewed and tested during development.
-
-Identified AI issues and corrections are documented in:
+AI usage documentation is available here:
 
 [AI Usage Log](docs/AI_LOG.md)
 
-Development guidelines are documented in:
+Development guidelines are available here:
 
 [AGENTS.md](AGENTS.md)
 
-## 16. Author
+---
 
-**Lejla Morankic**  
+## 23. Author
 
-International Burch University  
+**Lejla Morankic**
+
+International Burch University
 
 Web Programming – Semester Project
 
 ---
 
-**Project Status:** Milestone 2 database and DAO layer implemented and tested locally. GitHub submission pending verification.
+**Project Status:** Milestone 4 authentication, authorization, logging, REST API documentation, and core frontend integration are implemented. Local manual testing has been performed. Final verification and production deployment remain planned for Milestone 5.

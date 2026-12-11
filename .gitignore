@@ -27,3 +27,18 @@ Thumbs.db
 *.tmp
 *.bak
 *.swp
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private configuration
+backend/config/config.php
+
+# Application logs
+backend/logs/*
+!backend/logs/.gitkeep
+
+# Composer dependencies
+backend/vendor/
