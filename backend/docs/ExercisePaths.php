@@ -5,6 +5,7 @@ use OpenApi\Attributes as OA;
 class ExercisePaths
 {
     // GET ALL EXERCISES
+
     #[OA\Get(
         path: "/exercises",
         summary: "Get all exercises",
@@ -58,7 +59,9 @@ class ExercisePaths
     {
     }
 
+
     // GET EXERCISES BY MUSCLE GROUP
+
     #[OA\Get(
         path: "/exercises/muscle/{muscle_group}",
         summary: "Get exercises by muscle group",
@@ -83,9 +86,7 @@ class ExercisePaths
                 description: "Exercises retrieved successfully",
                 content: new OA\JsonContent(
                     type: "array",
-                    items: new OA\Items(
-                        type: "object"
-                    )
+                    items: new OA\Items(type: "object")
                 )
             ),
             new OA\Response(
@@ -106,7 +107,9 @@ class ExercisePaths
     {
     }
 
+
     // GET EXERCISE BY ID
+
     #[OA\Get(
         path: "/exercises/{id}",
         summary: "Get exercise by ID",
@@ -173,7 +176,9 @@ class ExercisePaths
     {
     }
 
+
     // POST CREATE EXERCISE
+
     #[OA\Post(
         path: "/exercises",
         summary: "Create a new exercise",
@@ -254,7 +259,9 @@ class ExercisePaths
     {
     }
 
+
     // PUT UPDATE EXERCISE
+
     #[OA\Put(
         path: "/exercises/{id}",
         summary: "Update an existing exercise",
@@ -333,7 +340,9 @@ class ExercisePaths
     {
     }
 
+
     // DELETE EXERCISE
+
     #[OA\Delete(
         path: "/exercises/{id}",
         summary: "Delete an exercise",
@@ -378,6 +387,10 @@ class ExercisePaths
             new OA\Response(
                 response: 404,
                 description: "Exercise not found"
+            ),
+            new OA\Response(
+                response: 409,
+                description: "Exercise is used in existing workouts"
             ),
             new OA\Response(
                 response: 500,

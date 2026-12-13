@@ -604,6 +604,22 @@ The frontend also supports generating and saving quotes retrieved through the ba
 - Modern web browser
 - Internet connection for external API requests and externally hosted frontend resources
 
+## Test Accounts
+
+The following accounts are available for local
+development and project demonstration.
+
+| Role | Email | Password |
+|---|---|---|
+| ADMIN | admin@example.com | FitTrackDemoAdmin2026! |
+| USER | user@example.com | FitTrackDemoUser2026! |
+
+Both accounts are included in database/fittrack.sql
+and have been tested successfully.
+
+These accounts are intended for local demonstration
+only and must not be used in production.
+
 ### 10.1 Clone the Repository
 
 ```bash
@@ -652,48 +668,40 @@ composer install
 
 ### 10.4 JWT Secret Configuration
 
-Before starting the backend, generate a secure JWT secret.
-
-Windows PowerShell:
+Generate a secure JWT secret once using:
 
 ```powershell
-$env:JWT_SECRET = php -r "echo bin2hex(random_bytes(32));"
+& "C:\xampp82\php\php.exe" -r "echo bin2hex(random_bytes(32));"
 ```
 
-Linux or macOS:
+Store the generated secret under the `jwt_secret`
+configuration key in the private file:
 
-```bash
-export JWT_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
-```
-
-The configured JWT secret must contain at least 32 bytes.
+`backend/config/config.php`
 
 FitTrack uses:
 
-- Signing algorithm: HS256.
-- Token expiration: 3600 seconds.
-- Environment-based secret configuration.
+- HS256 signing algorithm.
+- Token expiration of 3600 seconds.
+- A stable, locally configured JWT secret.
 
-The JWT secret must never be committed to GitHub.
-
-Generating a new secret invalidates previously issued tokens.
+The private configuration file must never be committed
+to GitHub.
 
 ### 10.5 Start the Backend
 
+Ensure that MySQL is running.
+
 Open a terminal in the backend directory.
 
-Ensure that MySQL is running and the JWT secret is configured in the same terminal.
+```powershell
+& "C:\xampp82\php\php.exe" -S localhost:8000 server.php
+```
+
+Alternatively, if PHP is available in PATH:
 
 ```bash
 php -S localhost:8000 server.php
-```
-
-For the local Windows XAMPP installation:
-
-```powershell
-$env:JWT_SECRET = & "C:\xampp82\php\php.exe" -r "echo bin2hex(random_bytes(32));"
-
-& "C:\xampp82\php\php.exe" -S localhost:8000 server.php
 ```
 
 Backend URL:

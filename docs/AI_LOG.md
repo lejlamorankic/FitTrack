@@ -1,4 +1,3 @@
-
 # AI Usage Log – FitTrack
 
 ## Project Information
@@ -10,22 +9,19 @@
 **Milestones Covered:** Milestones 1–4  
 **Current Milestone:** Milestone 4  
 **AI Tool:** ChatGPT  
-**Last Updated:** December 11, 2026
+**Last Updated:** December 13, 2026
 
 ---
 
 ## 1. Purpose of AI Usage
 
-ChatGPT was used as a development assistant throughout the development of the FitTrack application.
+ChatGPT was used as a development assistant throughout
+the development of the FitTrack application.
 
-AI assistance supported project planning, implementation, debugging, documentation, security configuration, and learning.
-
-The student reviewed the generated suggestions, implemented changes in the local development environment, and performed manual testing.
-
-AI assistance included:
+AI assistance supported:
 
 - Project architecture and folder organization.
-- Frontend page development.
+- Frontend development.
 - Single Page Application navigation.
 - Database design and ERD creation.
 - SQL schema development.
@@ -45,99 +41,332 @@ AI assistance included:
 - Git and GitHub guidance.
 - Project documentation.
 
+AI-generated suggestions were reviewed and adapted
+to the actual project structure.
+
+Implementation and manual testing were performed
+in the local development environment by the student.
+
+The prompts listed in this document are representative
+summaries of development requests rather than verbatim
+copies of every conversation.
+
 ---
 
 ## 2. Milestone 1 – Project Setup and Static Frontend
 
-### Example 1 – SPA Navigation
+### AI Tool Used
 
-**Task:** Implement navigation between frontend pages without full page reloads.
+ChatGPT was used for project planning, frontend development,
+SPA navigation, database planning, and documentation.
 
-**AI Assistance:** ChatGPT suggested using JavaScript, URL hashes, and the Fetch API to dynamically load HTML views.
+### AI-Assisted Implementation
 
-**Implementation:** A `spa.js` file was created to load HTML templates from `frontend/views/` into the main application container.
+#### SPA Navigation
 
-**Verification:** All nine initial application pages were opened successfully through SPA navigation. The sidebar and main layout remained in place while the page content changed.
+**Task:** Implement navigation between frontend pages
+without full page reloads.
 
-### Example 2 – Responsive Frontend
+**AI Assistance:** ChatGPT suggested using JavaScript,
+URL hashes, and the Fetch API to dynamically load views.
 
-**Task:** Create a static frontend customized for a fitness tracking application.
+**Implementation:** The `frontend/js/spa.js` file loads
+individual HTML templates from `frontend/views/`
+into the main application container.
 
-**AI Assistance:** ChatGPT generated and customized Bootstrap layouts using the SB Admin template.
+**Verification:** All nine initial application pages
+were opened successfully through SPA navigation.
 
-**Implementation:** Dashboard, Exercises, Workouts, Meals, Hydration, Progress, Profile, Login, and Register pages were created.
+The sidebar and main layout remained in place
+while the page content changed.
 
-**Verification:** All nine pages were tested in the browser. Mobile navigation was tested using Microsoft Edge Developer Tools at a viewport width of 400 pixels.
+#### Responsive Frontend
 
-### Example 3 – Database Planning
+**Task:** Create a responsive fitness tracking interface.
 
-**Task:** Design a relational database containing at least five related entities.
+**AI Assistance:** ChatGPT assisted with Bootstrap layouts
+and customization of the SB Admin template.
 
-**AI Assistance:** ChatGPT suggested an initial database structure containing six entities and their relationships.
+**Implementation:** The following initial pages were created:
 
-**Implementation:** A Mermaid Entity-Relationship Diagram was created in `docs/erd.md`.
+- Dashboard
+- Exercises
+- Workouts
+- Meals
+- Hydration
+- Progress
+- Profile
+- Login
+- Register
 
-**Verification:** The diagram was rendered successfully in VS Code Markdown Preview.
+**Verification:** All initial pages were tested in the browser.
 
-The initial database design was subsequently expanded and refined during Milestone 2.
+Mobile sidebar navigation was tested using Microsoft Edge
+Developer Tools at a viewport width of 400 pixels.
+
+#### Database Planning
+
+**Task:** Design a relational database containing
+at least five related entities.
+
+**AI Assistance:** ChatGPT suggested six initial entities
+with primary keys, foreign keys, and relationships.
+
+**Implementation:** A Mermaid ERD was created
+in `docs/erd.md`.
+
+**Verification:** The initial diagram was successfully
+rendered in VS Code Markdown Preview.
+
+The database structure was expanded during Milestone 2.
+
+### Important AI Prompts
+
+1. "Help me organize the FitTrack project into frontend
+   and backend folders according to the project requirements."
+
+2. "Create a JavaScript SPA that loads HTML pages
+   without reloading the entire application."
+
+3. "Create responsive Bootstrap pages for FitTrack."
+
+4. "Create an ERD with related database entities,
+   primary keys, and foreign keys."
+
+5. "Help me verify the Milestone 1 requirements."
+
+### AI Mistakes and Corrections
+
+#### Issue 1 – Incorrect Live Server URL
+
+**AI Suggestion:** ChatGPT provided a Live Server URL
+without considering the actual workspace root.
+
+**Problem:** The suggested URL did not match
+the local development environment.
+
+**Detection:** The browser displayed a connection error.
+
+**Correction:** The actual workspace structure and
+Live Server configuration were inspected.
+
+The correct application address was identified.
+
+**Result:** The dashboard loaded successfully,
+and SPA navigation could be tested.
+
+The frontend server configuration was subsequently
+changed during Milestone 4.
+
+#### Issue 2 – Incorrect Git Ignore Rule
+
+**AI Suggestion:** The original `.gitignore` rule ignored
+the entire backend logs directory.
+
+**Problem:** The `.gitkeep` file was also ignored.
+
+**Detection:** Git ignore rules were inspected while
+preparing the required project folder structure.
+
+**Correction:** The incorrect rule was replaced with:
+
+```gitignore
+backend/logs/*
+!backend/logs/.gitkeep
+*.log
+```
+
+**Result:** The logs directory structure could be retained
+without committing generated log files.
+
+### Milestone 1 Status
+
+- Project structure implemented.
+- Responsive frontend implemented.
+- SPA navigation tested.
+- Initial ERD created.
+- Initial documentation prepared.
 
 ---
 
 ## 3. Milestone 2 – Database and DAO Layer
 
-### Example 1 – Database Schema
+### AI Tool Used
 
-**Task:** Implement a relational database for the FitTrack application.
+ChatGPT was used for database development,
+SQL statements, PDO configuration,
+and DAO implementation.
 
-**AI Assistance:** ChatGPT assisted with SQL table definitions, primary keys, foreign keys, data types, and sample records.
+### AI-Assisted Implementation
 
-**Implementation:** The database was expanded to include seven main entities:
+#### Database Schema
 
-1. Users
-2. Exercises
-3. Workouts
-4. Meals
-5. Hydration
-6. Motivation
-7. Progress
+**Task:** Implement a relational MySQL database.
 
-The database schema and sample data were stored in `database/fittrack.sql`.
+**AI Assistance:** ChatGPT assisted with table definitions,
+data types, primary keys, foreign keys, relationships,
+and sample records.
 
-**Verification:** The database was imported into the local MySQL environment and inspected using database management tools.
+**Implementation:** Seven database entities were implemented:
 
-### Example 2 – Reusable BaseDao
+1. users
+2. exercises
+3. workouts
+4. meals
+5. hydration
+6. progress
+7. motivation
 
-**Task:** Implement reusable database access methods.
+The database schema is stored in:
 
-**AI Assistance:** ChatGPT suggested a BaseDao class using PDO and prepared statements.
+`database/fittrack.sql`
 
-**Implementation:** The BaseDao class provides reusable methods for retrieving, inserting, updating, and deleting database records.
+**Verification:** The database was imported into the local
+MySQL environment and inspected using database management tools.
 
-Entity-specific DAO classes were implemented for all seven database entities.
+#### BaseDao Implementation
 
-**Verification:** Database connectivity and DAO operations were tested during development.
+**Task:** Create reusable database access methods.
 
-### Example 3 – Database Configuration
+**AI Assistance:** ChatGPT suggested a reusable BaseDao
+using PDO and prepared statements.
 
-**Task:** Separate database credentials from public source code.
+**Implementation:** BaseDao provides reusable methods for:
 
-**AI Assistance:** ChatGPT assisted with database configuration files and Git exclusion rules.
+- `get_all()`
+- `get_by_id()`
+- `add()`
+- `update()`
+- `delete()`
+- `query()`
+- `query_unique()`
 
-**Implementation:** A configuration example was provided, while the private database configuration was excluded from Git.
+Entity-specific DAO classes were implemented
+for all seven database entities.
 
-**Verification:** Git tracking was inspected to confirm that private configuration files were not included.
+**Verification:** Database connectivity and DAO operations
+were tested during development.
+
+#### Database Configuration
+
+**Task:** Protect private database configuration.
+
+**AI Assistance:** ChatGPT assisted with database connection
+configuration and Git exclusion rules.
+
+**Implementation:** A public configuration example was provided.
+
+Private database configuration was excluded
+from version control.
+
+### Important AI Prompts
+
+1. "Create a MySQL database schema for FitTrack
+   with related database entities."
+
+2. "Implement a reusable BaseDao using PDO
+   and prepared statements."
+
+3. "Create DAO classes for every database entity."
+
+4. "Explain how CRUD operations work."
+
+5. "Help me test database connectivity and DAO operations."
+
+### AI Mistakes and Corrections
+
+The following issues concern the database and DAO design
+introduced during Milestone 2 and were identified or
+addressed during subsequent project development.
+
+#### Issue 1 – Generic Primary Key Assumption
+
+**AI Suggestion:** The reusable BaseDao design used
+`id` as the default primary key column.
+
+**Problem:** FitTrack tables use entity-specific primary keys,
+such as `user_id`, `exercise_id`, and `progress_id`.
+
+Using the generic default without specifying the actual
+primary key would result in incorrect SQL queries.
+
+**Detection:** The DAO implementation was compared
+with the actual MySQL table structure and service methods.
+
+**Correction:** Entity-specific primary key names were
+supplied through DAO overrides or service method calls.
+
+Examples include:
+
+- `user_id`
+- `exercise_id`
+- `workout_id`
+- `meal_id`
+- `hydration_id`
+- `progress_id`
+- `motivation_id`
+
+**Result:** The relevant database operations use
+the actual primary key names.
+
+#### Issue 2 – Outdated Database Design Documentation
+
+**AI Suggestion:** The initial ERD described six entities
+and included generic primary keys and additional fields
+from the original frontend design.
+
+**Problem:** After the Milestone 2 database was implemented,
+the initial diagram was no longer consistent with
+the seven actual database tables.
+
+The motivation entity was missing.
+
+Some table names and attributes also differed
+from the implemented SQL schema.
+
+**Detection:** During the Milestone 4 documentation review,
+the original ERD was compared with `database/fittrack.sql`.
+
+**Correction:** The ERD was updated to include all seven
+entities, actual database column names, primary keys,
+foreign keys, and cardinalities.
+
+**Result:** The corrected Mermaid diagram rendered
+successfully and displayed all seven entities
+and six relationships.
+
+### Milestone 2 Status
+
+- MySQL database implemented.
+- Seven entities implemented.
+- Database relationships implemented.
+- BaseDao implemented.
+- Entity-specific DAO classes implemented.
+- PDO prepared statements implemented.
+- Database operations tested during development.
 
 ---
 
 ## 4. Milestone 3 – Business Logic, REST API and OpenAPI
 
-### Example 1 – Service Layer
+### AI Tool Used
 
-**Task:** Implement business logic separately from database access.
+ChatGPT was used for business logic,
+service-layer implementation, REST API routes,
+Swagger documentation, and external API integration.
 
-**AI Assistance:** ChatGPT assisted with service classes and application-specific validation rules.
+### AI-Assisted Implementation
 
-**Implementation:** Service classes were implemented for all seven database entities.
+#### Business Logic Layer
+
+**Task:** Implement application logic separately
+from database access.
+
+**AI Assistance:** ChatGPT assisted with service classes
+and application-specific validation rules.
+
+**Implementation:** Services were implemented
+for all seven database entities.
 
 The service layer handles:
 
@@ -145,166 +374,316 @@ The service layer handles:
 - Data type validation.
 - Numeric constraints.
 - Date validation.
+- Record existence checks.
 - Application-specific business rules.
 - Communication with the DAO layer.
 
-**Verification:** Service functionality was tested through REST API requests.
+**Verification:** Services were tested through
+local REST API requests.
 
-### Example 2 – REST API Routes
+#### REST API Routes
 
-**Task:** Implement CRUD endpoints using FlightPHP.
+**Task:** Implement CRUD operations using FlightPHP.
 
-**AI Assistance:** ChatGPT suggested route definitions, request processing, JSON responses, and HTTP status codes.
+**AI Assistance:** ChatGPT assisted with route definitions,
+request processing, JSON responses, and HTTP status codes.
 
-**Implementation:** FlightPHP routes were implemented for users, exercises, workouts, meals, hydration, motivation, and progress.
+**Implementation:** REST API routes were implemented for:
 
-**Verification:** API requests were executed locally to verify endpoint accessibility and JSON responses.
+- Users
+- Exercises
+- Workouts
+- Meals
+- Hydration
+- Progress
+- Motivation
 
-### Example 3 – Swagger Documentation
+The API supports GET, POST, PUT, and DELETE operations.
+
+**Verification:** API requests were executed locally
+to verify endpoint functionality and JSON responses.
+
+#### Swagger Documentation
 
 **Task:** Document REST API endpoints using OpenAPI.
 
-**AI Assistance:** ChatGPT assisted with PHP OpenAPI attributes, endpoint descriptions, request bodies, parameters, and response definitions.
+**AI Assistance:** ChatGPT assisted with PHP OpenAPI
+attributes, endpoint descriptions, parameters,
+request bodies, and response definitions.
 
-**Implementation:** Separate OpenAPI documentation files were created for application resources.
+**Implementation:** Separate documentation files
+were created for the application resources.
 
-**Verification:** Swagger UI was opened locally and used to inspect and test API endpoints.
+**Verification:** Swagger UI was opened locally
+and used to inspect and test API endpoints.
 
-### Example 4 – External API Integration
+#### External API Integration
 
-**Task:** Integrate an external API that provides motivational quotes.
+**Task:** Integrate an external motivational quote API.
 
-**AI Assistance:** ChatGPT assisted with the initial ZenQuotes integration and response processing.
+**AI Assistance:** ChatGPT initially assisted with
+the ZenQuotes API integration.
 
-**Implementation:** The external API request was placed in the MotivationService.
+**Implementation:** External API communication
+was placed in MotivationService.
 
-**Verification:** Connectivity problems were identified during development.
+Connectivity problems were identified during development.
 
-The external API integration was corrected during Milestone 4 by replacing ZenQuotes with DummyJSON.
+The integration was subsequently corrected
+during Milestone 4 by replacing ZenQuotes with DummyJSON.
+
+### Important AI Prompts
+
+1. "Implement a service class for every database entity."
+
+2. "Add business logic and validation to the service layer."
+
+3. "Create FlightPHP routes for CRUD operations."
+
+4. "Create Swagger documentation using OpenAPI attributes."
+
+5. "Integrate an external motivational quote API."
+
+6. "Help me test the API endpoints and correct errors."
+
+### AI Mistakes and Corrections
+
+#### Issue 1 – External API Connectivity
+
+**AI Suggestion:** ChatGPT initially recommended
+using the ZenQuotes API.
+
+**Problem:** The external API integration experienced
+connectivity and response problems.
+
+**Detection:** External API requests did not reliably
+return the expected data.
+
+**Correction:** ZenQuotes was replaced with DummyJSON.
+
+The MotivationService, API configuration,
+and relevant documentation were updated.
+
+The integration now uses:
+
+https://dummyjson.com/quotes/random
+
+**Result:** The updated endpoint returned HTTP 200
+with valid motivational quote data during testing.
+
+#### Issue 2 – Generic Swagger Request Bodies
+
+**AI Suggestion:** Earlier OpenAPI documentation
+used generic JSON object definitions with
+`additionalProperties: true`.
+
+**Problem:** Swagger displayed generic example fields
+such as `additionalProp1` instead of actual application data.
+
+**Detection:** Request examples were inspected in Swagger UI.
+
+**Correction:** Generic request definitions were replaced
+with concrete properties, data types, required fields,
+examples, and validation constraints.
+
+**Result:** Swagger displayed meaningful request examples
+that correspond to the backend service fields.
+
+### Milestone 3 Status
+
+- Business logic implemented.
+- Service layer implemented.
+- FlightPHP REST API routes implemented.
+- Backend validation implemented.
+- Swagger documentation implemented.
+- External API integration implemented
+  and subsequently corrected.
 
 ---
 
-## 5. Milestone 4 – Authentication, Authorization and Security
+## 5. Milestone 4 – Authentication, Authorization,
+## Middleware, Logging and Connected Frontend
 
-### Example 1 – User Registration
+### AI Tool Used
+
+ChatGPT was used for authentication, authorization,
+JWT configuration, middleware, logging, frontend
+integration, debugging, and documentation.
+
+### AI-Assisted Implementation
+
+#### User Registration
 
 **Task:** Implement secure user registration.
 
-**AI Assistance:** ChatGPT assisted with registration validation, duplicate email checking, password hashing, and automatic role assignment.
+**AI Assistance:** ChatGPT assisted with input validation,
+duplicate email checking, password hashing,
+and automatic role assignment.
 
-**Implementation:** Registration was implemented through the authentication service and authentication routes.
+**Implementation:**
 
-Passwords are hashed using PHP's `password_hash()` function.
+- AuthService handles registration logic.
+- Passwords are hashed using `password_hash()`.
+- Newly registered accounts receive the USER role.
+- Authentication routes return JSON responses.
 
-Newly registered accounts receive the USER role automatically.
+**Verification:** Valid registration returned HTTP 201.
+Invalid registration data returned HTTP 400.
 
-**Verification:** Valid registration returned HTTP 201. Invalid registration data returned HTTP 400.
+Frontend registration was also tested.
 
-### Example 2 – Login and JWT Authentication
+#### User Login and JWT Authentication
 
 **Task:** Authenticate users and generate JWT access tokens.
 
-**AI Assistance:** ChatGPT assisted with Firebase PHP-JWT configuration, password verification, token generation, and token expiration.
+**AI Assistance:** ChatGPT assisted with Firebase PHP-JWT,
+password verification, token generation,
+expiration, and authentication responses.
 
-**Implementation:** Login verifies passwords using `password_verify()`.
+**Implementation:**
 
-Successful authentication returns user information and a JWT access token.
+- Passwords are verified using `password_verify()`.
+- Successful login returns user information
+  and a JWT access token.
+- JWT uses the HS256 signing algorithm.
+- Tokens expire after 3600 seconds.
+- The signing secret is stored in the private local
+  `backend/config/config.php` file.
+- `JwtConfig.php` handles JWT configuration.
+- The private configuration file is excluded from Git.
 
-The JWT configuration uses:
+**Verification:** ADMIN and USER login were tested successfully.
 
-- HS256 signing algorithm.
-- Environment-based JWT secret.
-- Token expiration of 3600 seconds.
+Invalid login credentials returned HTTP 401.
 
-**Verification:** USER and ADMIN login requests were tested successfully. Invalid login credentials returned HTTP 401.
+A stable JWT configuration was also tested by restarting
+the backend server.
 
-Token expiration is configured but has not been separately verified through a complete expiration test.
+Complete token expiration testing remains subject
+to final regression verification.
 
-### Example 3 – Authentication Middleware
+#### Authentication Middleware
 
-**Task:** Protect REST API endpoints from unauthenticated access.
+**Task:** Protect REST API endpoints.
 
-**AI Assistance:** ChatGPT assisted with extracting bearer tokens, validating JWT signatures, and handling authentication errors.
+**AI Assistance:** ChatGPT assisted with extracting bearer
+tokens, validating signatures, checking JWT validity,
+and handling unauthorized requests.
 
-**Implementation:** Authentication middleware was added to protected routes.
+**Implementation:** AuthMiddleware protects authenticated
+API routes.
 
 **Verification:**
 
-- Requests without authentication returned HTTP 401.
-- Requests with valid authentication returned HTTP 200.
+- Missing authentication returned HTTP 401.
+- Valid authentication allowed protected API access.
+- Successful authenticated requests returned HTTP 200.
 
-### Example 4 – Role-Based Access Control
+#### Role-Based Access Control
 
-**Task:** Implement different permissions for administrators and regular users.
+**Task:** Implement administrator and regular user permissions.
 
-**AI Assistance:** ChatGPT assisted with role constants, authorization middleware, and permission checks.
+**AI Assistance:** ChatGPT assisted with role constants,
+authorization middleware, and permission checks.
 
-**Implementation:** Two roles were implemented:
+**Implementation:** The system supports two roles:
 
 - ADMIN
 - USER
 
-Administrators can manage the exercise catalog and access fitness records belonging to different users.
+Administrators can manage user accounts,
+the exercise catalog, and fitness records.
 
-Regular users can access and manage their own fitness records.
+Regular users can view exercises and manage
+their own fitness records.
 
-**Verification:** A regular user attempting to access an administrative endpoint received HTTP 403.
+RoleMiddleware is used for restricted endpoints.
 
-An administrator successfully accessed the user list.
+**Verification:** A regular user attempting to access
+an administrative endpoint received HTTP 403.
 
-### Example 5 – Record Ownership
+An administrator successfully retrieved the user list.
 
-**Task:** Prevent users from accessing or modifying records belonging to other users.
+#### Record Ownership
 
-**AI Assistance:** ChatGPT assisted with ownership checks and authenticated user ID assignment.
+**Task:** Prevent unauthorized access to another user's records.
 
-**Implementation:** Protected routes compare record ownership with the authenticated user.
+**AI Assistance:** ChatGPT assisted with ownership checks
+and authenticated user ID assignment.
 
-Regular users cannot select another user when creating their own fitness records.
+**Implementation:**
 
-Record ownership cannot be changed through update requests.
+- Regular users are restricted to their own records.
+- Administrators have broader access.
+- Regular user creation requests use the authenticated user ID.
+- Record ownership cannot be changed through update requests.
 
-**Verification:** Access to the authenticated user's own profile succeeded. Access to another user's profile was rejected with HTTP 403.
+**Verification:** Access to the authenticated user's own
+profile succeeded.
 
-Additional ownership tests across every resource remain planned.
+Access to another user's profile was rejected with HTTP 403.
 
-### Example 6 – Request and Error Logging
+Additional cross-user tests for every resource
+remain part of final verification.
 
-**Task:** Record application requests and security-related errors.
+#### Request Logging Middleware
 
-**AI Assistance:** ChatGPT assisted with a reusable Logger utility, request logging middleware, and centralized error handling.
+**Task:** Record backend API requests.
+
+**AI Assistance:** ChatGPT assisted with a reusable Logger
+utility and RequestLogMiddleware.
 
 **Implementation:** Request information is stored in:
 
 `backend/logs/info.log`
 
+Logged information includes:
+
+- Timestamp.
+- HTTP method.
+- API endpoint.
+- HTTP status code.
+- User ID.
+- User role.
+- Request execution time.
+
+Successful authentication and external API events
+are also logged.
+
+**Verification:** Request logs were inspected after
+successful and unsuccessful API requests.
+
+Successful login events were verified in the info log.
+
+#### Error Handling Middleware
+
+**Task:** Handle backend errors consistently.
+
+**AI Assistance:** ChatGPT assisted with centralized error
+handling and meaningful HTTP status codes.
+
+**Implementation:** ErrorMiddleware handles application
+exceptions and prevents unnecessary internal error
+details from being exposed to clients.
+
 Error information is stored in:
 
 `backend/logs/error.log`
 
-Logged request information includes HTTP method, endpoint, status code, authenticated user ID, role, and execution time.
+The application uses appropriate status codes,
+including 400, 401, 403, 404, 409, 500, 502, and 503.
 
-**Verification:** Request logs and authentication, authorization, and server error logs were inspected during development.
+**Verification:** Error logging and selected error
+responses were tested during development.
 
-### Example 7 – JWT Secret Protection
+#### External API Integration
 
-**Task:** Prevent sensitive JWT configuration from being committed to GitHub.
+**Task:** Provide motivational quotes through the frontend.
 
-**AI Assistance:** ChatGPT suggested loading the JWT secret from an environment variable.
+**AI Assistance:** ChatGPT assisted with DummyJSON integration,
+response validation, timeout configuration, and logging.
 
-**Implementation:** `JwtConfig.php` reads the JWT secret from `JWT_SECRET`.
-
-The secret is generated locally before starting the backend server.
-
-**Verification:** The backend was started with the environment variable configured, and authenticated API requests succeeded.
-
-### Example 8 – External API Correction
-
-**Task:** Correct the external motivational quote integration.
-
-**AI Assistance:** ChatGPT suggested replacing ZenQuotes with DummyJSON because of connectivity problems.
-
-**Implementation:** The application now retrieves quotes from:
+**Implementation:** The application retrieves random quotes from:
 
 https://dummyjson.com/quotes/random
 
@@ -312,17 +691,189 @@ The backend exposes:
 
 `GET /motivation/random`
 
-The endpoint returns a quote and its author.
+The endpoint returns the quote and author.
 
-**Verification:** The updated endpoint returned HTTP 200 with a valid JSON response. Random quote generation was also tested through the frontend.
+The frontend allows users to retrieve motivational quotes
+and save selected quotes to the database.
 
-### Example 9 – Updated Swagger Documentation
+External API calls, successful responses, and failures
+are recorded through the Logger utility.
 
-**Task:** Document authenticated endpoints and their actual request structures.
+The service handles connection failures and invalid
+external responses.
 
-**AI Assistance:** ChatGPT assisted with JWT bearer authentication, role descriptions, HTTP status codes, and concrete request body schemas.
+**Verification:** Random quote generation was tested
+through the frontend.
 
-**Implementation:** All nine OpenAPI documentation files were reviewed:
+An external API connection failure was simulated
+during local testing.
+
+The backend returned HTTP 503.
+
+The correct API configuration was restored afterward.
+
+#### Frontend REST Client
+
+**Task:** Centralize communication with the REST API.
+
+**AI Assistance:** ChatGPT assisted with a reusable
+JavaScript RestClient.
+
+**Implementation:** RestClient handles:
+
+- GET requests.
+- POST requests.
+- PUT requests.
+- DELETE requests.
+- JSON request bodies.
+- JWT authorization headers for protected requests.
+- HTTP error handling.
+- Authentication failure handling.
+
+The backend API URL is stored in a separate
+frontend configuration file.
+
+#### Frontend Services and Controllers
+
+**Task:** Separate API communication from page rendering.
+
+**AI Assistance:** ChatGPT assisted with dedicated service
+objects and page controllers.
+
+**Implementation:** Frontend services were created for:
+
+- Authentication
+- Users
+- Profile
+- Exercises
+- Workouts
+- Meals
+- Hydration
+- Progress
+- Motivation
+
+Frontend controllers handle user interactions,
+form submissions, dynamic data rendering,
+and CRUD operations.
+
+#### Connected Frontend
+
+**Task:** Connect all database entities to the frontend.
+
+Full frontend and backend integration is a requirement
+of Milestone 4.
+
+**AI Assistance:** ChatGPT assisted with replacing
+static demonstration records with actual API data.
+
+**Implementation:** The following application pages
+were connected to the backend:
+
+- Dashboard
+- Users
+- Exercises
+- Workouts
+- Meals
+- Hydration
+- Progress
+- Motivation
+- Profile
+- Login
+- Register
+
+Entity pages use REST API requests to retrieve
+and manage application records.
+
+**Verification:** Core frontend pages were manually
+tested during development.
+
+Additional complete regression testing remains necessary
+before final submission.
+
+#### Administrative User Management
+
+**Task:** Provide a connected administrator interface
+for managing user accounts.
+
+**AI Assistance:** ChatGPT assisted with the Users page,
+user service, user controller, Bootstrap modals,
+and role-based navigation.
+
+**Implementation:**
+
+- `frontend/views/users.html`
+- `frontend/js/services/user-service.js`
+- `frontend/js/controllers/user-controller.js`
+- Updated SPA navigation.
+- Administrator-only Users navigation link.
+- Administrator-only Users page access.
+
+The interface supports listing, creating, updating,
+and deleting user accounts according to backend permissions.
+
+Administrators create regular user accounts.
+
+Existing user roles are displayed in the user table.
+
+**Verification:** The Users page displayed actual
+database records.
+
+User creation and deletion were tested successfully.
+
+The Users navigation link was hidden for regular users.
+
+A separate final user update test remains planned.
+
+#### Role-Based Frontend Controls
+
+**Task:** Display functionality according to user permissions.
+
+**AI Assistance:** ChatGPT assisted with conditional
+interface rendering and protected SPA routes.
+
+**Implementation:**
+
+- ADMIN accounts can access the Users page.
+- ADMIN accounts can manage exercises.
+- USER accounts have restricted interface controls.
+- Unauthenticated users are redirected to login.
+- Protected requests include the JWT access token.
+- Backend authorization remains responsible
+  for enforcing access restrictions.
+
+**Verification:** ADMIN and USER interfaces
+were inspected during testing.
+
+#### Dashboard Integration
+
+**Task:** Display statistics based on actual user records.
+
+**AI Assistance:** ChatGPT assisted with retrieving
+fitness records and calculating statistics.
+
+**Implementation:** Dashboard information includes:
+
+- Weekly workouts.
+- Daily calorie intake.
+- Daily water consumption.
+- Latest recorded weight.
+- Weight change.
+- Recent workouts.
+- Workout and hydration goal indicators.
+- Latest saved motivational quote.
+
+**Verification:** The dashboard loaded successfully
+and displayed data retrieved from the backend.
+
+#### Swagger Documentation Update
+
+**Task:** Document authentication, role restrictions,
+request schemas, and error responses.
+
+**AI Assistance:** ChatGPT assisted with JWT bearer
+authentication and concrete OpenAPI request bodies.
+
+**Implementation:** The documentation includes:
 
 - OpenApi.php
 - AuthPaths.php
@@ -334,323 +885,101 @@ The endpoint returns a quote and its author.
 - ProgressPaths.php
 - MotivationPaths.php
 
-Generic request body definitions were replaced with application-specific properties.
+The Exercise documentation was updated to include
+HTTP 409 for deletion conflicts.
 
-**Verification:** Swagger UI successfully generated and displayed the updated request schema for the Motivation endpoint.
+The Motivation documentation was updated to include
+HTTP 502 and HTTP 503 for external API failures.
 
----
+**Verification:** Swagger UI was previously generated
+successfully and used to inspect request schemas.
 
-## 6. Additional Frontend Integration During Milestone 4
+The latest documentation changes are included
+in the final regression verification checklist.
 
-Although final frontend integration is part of Milestone 5, substantial frontend implementation was completed during Milestone 4.
+### Important AI Prompts
 
-### Example 1 – Centralized REST Client
+1. "Implement secure registration and login using JWT."
 
-**Task:** Centralize frontend communication with the backend.
+2. "Add password hashing and password verification."
 
-**AI Assistance:** ChatGPT assisted with a reusable JavaScript RestClient.
+3. "Implement authentication and role-based authorization."
 
-**Implementation:** The RestClient handles:
+4. "Protect user records from unauthorized access."
 
-- GET requests.
-- POST requests.
-- PUT requests.
-- DELETE requests.
-- JSON request bodies.
-- JWT authorization headers.
-- HTTP error handling.
-- Authentication failure handling.
+5. "Implement request logging and error handling middleware."
 
-The backend URL is stored in a separate API configuration file.
+6. "Connect frontend pages to the backend through AJAX."
 
-### Example 2 – Frontend Services
+7. "Create frontend services and controllers."
 
-**Task:** Separate API communication from page rendering.
+8. "Replace ZenQuotes with DummyJSON."
 
-**AI Assistance:** ChatGPT suggested dedicated frontend service objects.
+9. "Implement an administrator user management page."
 
-**Implementation:** Frontend services were created for:
+10. "Improve authentication and external API logging."
 
-- Authentication.
-- Users.
-- Profiles.
-- Exercises.
-- Workouts.
-- Meals.
-- Hydration.
-- Progress.
-- Motivation.
+11. "Handle exercise deletion conflicts correctly."
 
-Business API requests are handled through frontend services and the shared RestClient.
+12. "Protect the JWT secret and keep it stable locally."
 
-### Example 3 – Frontend Authentication
+13. "Review the project against all Milestone 4 requirements."
 
-**Task:** Connect login and registration pages to the backend.
+14. "Correct outdated project documentation."
 
-**AI Assistance:** ChatGPT assisted with form submission, JWT storage, authentication guards, and logout functionality.
+### AI Mistakes and Corrections
 
-**Implementation:** Authentication information is stored in sessionStorage.
+#### Issue 1 – Unexpected Output Before JSON Responses
 
-Unauthenticated users are redirected to the login page when attempting to access protected pages.
+**Problem:** Unexpected whitespace before PHP opening tags
+interfered with API response processing.
 
-**Verification:** Registration and login were tested through the frontend. Successful authentication redirected the user to the dashboard.
+**Detection:** JSON response problems were identified
+during backend testing.
 
-### Example 4 – Role-Based Frontend Controls
+**Correction:** PHP files were inspected and unnecessary
+leading whitespace was removed.
 
-**Task:** Display appropriate controls according to the authenticated user's role.
+**Result:** API testing continued successfully.
 
-**AI Assistance:** ChatGPT assisted with conditional interface rendering.
+#### Issue 2 – Unsupported Frontend Fields
 
-**Implementation:** Administrative controls are displayed for ADMIN accounts.
+**AI Suggestion:** Initial frontend layouts included fields
+such as workout sets, repetitions, protein intake,
+and personalized fitness goals.
 
-Regular users cannot see exercise management buttons.
+**Problem:** Some fields were not supported
+by the implemented database and services.
 
-Administrators can select users when creating fitness records.
+**Detection:** Frontend forms were compared with
+the actual SQL schema and service validation rules.
 
-**Verification:** Both USER and ADMIN interfaces were inspected. Administrative exercise management was tested.
+**Correction:** Core fitness tracking forms were adjusted
+to use backend-supported fields.
 
-Backend authorization remains responsible for enforcing security.
+Unsupported profile fields were removed.
 
-### Example 5 – Fitness Tracking Pages
+**Result:** The main fitness tracking forms were aligned
+with the implemented data model.
 
-**Task:** Replace static demonstration data with database-connected functionality.
+Persistent remember-me authentication and personalized
+fitness goal storage remain unimplemented.
 
-**AI Assistance:** ChatGPT assisted with frontend controllers, forms, Bootstrap modals, data rendering, and CRUD operations.
+#### Issue 3 – Continuous Frontend Refresh
 
-**Implementation:** The following pages were connected to the backend:
+**AI Suggestion:** Live Server was used during development.
 
-- Exercises.
-- Workouts.
-- Meals.
-- Hydration.
-- Progress.
-- Motivation.
-- Profile.
+**Problem:** The frontend repeatedly refreshed while
+the backend was processing requests.
 
-**Verification:** Core page functionality was manually tested during development.
+**Possible Cause:** Changes to backend runtime logs
+may have triggered the Live Server file watcher.
 
-Not every administrative CRUD operation was separately tested.
+**Detection:** Repeated browser reloads interrupted
+normal frontend usage.
 
-### Example 6 – Dashboard Integration
-
-**Task:** Display statistics calculated from actual user records.
-
-**AI Assistance:** ChatGPT assisted with retrieving records and calculating dashboard statistics.
-
-**Implementation:** The dashboard displays:
-
-- Weekly workouts.
-- Daily calorie intake.
-- Daily water consumption.
-- Latest recorded weight.
-- Weight change.
-- Recent workouts.
-- Workout and hydration goals.
-- Latest saved motivational quote.
-
-**Verification:** The dashboard loaded successfully and displayed data from the backend.
-
----
-
-## 7. Representative AI Prompts
-
-The following prompts summarize development requests rather than reproduce every conversation message verbatim.
-
-### Milestone 1
-
-**Prompt 1:**
-
-"Help me organize the FitTrack project into frontend and backend folders according to the Milestone 1 requirements."
-
-**Prompt 2:**
-
-"Create a Single Page Application using JavaScript so that navigation between HTML pages works without reloading the entire application."
-
-**Prompt 3:**
-
-"Create responsive Bootstrap pages for the fitness tracking application."
-
-**Prompt 4:**
-
-"Create an ERD with related database entities, primary keys, and foreign keys."
-
-### Milestone 2
-
-**Prompt 5:**
-
-"Help me create the MySQL database schema and sample data for FitTrack."
-
-**Prompt 6:**
-
-"Implement a reusable BaseDao using PDO prepared statements."
-
-**Prompt 7:**
-
-"Create DAO classes for all database entities and explain how CRUD operations work."
-
-### Milestone 3
-
-**Prompt 8:**
-
-"Implement service classes for each database entity with business logic and validation."
-
-**Prompt 9:**
-
-"Create FlightPHP routes for CRUD operations and return appropriate JSON responses."
-
-**Prompt 10:**
-
-"Create Swagger documentation for the REST API endpoints."
-
-**Prompt 11:**
-
-"Help me integrate an external motivational quote API."
-
-### Milestone 4
-
-**Prompt 12:**
-
-"Implement secure registration and login using password hashing and JWT authentication."
-
-**Prompt 13:**
-
-"Implement authentication middleware and role-based access control for ADMIN and USER."
-
-**Prompt 14:**
-
-"Protect user records so regular users cannot access another user's data."
-
-**Prompt 15:**
-
-"Implement request logging and centralized error handling."
-
-**Prompt 16:**
-
-"Replace the external quote API with DummyJSON and test the updated endpoint."
-
-**Prompt 17:**
-
-"Connect the frontend to the backend using centralized services and a reusable RestClient."
-
-**Prompt 18:**
-
-"Connect each fitness tracking page to the database through the REST API."
-
-**Prompt 19:**
-
-"Update Swagger request schemas to match the actual database fields and backend validation."
-
-**Prompt 20:**
-
-"Review the Milestone 4 implementation and update the project documentation."
-
----
-
-## 8. AI Mistakes, Development Issues and Corrections
-
-### Issue 1 – Incorrect Live Server URL Assumption
-
-**Milestone:** 1
-
-**AI Suggestion:** ChatGPT initially provided a Live Server URL without accounting for the actual workspace root.
-
-**Problem:** The suggested URL did not match the local server configuration.
-
-**Detection:** The browser displayed a connection error.
-
-**Correction:** The actual workspace structure and Live Server URL were checked.
-
-**Result:** The dashboard loaded successfully, and SPA navigation was tested.
-
-The frontend server configuration was subsequently changed during Milestone 4.
-
-### Issue 2 – Incomplete Git Ignore Rule
-
-**Milestone:** 1
-
-**AI Suggestion:** An earlier `.gitignore` configuration ignored the entire logs directory.
-
-**Problem:** The `.gitkeep` file was also ignored.
-
-**Correction:** The rule was replaced with:
-
-```gitignore
-backend/logs/*
-!backend/logs/.gitkeep
-*.log
-```
-
-**Verification:** Git ignore rules were inspected, and `.gitkeep` was retained in the repository.
-
-### Issue 3 – External API Connectivity
-
-**Milestones:** 3–4
-
-**Problem:** The original ZenQuotes integration experienced connectivity problems.
-
-**Detection:** External API requests did not reliably return the expected response.
-
-**Correction:** ZenQuotes was replaced with the DummyJSON Quotes API.
-
-The MotivationService, API configuration, route documentation, and frontend integration were updated.
-
-**Result:** The updated external API endpoint returned HTTP 200 with valid quote data.
-
-### Issue 4 – Generic Swagger Request Bodies
-
-**Milestones:** 3–4
-
-**AI Suggestion:** Earlier OpenAPI documentation used generic object definitions with `additionalProperties: true`.
-
-**Problem:** Swagger displayed generic properties such as `additionalProp1` instead of the actual application fields.
-
-**Detection:** The issue was identified while inspecting request examples in Swagger UI.
-
-**Correction:** Generic definitions were replaced with concrete request properties, required fields, data types, examples, and validation constraints.
-
-**Result:** Swagger displayed meaningful request examples containing actual application fields.
-
-### Issue 5 – Unexpected Output Before JSON Responses
-
-**Milestone:** 4
-
-**Problem:** Unexpected whitespace before PHP opening tags interfered with API response processing.
-
-**Detection:** JSON response processing problems were investigated during backend testing.
-
-**Correction:** PHP files were inspected, and unnecessary leading whitespace was removed.
-
-**Result:** API testing continued successfully after the correction.
-
-### Issue 6 – Frontend Features Not Supported by the Database
-
-**Milestone:** 4
-
-**AI Suggestion:** Some initial frontend layouts included fields such as workout sets, repetitions, protein intake, and personalized fitness goals.
-
-**Problem:** These fields were not supported by the current database schema or backend services.
-
-**Detection:** Frontend forms were compared with the implemented database and service-layer fields.
-
-**Correction:** Core tracking pages were adjusted to use actual backend-supported fields.
-
-Unsupported profile fields were removed, and remaining limitations were documented.
-
-**Result:** The main fitness tracking forms were aligned with the backend data model.
-
-Persistent remember-me authentication and personalized fitness goal storage remain unimplemented.
-
-### Issue 7 – Continuous Frontend Refresh
-
-**Milestone:** 4
-
-**Problem:** The Live Server extension repeatedly refreshed the frontend during development.
-
-**Possible Cause:** Changes to backend runtime log files may have triggered the file watcher.
-
-**Detection:** The frontend repeatedly reloaded while the backend was processing requests.
-
-**Correction:** Live Server was replaced with a separate PHP development server.
+**Correction:** Live Server was replaced with a separate
+PHP development server.
 
 The backend runs on:
 
@@ -660,174 +989,388 @@ The frontend runs on:
 
 http://127.0.0.1:5500
 
-**Result:** The application could be used without continuous refresh interruptions.
+**Result:** The application could be used without
+continuous refresh interruptions.
 
-### Issue 8 – Database Connection Error During Login
-
-**Milestone:** 4
+#### Issue 4 – Database Connection Error During Login
 
 **Problem:** A login request returned HTTP 500.
 
-**Detection:** The error log identified a RuntimeException originating from the database connection component.
+**Detection:** The error log identified a database
+connection-related RuntimeException.
 
-**Correction:** The local database environment and backend configuration were checked.
+**Correction:** The local MySQL environment
+and backend configuration were checked.
 
 **Result:** Login subsequently worked successfully.
 
 The exact original cause was not conclusively established.
 
-### Issue 9 – Sensitive Configuration and Git Tracking
+#### Issue 5 – Unstable JWT Configuration
 
-**Milestone:** 4
+**AI Suggestion:** The earlier JWT configuration relied
+on an environment variable that was configured
+before starting the backend.
 
-**Problem:** Private database configuration, JWT secrets, runtime logs, and installed dependencies must not be committed.
+**Problem:** Generating a different signing secret
+could invalidate previously issued tokens.
 
-**AI Assistance:** ChatGPT suggested environment-based configuration and appropriate `.gitignore` rules.
+It also made local configuration less convenient.
 
-**Correction:** Sensitive and generated files were excluded from Git.
+**Detection:** JWT configuration was reviewed during
+the final Milestone 4 security inspection.
 
-**Verification:** Git tracking was inspected for the private configuration file, runtime logs, environment files, and vendor directory.
+**Correction:** A stable secret was generated locally
+and stored in the private configuration file.
 
-A final staged-file review remains necessary before submission.
+JwtConfig was updated to load the configured secret.
+
+Private configuration remains excluded from Git.
+
+**Result:** Authentication worked successfully,
+including after restarting the backend server.
+
+#### Issue 6 – Missing User Management Frontend
+
+**AI Suggestion:** The original connected frontend
+focused on fitness tracking pages and profile management.
+
+**Problem:** The application had backend user management
+endpoints but lacked the complete administrator Users page.
+
+This was a gap in the Milestone 4 connected frontend
+requirement.
+
+**Detection:** The frontend pages were compared with
+all database entities and REST API endpoints.
+
+**Correction:** A Users view, service, controller,
+role-based navigation, and protected SPA route
+were implemented.
+
+**Result:** An administrator could retrieve the user list,
+create a test user, and delete the test user.
+
+#### Issue 7 – Incorrect Users View Filename
+
+**Problem:** The Users page initially displayed
+"This page is not available yet."
+
+**Detection:** The browser console showed HTTP 404
+for `views/users.html`.
+
+The local file was incorrectly named `users-html`.
+
+**Correction:** The file was renamed to `users.html`.
+
+**Result:** The SPA successfully loaded the Users page
+and displayed actual database records.
+
+#### Issue 8 – Incomplete Authentication Logging
+
+**Problem:** The original request logs did not explicitly
+record successful login and registration events.
+
+Some authentication request entries did not contain
+the authenticated user ID and role.
+
+**Detection:** Authentication requests were compared
+with the contents of the info log.
+
+**Correction:** Explicit authentication event logging
+was added to AuthRoutes.
+
+Authenticated user information was provided
+to the request logging mechanism after successful
+authentication.
+
+**Result:** A successful login produced a LOGIN_SUCCESS
+event and a request log containing the user ID and role.
+
+#### Issue 9 – Incomplete External API Error Handling
+
+**AI Suggestion:** The original external API implementation
+retrieved and decoded JSON but did not provide complete
+external API event logging.
+
+**Problem:** External connection failures and invalid
+external responses required clearer handling.
+
+**Detection:** MotivationService and the existing logs
+were inspected against project logging requirements.
+
+**Correction:** MotivationService was updated with:
+
+- External API call logging.
+- Successful response logging.
+- Failure logging.
+- Request timeout.
+- HTTP status validation.
+- JSON response validation.
+- HTTP 502 and HTTP 503 error handling.
+
+**Result:** A simulated external API connection failure
+returned HTTP 503 and was recorded by the application.
+
+The correct DummyJSON URL was restored after testing.
+
+#### Issue 10 – Exercise Deletion Conflict
+
+**Problem:** Deleting an exercise used by an existing
+workout could trigger a database foreign key exception.
+
+**Detection:** The relationship between exercises
+and workouts was reviewed and tested.
+
+**Correction:** ExerciseService was updated to handle
+the relevant PDO foreign key constraint exception.
+
+The application returns HTTP 409 with a meaningful
+message when an exercise cannot be deleted because
+it is referenced by existing workouts.
+
+**Result:** The exercise deletion conflict was tested
+successfully.
+
+Swagger documentation was updated accordingly.
+
+#### Issue 11 – Sensitive Configuration and Git Tracking
+
+**Problem:** Private database configuration,
+JWT secrets, runtime logs, and installed dependencies
+must not be committed to GitHub.
+
+**Detection:** Configuration files and Git tracking
+were inspected during security review.
+
+**Correction:** Appropriate Git ignore rules were
+maintained for private configuration, generated logs,
+environment files, and installed dependencies.
+
+A safe configuration example was retained.
+
+**Result:** Sensitive configuration is kept separate
+from public project files.
+
+A final staged-file inspection remains necessary.
+
+#### Issue 12 – Outdated Architecture Documentation
+
+**Problem:** AGENTS.md still described the original
+Milestone 1 architecture and TheMealDB integration.
+
+The actual application uses DummyJSON and includes
+a complete backend architecture, authentication,
+authorization, middleware, and frontend integration.
+
+**Detection:** Project documentation was compared
+with the implemented files and current architecture.
+
+**Correction:** AGENTS.md, the ERD, and AI usage
+documentation were updated.
+
+**Result:** The documentation now reflects
+the current FitTrack implementation.
+
+#### Issue 13 – Unused Template Pages
+
+**Problem:** The original SB Admin template included
+demonstration pages not required by FitTrack.
+
+These could cause confusion during project review.
+
+**Detection:** The frontend directory was inspected
+for unused template files.
+
+**Correction:** Unused demonstration pages
+and unnecessary template assets were removed.
+
+The actual FitTrack SPA views were retained.
+
+**Result:** The frontend structure is more focused
+on the implemented application functionality.
 
 ---
 
-## 9. Testing and Verification Summary
+## 6. Testing and Verification Summary
 
 | Area | Verification Status |
 |---|---|
-| Initial SPA navigation | Tested |
+| SPA navigation | Tested |
 | Responsive sidebar | Tested |
-| Database connection | Tested |
+| Database connectivity | Tested |
 | DAO operations | Tested during development |
 | REST API requests | Tested |
-| User registration | Tested successfully |
-| USER login | Tested successfully |
-| ADMIN login | Tested successfully |
-| Invalid authentication | Tested |
-| Role-based authorization | Tested |
-| Selected ownership checks | Tested |
+| User registration | Tested |
+| ADMIN login | Tested |
+| USER login | Tested |
+| Invalid login | Tested |
+| Missing authentication – HTTP 401 | Tested |
+| Restricted access – HTTP 403 | Tested |
+| Selected ownership restrictions | Tested |
 | Exercise CRUD | Tested |
+| Exercise deletion conflict – HTTP 409 | Tested |
+| Workouts frontend | Manually tested |
+| Meals frontend | Manually tested |
 | Hydration CRUD | Tested |
-| Request logging | Tested |
+| Progress frontend | Manually tested |
+| Motivation frontend | Manually tested |
+| DummyJSON integration | Tested |
+| External API connection failure – HTTP 503 | Tested |
+| Info logging | Tested |
 | Error logging | Tested |
-| DummyJSON integration | Tested successfully |
-| Frontend authentication | Tested |
-| Frontend fitness pages | Manually tested |
+| Successful login event logging | Tested |
 | Dashboard integration | Tested |
-| Administrative interface controls | Tested |
-| Updated Swagger generation | Verified |
-| Complete administrative CRUD coverage | Additional verification required |
+| Administrator user listing | Tested |
+| Administrator user creation | Tested |
+| Administrator user deletion | Tested |
+| Role-based navigation | Tested |
+| Stable JWT configuration | Tested |
+| Updated ERD rendering | Verified |
+| Swagger UI generation | Previously verified |
+| Latest Swagger changes | Final verification required |
+| Administrator user update | Final verification required |
+| Full cross-user ownership regression | Final verification required |
 | JWT expiration behavior | Additional verification required |
 | Production deployment | Planned for Milestone 5 |
 
-Testing was primarily performed manually using Swagger UI, the local development environment, and the frontend application.
+Testing was primarily performed manually using
+Swagger UI, the local development environment,
+the browser frontend, and application logs.
 
-The table does not represent a complete automated regression test suite.
-
----
-
-## 10. Student Responsibilities
-
-The student is responsible for:
-
-- Reviewing AI-generated suggestions.
-- Understanding the implemented application architecture.
-- Understanding the purpose of each application layer.
-- Reviewing database relationships and SQL statements.
-- Understanding authentication and authorization mechanisms.
-- Testing application functionality.
-- Identifying unsuitable AI suggestions.
-- Correcting implementation problems.
-- Verifying project requirements.
-- Maintaining accurate project documentation.
-- Preventing sensitive information from being committed.
-- Preparing the project for defense.
-- Submitting the project through the required GitHub workflow.
-
-AI assistance does not replace student responsibility for the submitted implementation.
+This table does not represent a complete automated
+regression test suite.
 
 ---
 
-## 11. Current Project Status
+## 7. Current Project Status
 
 ### Milestone 1
 
 - Project structure implemented.
-- Static frontend implemented.
+- Responsive static frontend implemented.
 - SPA navigation implemented.
-- Initial ERD created.
+- Initial database design completed.
 - Initial documentation prepared.
 
 ### Milestone 2
 
-- Database schema implemented.
+- MySQL database implemented.
 - Seven database entities implemented.
+- Database relationships implemented.
 - BaseDao implemented.
 - Entity-specific DAO classes implemented.
 - Prepared statements implemented.
 
 ### Milestone 3
 
+- Business logic implemented.
 - Service layer implemented.
 - REST API routes implemented.
-- Business logic and validation implemented.
+- Backend validation implemented.
 - Swagger documentation implemented.
-- External API integration implemented and subsequently corrected.
+- External API integration implemented.
 
 ### Milestone 4
 
 - User registration implemented.
 - User login implemented.
-- Password hashing implemented.
+- Secure password hashing implemented.
 - JWT authentication implemented.
 - Authentication middleware implemented.
 - Role-based authorization implemented.
-- Record ownership checks implemented.
-- Request logging implemented.
-- Error logging implemented.
-- External API correction completed.
-- Swagger documentation updated.
-- Core frontend integration implemented.
+- Record ownership restrictions implemented.
+- Request logging middleware implemented.
+- Error handling middleware implemented.
+- Info and error logging implemented.
+- Authentication event logging implemented.
+- External API event logging implemented.
+- Connected frontend implemented.
 - Frontend services and controllers implemented.
-- Role-based frontend controls implemented.
-- Local manual testing performed.
-- README updated.
-- AI usage documentation updated.
+- Administrator user management implemented.
+- Role-based SPA navigation implemented.
+- Dynamic dashboard implemented.
+- Motivation API integrated into the frontend.
+- Exercise deletion conflict handling implemented.
+- Stable private JWT configuration implemented.
+- Swagger documentation updated.
+- ERD updated.
+- AGENTS.md updated.
+- AI_LOG.md updated.
 
-### Remaining Submission Activities
+### Remaining Milestone 4 Verification
 
-- Final Milestone 4 requirement review.
-- Final PHP syntax verification.
-- Final Git tracking and sensitive-file inspection.
-- Milestone 4 branch preparation.
-- Git commit and push.
-- Pull Request submission.
+- Complete final frontend regression testing.
+- Verify remaining administrator CRUD operations.
+- Verify protected routes and record ownership restrictions.
+- Verify the latest Swagger documentation.
+- Perform final PHP syntax verification.
+- Inspect Git tracking and staged files.
+- Commit and push corrections to the milestone4 branch.
+
+A Milestone 4 pull request has already been opened.
+
+The latest local corrections must be committed and pushed
+to update the existing pull request.
 
 ### Planned Milestone 5 Activities
 
-- Final frontend MVC review.
-- Additional validation review.
+- Final frontend MVC verification.
+- Additional frontend and backend validation.
 - Additional integration and security testing.
 - Review remaining interface limitations.
 - Production database configuration.
 - Production environment configuration.
 - Application deployment.
 - Public application URL.
-- Final project documentation.
+- Final README and project documentation.
 
 ---
 
-## 12. Conclusion
+## 8. Student Responsibilities
 
-ChatGPT supported the development of FitTrack across Milestones 1–4.
+The student is responsible for:
 
-AI assistance contributed to frontend development, database design, DAO implementation, business logic, REST API development, authentication, authorization, security configuration, debugging, and documentation.
+- Reviewing AI-generated suggestions.
+- Understanding the implemented code.
+- Understanding the application architecture.
+- Understanding database relationships and SQL statements.
+- Understanding authentication and authorization.
+- Testing application functionality.
+- Identifying unsuitable AI suggestions.
+- Correcting development problems.
+- Verifying official project requirements.
+- Maintaining accurate documentation.
+- Preventing sensitive information from being committed.
+- Preparing for the project defense.
+- Following the required GitHub submission workflow.
 
-The development process included reviewing AI-generated suggestions, identifying mismatches between the frontend and backend, correcting configuration problems, and manually testing implemented functionality.
+AI assistance does not replace the student's responsibility
+for the submitted implementation.
 
-The identified issues demonstrate why AI-generated code and instructions require review, verification, and adaptation to the actual development environment.
+---
 
-Milestone 4 functionality has been implemented locally, including substantial frontend integration work planned for Milestone 5.
+## 9. Conclusion
 
-Final submission requires completing the remaining verification activities and following the required GitHub submission workflow.
+ChatGPT supported the development of FitTrack
+throughout Milestones 1–4.
+
+AI assistance contributed to project architecture,
+frontend development, database implementation,
+business logic, REST API development, authentication,
+authorization, middleware, logging, and documentation.
+
+The development process included reviewing generated
+suggestions, identifying incorrect assumptions,
+correcting implementation problems,
+and manually testing application functionality.
+
+The identified mistakes demonstrate why AI-generated
+code and instructions require review and verification.
+
+Milestone 4 includes authentication, authorization,
+middleware, logging, and full frontend integration
+with the REST backend.
+
+Final verification and Git submission activities
+must be completed before the milestone deadline.

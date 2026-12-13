@@ -117,6 +117,14 @@ class MotivationPaths
                 description: 'Missing or invalid token'
             ),
             new OA\Response(
+                response: 502,
+                description: 'Invalid response from external API'
+            ),
+            new OA\Response(
+                response: 503,
+                description: 'External API temporarily unavailable'
+            ),
+            new OA\Response(
                 response: 500,
                 description: 'Internal server error'
             )

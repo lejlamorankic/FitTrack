@@ -172,8 +172,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
-(1, 'Demo Admin', 'admin@example.com', '$2y$12$1l29ep1BE.IpDte39mRmF.nzjWC0546ufLbPqxS4LI5QcPqSWQ0rC', 'ADMIN', '2026-10-24 10:00:00'),
-(2, 'Demo User', 'user@example.com', '$2y$12$1l29ep1BE.IpDte39mRmF.nzjWC0546ufLbPqxS4LI5QcPqSWQ0rC', 'USER', '2026-10-24 10:00:00');
+(1, 'Demo Admin', 'admin@example.com', '$2y$12$qB2rnRmCd8B6YjfuP4tbGui1hPMGkPoziCZ4YXybk0rYHrjN.NDpy', 'ADMIN', '2026-10-24 10:00:00'),
+(2, 'Demo User', 'user@example.com', '$2y$12$B2YLEgX9INxothyCtTsfvuVx5Z9e5p/7aw1Q8k6BMb51jDl179/yy', 'USER', '2026-10-24 10:00:00');
 
 -- --------------------------------------------------------
 

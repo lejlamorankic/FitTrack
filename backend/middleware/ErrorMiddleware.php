@@ -8,22 +8,39 @@ class ErrorMiddleware
     {
         $status = (int) $e->getCode();
 
+        $allowedStatuses = [
+            400,
+            401,
+            403,
+            404,
+            409,
+            502,
+            503
+        ];
+
         if (
             !$e instanceof PDOException &&
             ($e instanceof RuntimeException ||
              $e instanceof InvalidArgumentException) &&
-            in_array($status, [400, 401, 403, 404], true)
+            in_array($status, $allowedStatuses, true)
         ) {
+
             $message = $e->getMessage();
 
-            if (in_array($status, [401, 403])) {
+            if (in_array(
+                $status,
+                [401, 403, 409, 502, 503],
+                true
+            )) {
                 $this->log($status, $message);
             }
 
         } else {
+
             $status = 500;
 
-            $message = 'Something went wrong on the server. Please try again later.';
+            $message =
+                'Something went wrong on the server. Please try again later.';
 
             $this->log($status, sprintf(
                 '%s (%s:%d)',

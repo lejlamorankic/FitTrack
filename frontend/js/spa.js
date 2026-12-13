@@ -7,6 +7,7 @@ const pages = [
     "progress",
     "motivation",
     "profile",
+    "users",
     "login",
     "register"
 ];
@@ -21,6 +22,16 @@ const publicPages = ["login", "register"];
 function updateNavigation() {
 
     const loggedIn = AuthService.isLoggedIn();
+    const usersNavLink =
+    document.getElementById("usersNavLink");
+
+    if (usersNavLink) {
+
+        usersNavLink.classList.toggle(
+          "d-none",
+          !loggedIn || !AuthService.isAdmin()
+    );
+}
 
     document.querySelectorAll(
         'a[href="#login"]:not(#logoutButton), a[href="#register"]'
@@ -68,7 +79,18 @@ async function loadPage() {
         window.location.hash = "#login";
         return;
     }
+    // Protect admin-only page
 
+    if (page === "users" && !AuthService.isAdmin()) {
+
+        container.innerHTML = `
+             <div class="alert alert-danger">
+              You do not have permission to access this page.
+            </div>
+        `;
+
+        return;
+}
     // Prevent logged-in users from opening login/register
     if (publicPages.includes(page) &&
         AuthService.isLoggedIn()) {
@@ -101,6 +123,10 @@ async function loadPage() {
 
         if (page === "profile") {
             await loadProfile();
+        }
+
+        if (page === "users") {
+            await UserController.init();
         }
 
         if (page === "exercises") {
