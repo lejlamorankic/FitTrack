@@ -1,4 +1,3 @@
-
 <?php
 
 use OpenApi\Attributes as OA;
@@ -12,7 +11,9 @@ class UserPaths
     #[OA\Get(
         path: '/users',
         summary: 'Get all users',
+        description: 'Admin only',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         responses: [
             new OA\Response(
                 response: 200,
@@ -21,6 +22,14 @@ class UserPaths
                     type: 'array',
                     items: new OA\Items(type: 'object')
                 )
+            ),
+            new OA\Response(
+                response: 401,
+                description: 'Missing or invalid token'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'Admin access required'
             )
         ]
     )]
@@ -29,7 +38,9 @@ class UserPaths
     #[OA\Get(
         path: '/users/{id}',
         summary: 'Get user by ID',
+        description: 'Admin or profile owner only',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -44,6 +55,14 @@ class UserPaths
                 description: 'User found'
             ),
             new OA\Response(
+                response: 401,
+                description: 'Missing or invalid token'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'Access denied'
+            ),
+            new OA\Response(
                 response: 404,
                 description: 'User not found'
             )
@@ -54,12 +73,34 @@ class UserPaths
     #[OA\Post(
         path: '/users',
         summary: 'Create a new user',
+        description: 'Admin only. Creates a regular user account.',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
                 type: 'object',
-                additionalProperties: true
+                required: ['name', 'email', 'password'],
+                properties: [
+                    new OA\Property(
+                        property: 'name',
+                        type: 'string',
+                        example: 'Test User'
+                    ),
+                    new OA\Property(
+                        property: 'email',
+                        type: 'string',
+                        format: 'email',
+                        example: 'user@fittrack.com'
+                    ),
+                    new OA\Property(
+                        property: 'password',
+                        type: 'string',
+                        format: 'password',
+                        minLength: 8,
+                        example: 'Test123456'
+                    )
+                ]
             )
         ),
         responses: [
@@ -69,7 +110,15 @@ class UserPaths
             ),
             new OA\Response(
                 response: 400,
-                description: 'Invalid user data'
+                description: 'Invalid user data or duplicate email'
+            ),
+            new OA\Response(
+                response: 401,
+                description: 'Missing or invalid token'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'Admin access required'
             )
         ]
     )]
@@ -78,7 +127,9 @@ class UserPaths
     #[OA\Put(
         path: '/users/{id}',
         summary: 'Update an existing user',
+        description: 'Admin or profile owner only. Only name and email can be updated.',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -91,7 +142,19 @@ class UserPaths
             required: true,
             content: new OA\JsonContent(
                 type: 'object',
-                additionalProperties: true
+                properties: [
+                    new OA\Property(
+                        property: 'name',
+                        type: 'string',
+                        example: 'Updated User'
+                    ),
+                    new OA\Property(
+                        property: 'email',
+                        type: 'string',
+                        format: 'email',
+                        example: 'updated@fittrack.com'
+                    )
+                ]
             )
         ),
         responses: [
@@ -104,6 +167,14 @@ class UserPaths
                 description: 'Invalid user data'
             ),
             new OA\Response(
+                response: 401,
+                description: 'Missing or invalid token'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'Access denied'
+            ),
+            new OA\Response(
                 response: 404,
                 description: 'User not found'
             )
@@ -114,7 +185,9 @@ class UserPaths
     #[OA\Delete(
         path: '/users/{id}',
         summary: 'Delete a user',
+        description: 'Admin only',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -127,6 +200,14 @@ class UserPaths
             new OA\Response(
                 response: 200,
                 description: 'User deleted successfully'
+            ),
+            new OA\Response(
+                response: 401,
+                description: 'Missing or invalid token'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'Admin access required'
             ),
             new OA\Response(
                 response: 404,

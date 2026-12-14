@@ -1,56 +1,119 @@
-
 <?php
 
 require_once __DIR__ . '/../dao/MotivationDao.php';
+require_once __DIR__ . '/../config/ApiConfig.php';
+require_once __DIR__ . '/../utils/Logger.php';
 
 class MotivationService
 {
     private MotivationDao $motivationDao;
 
-
-public function get_random_quote()
-{
-    $url = 'https://zenquotes.io/api/random';
-
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'GET',
-            'timeout' => 10,
-            'ignore_errors' => true
-        ]
-    ]);
-
-    $response = @file_get_contents($url, false, $context);
-
-    if ($response === false) {
-        throw new RuntimeException(
-            "External motivation API unavailable",
-            503
-        );
-    }
-
-    $data = json_decode($response, true);
-
-    if (
-        !is_array($data) ||
-        !isset($data[0]['q'], $data[0]['a'])
-    ) {
-        throw new RuntimeException(
-            "Invalid response from motivation API",
-            502
-        );
-    }
-
-    return [
-        'quote' => $data[0]['q'],
-        'author' => $data[0]['a']
-    ];
-}
-
-
     public function __construct()
     {
         $this->motivationDao = new MotivationDao();
+    }
+
+    public function get_random_quote()
+    {
+        $url = ApiConfig::QUOTES_URL;
+
+        Logger::info(
+            'EXTERNAL_API_CALL provider=DummyJSON method=GET endpoint=/quotes/random'
+        );
+
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'timeout' => 10,
+                'ignore_errors' => true,
+                'follow_location' => 0,
+                'header' => 'Accept: application/json'
+            ]
+        ]);
+
+        $http_response_header = [];
+
+        $response = @file_get_contents(
+            $url,
+            false,
+            $context
+        );
+
+        $status = 0;
+
+        foreach ($http_response_header as $header) {
+
+            if (
+                preg_match(
+                    '/^HTTP\/\S+\s+(\d{3})\b/',
+                    $header,
+                    $matches
+                )
+            ) {
+                $status = (int) $matches[1];
+            }
+        }
+
+        // CONNECTION FAILURE
+
+        if ($response === false) {
+
+            Logger::error(
+                'EXTERNAL_API_FAILURE provider=DummyJSON reason=connection_failed'
+            );
+
+            throw new RuntimeException(
+                'Motivation service is temporarily unavailable. Please try again later.',
+                503
+            );
+        }
+
+        // HTTP ERROR RESPONSE
+
+        if ($status < 200 || $status >= 300) {
+
+            Logger::error(
+                'EXTERNAL_API_FAILURE provider=DummyJSON status=' . $status
+            );
+
+            throw new RuntimeException(
+                'The motivation API returned an error. Please try again later.',
+                502
+            );
+        }
+
+        $data = json_decode($response, true);
+
+        // INVALID RESPONSE
+
+        if (
+            !is_array($data) ||
+            !isset($data['quote'], $data['author']) ||
+            !is_string($data['quote']) ||
+            !is_string($data['author']) ||
+            trim($data['quote']) === ''
+        ) {
+
+            Logger::error(
+                'EXTERNAL_API_FAILURE provider=DummyJSON reason=invalid_response'
+            );
+
+            throw new RuntimeException(
+                'Invalid response from motivation API.',
+                502
+            );
+        }
+
+        // SUCCESSFUL EXTERNAL API CALL
+
+        Logger::info(
+            'EXTERNAL_API_SUCCESS provider=DummyJSON status=' . $status
+        );
+
+        return [
+            'quote' => $data['quote'],
+            'author' => $data['author']
+        ];
     }
 
     public function get_all()

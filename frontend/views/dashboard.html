@@ -1,4 +1,3 @@
-
 <h1 class="mt-4">Dashboard</h1>
 
 <ol class="breadcrumb mb-4">
@@ -7,13 +6,24 @@
     </li>
 </ol>
 
+<div id="dashboardMessage"></div>
+
 <div class="alert alert-info">
-    Welcome to FitTrack!
+
+    <h5 id="dashboardWelcome">
+        Welcome to FitTrack!
+    </h5>
+
     Track your fitness activities and stay motivated.
+
 </div>
 
+
 <!-- STATISTICS CARDS -->
+
 <div class="row">
+
+    <!-- WORKOUTS -->
 
     <div class="col-xl-3 col-md-6">
 
@@ -26,7 +36,7 @@
                     Workouts
                 </h5>
 
-                <h2>4</h2>
+                <h2 id="dashboardWeeklyWorkouts">--</h2>
 
                 <p class="mb-0">
                     This week
@@ -37,6 +47,9 @@
         </div>
 
     </div>
+
+
+    <!-- CALORIES -->
 
     <div class="col-xl-3 col-md-6">
 
@@ -49,10 +62,10 @@
                     Calories
                 </h5>
 
-                <h2>1850</h2>
+                <h2 id="dashboardCalories">--</h2>
 
                 <p class="mb-0">
-                    Today
+                    Consumed today
                 </p>
 
             </div>
@@ -60,6 +73,9 @@
         </div>
 
     </div>
+
+
+    <!-- HYDRATION -->
 
     <div class="col-xl-3 col-md-6">
 
@@ -72,7 +88,7 @@
                     Hydration
                 </h5>
 
-                <h2>1.5 L</h2>
+                <h2 id="dashboardWater">--</h2>
 
                 <p class="mb-0">
                     Water today
@@ -84,6 +100,9 @@
 
     </div>
 
+
+    <!-- WEIGHT -->
+
     <div class="col-xl-3 col-md-6">
 
         <div class="card bg-warning text-white mb-4">
@@ -91,14 +110,18 @@
             <div class="card-body">
 
                 <h5>
-                    <i class="fas fa-running me-2"></i>
-                    Exercises
+                    <i class="fas fa-weight me-2"></i>
+                    Weight
                 </h5>
 
-                <h2>7</h2>
+                <h2 id="dashboardWeight">-- kg</h2>
 
-                <p class="mb-0">
-                    Completed
+                <p
+                    id="dashboardWeightChange"
+                    class="mb-0">
+
+                    No measurements yet
+
                 </p>
 
             </div>
@@ -109,12 +132,16 @@
 
 </div>
 
+
 <!-- QUICK ACCESS -->
+
 <div class="card mb-4">
 
     <div class="card-header">
+
         <i class="fas fa-bolt me-1"></i>
         Quick Actions
+
     </div>
 
     <div class="card-body">
@@ -125,65 +152,228 @@
 
         <a href="#workouts"
            class="btn btn-primary me-2 mb-2">
+
             <i class="fas fa-plus me-1"></i>
             Log Workout
+
         </a>
 
         <a href="#meals"
            class="btn btn-success me-2 mb-2">
+
             <i class="fas fa-plus me-1"></i>
             Log Meal
+
         </a>
 
         <a href="#hydration"
            class="btn btn-info text-white me-2 mb-2">
+
             <i class="fas fa-plus me-1"></i>
             Log Water
+
+        </a>
+
+        <a href="#progress"
+           class="btn btn-warning me-2 mb-2">
+
+            <i class="fas fa-chart-line me-1"></i>
+            Track Progress
+
+        </a>
+
+        <a href="#motivation"
+           class="btn btn-secondary me-2 mb-2">
+
+            <i class="fas fa-quote-left me-1"></i>
+            Get Motivation
+
         </a>
 
     </div>
 
 </div>
 
-<!-- DAILY GOALS -->
+
+<!-- FITNESS GOALS -->
+
 <div class="card mb-4">
 
     <div class="card-header">
+
         <i class="fas fa-bullseye me-1"></i>
-        Daily Goals
+        Fitness Goals
+
     </div>
 
     <div class="card-body">
 
-        <h6>Water Intake</h6>
+        <!-- WATER GOAL -->
 
-        <div class="progress mb-3">
+        <h6>Daily Water Intake</h6>
+
+        <p
+            id="dashboardWaterGoalText"
+            class="text-muted mb-1">
+
+            -- / 2000 ml
+
+        </p>
+
+        <div class="progress mb-4">
+
             <div
+                id="dashboardWaterBar"
                 class="progress-bar bg-info"
-                style="width: 75%">
-                75%
+                role="progressbar"
+                aria-label="Daily water goal"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="width: 0%">
+
+                0%
+
             </div>
+
         </div>
 
-        <h6>Workout Goal</h6>
 
-        <div class="progress mb-3">
+        <!-- WORKOUT GOAL -->
+
+        <h6>Weekly Workout Goal</h6>
+
+        <p
+            id="dashboardWorkoutGoalText"
+            class="text-muted mb-1">
+
+            -- / 5 workouts
+
+        </p>
+
+        <div class="progress mb-4">
+
             <div
+                id="dashboardWorkoutBar"
                 class="progress-bar bg-success"
-                style="width: 80%">
-                80%
+                role="progressbar"
+                aria-label="Weekly workout goal"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="width: 0%">
+
+                0%
+
             </div>
+
         </div>
 
-        <h6>Daily Nutrition</h6>
 
-        <div class="progress">
-            <div
-                class="progress-bar bg-warning"
-                style="width: 65%">
-                65%
-            </div>
+        <!-- TOTAL WORKOUTS -->
+
+        <h6>Total Workouts</h6>
+
+        <h3 id="dashboardTotalWorkouts">--</h3>
+
+        <p class="text-muted mb-0">
+
+            Total recorded workouts.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT WORKOUTS -->
+
+<div class="card mb-4">
+
+    <div class="card-header">
+
+        <i class="fas fa-history me-1"></i>
+        Recent Workouts
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Workout</th>
+                        <th>Date</th>
+                        <th>Duration (min)</th>
+                        <th>Calories Burned</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="dashboardWorkoutTable">
+
+                    <tr>
+
+                        <td colspan="4" class="text-center">
+
+                            Loading workouts...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
         </div>
+
+        <a href="#workouts"
+           class="btn btn-outline-primary">
+
+            View All Workouts
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MOTIVATION -->
+
+<div class="card mb-4">
+
+    <div class="card-header">
+
+        <i class="fas fa-quote-left me-1"></i>
+        Fitness Motivation
+
+    </div>
+
+    <div class="card-body text-center py-4">
+
+        <i class="fas fa-quote-left fa-2x text-primary mb-3"></i>
+
+        <h4 id="dashboardQuote" class="mb-3">
+
+            Loading your motivation...
+
+        </h4>
+
+        <a href="#motivation"
+           class="btn btn-outline-primary">
+
+            Explore Motivation
+
+        </a>
 
     </div>
 

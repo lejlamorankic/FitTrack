@@ -1,7 +1,7 @@
-
 <?php
 
 require_once __DIR__ . '/../dao/UserDao.php';
+require_once __DIR__ . '/../utils/Roles.php';
 
 class UserService
 {
@@ -49,7 +49,7 @@ class UserService
                 $data['password'],
                 PASSWORD_DEFAULT
             ),
-            'role' => 'user'
+            'role' => Roles::USER
         ];
 
         return $this->userDao->add($user);

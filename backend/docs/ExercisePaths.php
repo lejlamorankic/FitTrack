@@ -1,4 +1,3 @@
-
 <?php
 
 use OpenApi\Attributes as OA;
@@ -6,10 +5,13 @@ use OpenApi\Attributes as OA;
 class ExercisePaths
 {
     // GET ALL EXERCISES
+
     #[OA\Get(
         path: "/exercises",
         summary: "Get all exercises",
+        description: "Available to authenticated users and admins.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         responses: [
             new OA\Response(
                 response: 200,
@@ -44,6 +46,10 @@ class ExercisePaths
                 )
             ),
             new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
+            ),
+            new OA\Response(
                 response: 500,
                 description: "Internal server error"
             )
@@ -53,11 +59,15 @@ class ExercisePaths
     {
     }
 
+
     // GET EXERCISES BY MUSCLE GROUP
+
     #[OA\Get(
         path: "/exercises/muscle/{muscle_group}",
         summary: "Get exercises by muscle group",
+        description: "Available to authenticated users and admins.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(
                 name: "muscle_group",
@@ -76,14 +86,16 @@ class ExercisePaths
                 description: "Exercises retrieved successfully",
                 content: new OA\JsonContent(
                     type: "array",
-                    items: new OA\Items(
-                        type: "object"
-                    )
+                    items: new OA\Items(type: "object")
                 )
             ),
             new OA\Response(
                 response: 400,
                 description: "Invalid muscle group"
+            ),
+            new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
             ),
             new OA\Response(
                 response: 500,
@@ -95,11 +107,15 @@ class ExercisePaths
     {
     }
 
+
     // GET EXERCISE BY ID
+
     #[OA\Get(
         path: "/exercises/{id}",
         summary: "Get exercise by ID",
+        description: "Available to authenticated users and admins.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -143,6 +159,10 @@ class ExercisePaths
                 )
             ),
             new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
+            ),
+            new OA\Response(
                 response: 404,
                 description: "Exercise not found"
             ),
@@ -156,11 +176,15 @@ class ExercisePaths
     {
     }
 
+
     // POST CREATE EXERCISE
+
     #[OA\Post(
         path: "/exercises",
         summary: "Create a new exercise",
+        description: "Admin only.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         requestBody: new OA\RequestBody(
             required: true,
             description: "Exercise data",
@@ -218,6 +242,14 @@ class ExercisePaths
                 description: "Invalid exercise data"
             ),
             new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
+            ),
+            new OA\Response(
+                response: 403,
+                description: "Admin access required"
+            ),
+            new OA\Response(
                 response: 500,
                 description: "Internal server error"
             )
@@ -227,11 +259,15 @@ class ExercisePaths
     {
     }
 
+
     // PUT UPDATE EXERCISE
+
     #[OA\Put(
         path: "/exercises/{id}",
         summary: "Update an existing exercise",
+        description: "Admin only.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -283,6 +319,14 @@ class ExercisePaths
                 description: "Invalid exercise data"
             ),
             new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
+            ),
+            new OA\Response(
+                response: 403,
+                description: "Admin access required"
+            ),
+            new OA\Response(
                 response: 404,
                 description: "Exercise not found"
             ),
@@ -296,11 +340,15 @@ class ExercisePaths
     {
     }
 
+
     // DELETE EXERCISE
+
     #[OA\Delete(
         path: "/exercises/{id}",
         summary: "Delete an exercise",
+        description: "Admin only.",
         tags: ["Exercises"],
+        security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(
                 name: "id",
@@ -329,8 +377,20 @@ class ExercisePaths
                 )
             ),
             new OA\Response(
+                response: 401,
+                description: "Missing or invalid token"
+            ),
+            new OA\Response(
+                response: 403,
+                description: "Admin access required"
+            ),
+            new OA\Response(
                 response: 404,
                 description: "Exercise not found"
+            ),
+            new OA\Response(
+                response: 409,
+                description: "Exercise is used in existing workouts"
             ),
             new OA\Response(
                 response: 500,

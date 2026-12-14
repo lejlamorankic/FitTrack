@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../dao/ExerciseDao.php';
@@ -28,7 +27,8 @@ class ExerciseService
 
         if (!$exercise) {
             throw new RuntimeException(
-                "Exercise not found", 404
+                "Exercise not found",
+                404
             );
         }
 
@@ -37,10 +37,13 @@ class ExerciseService
 
     public function get_by_muscle_group($muscle_group)
     {
-        if (!is_string($muscle_group) ||
-            trim($muscle_group) === '') {
+        if (
+            !is_string($muscle_group) ||
+            trim($muscle_group) === ''
+        ) {
             throw new InvalidArgumentException(
-                "Muscle group is required", 400
+                "Muscle group is required",
+                400
             );
         }
 
@@ -68,7 +71,8 @@ class ExerciseService
 
         if (empty($exercise)) {
             throw new InvalidArgumentException(
-                "No valid fields provided", 400
+                "No valid fields provided",
+                400
             );
         }
 
@@ -82,12 +86,32 @@ class ExerciseService
     public function delete($id)
     {
         $id = $this->validate_id($id);
+
         $this->get_by_id($id);
 
-        return $this->exerciseDao->delete(
-            $id,
-            'exercise_id'
-        );
+        try {
+
+            return $this->exerciseDao->delete(
+                $id,
+                'exercise_id'
+            );
+
+        } catch (PDOException $e) {
+
+            if (
+                (string) $e->getCode() === '23000' &&
+                (int) ($e->errorInfo[1] ?? 0) === 1451
+            ) {
+
+                throw new RuntimeException(
+                    'This exercise cannot be deleted because it is used in existing workouts.',
+                    409,
+                    $e
+                );
+            }
+
+            throw $e;
+        }
     }
 
     private function validate_id($id): int
@@ -100,7 +124,8 @@ class ExerciseService
 
         if ($result === false) {
             throw new InvalidArgumentException(
-                "Invalid exercise ID", 400
+                "Invalid exercise ID",
+                400
             );
         }
 
@@ -111,7 +136,8 @@ class ExerciseService
     {
         if (!is_array($data)) {
             throw new InvalidArgumentException(
-                "Invalid exercise data", 400
+                "Invalid exercise data",
+                400
             );
         }
 
@@ -130,7 +156,8 @@ class ExerciseService
             foreach ($allowed as $field) {
                 if (!isset($exercise[$field])) {
                     throw new InvalidArgumentException(
-                        "$field is required", 400
+                        "$field is required",
+                        400
                     );
                 }
             }
@@ -138,10 +165,13 @@ class ExerciseService
 
         foreach (['name', 'muscle_group', 'difficulty'] as $field) {
             if (array_key_exists($field, $exercise)) {
-                if (!is_string($exercise[$field]) ||
-                    trim($exercise[$field]) === '') {
+                if (
+                    !is_string($exercise[$field]) ||
+                    trim($exercise[$field]) === ''
+                ) {
                     throw new InvalidArgumentException(
-                        "$field cannot be empty", 400
+                        "$field cannot be empty",
+                        400
                     );
                 }
 
@@ -160,11 +190,13 @@ class ExerciseService
                 $exercise['difficulty']
             );
 
-            if (!in_array(
-                $difficulty,
-                $allowedDifficulties,
-                true
-            )) {
+            if (
+                !in_array(
+                    $difficulty,
+                    $allowedDifficulties,
+                    true
+                )
+            ) {
                 throw new InvalidArgumentException(
                     "Difficulty must be beginner, intermediate or advanced",
                     400

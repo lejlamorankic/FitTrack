@@ -1,4 +1,3 @@
-
 # AGENTS.md – FitTrack
 
 ## Project Overview
@@ -6,59 +5,222 @@
 FitTrack is a fitness tracking web application developed
 for the Web Programming course at International Burch University.
 
-The application helps users track workouts, exercises,
-meals, hydration, and fitness progress.
+The application allows users to track workouts, exercises,
+meals, hydration, fitness progress, and motivational quotes.
+
+Administrators can manage user accounts and exercises.
 
 ## Technology Stack
 
 ### Frontend
+
 - HTML5
 - CSS3
 - JavaScript
 - Bootstrap 5
 - SB Admin template
 - Single Page Application (SPA)
+- AJAX / Fetch API
 
 ### Backend
+
 - PHP
 - FlightPHP
 - REST API
 - PDO
+- Composer
+- Swagger / OpenAPI
 
 ### Database
+
 - MySQL
 
-### Authentication
-- JWT
-- Role-based access control
+### Authentication and Authorization
+
+- JWT authentication
+- Secure password hashing
+- Role-based access control (RBAC)
+- ADMIN and USER roles
 
 ### External API
-- TheMealDB
+
+- DummyJSON Quotes API
+- Endpoint: https://dummyjson.com/quotes/random
+
+## Database Entities
+
+The application contains seven database entities:
+
+1. Users
+2. Exercises
+3. Workouts
+4. Meals
+5. Hydration
+6. Progress
+7. Motivation
 
 ## Project Architecture
 
-The project follows a layered architecture.
+The application follows a layered architecture.
 
-### Frontend
-Contains the user interface, SPA navigation,
-and JavaScript services.
+### Frontend Views
 
-### Routes
+Located in frontend/views/.
+
+Contain HTML templates, tables, forms, statistics,
+and Bootstrap modals.
+
+### Frontend Controllers
+
+Located in frontend/js/controllers/.
+
+Handle user interactions, form submissions,
+dynamic rendering, and communication with services.
+
+### Frontend Services
+
+Located in frontend/js/services/.
+
+Handle communication with backend REST API endpoints
+through the shared REST client.
+
+### SPA Navigation
+
+Located in frontend/js/spa.js.
+
+Handles dynamic page loading, authentication checks,
+route protection, and role-based navigation.
+
+### Backend Routes
+
+Located in backend/routes/.
+
 Define REST API endpoints and HTTP methods.
+Routes delegate business logic to services.
 
-### Services
-Contain business logic and input validation.
+### Backend Services
 
-### DAO
-Handle database queries using PDO
+Located in backend/services/.
+
+Contain business logic, input validation,
+and application-specific constraints.
+
+Services are responsible for communicating with DAOs.
+
+### DAO Layer
+
+Located in backend/dao/.
+
+Handles database operations using PDO
 and prepared statements.
 
-### Middleware
-Handles authentication, authorization,
-and request logging.
+BaseDao provides reusable CRUD operations.
 
-### Config
-Contains application configuration.
+### Middleware
+
+Located in backend/middleware/.
+
+- AuthMiddleware: validates JWT authentication.
+- RoleMiddleware: checks user permissions.
+- ErrorMiddleware: handles application errors.
+- RequestLogMiddleware: records API requests.
+
+### Configuration
+
+Located in backend/config/.
+
+Contains database, JWT, and external API configuration.
+
+Sensitive configuration must remain outside version control.
+
+### Utilities
+
+Located in backend/utils/.
+
+Contains reusable utilities, role definitions,
+and application logging functionality.
+
+### API Documentation
+
+Located in backend/docs/.
+
+REST API endpoints are documented using OpenAPI
+and can be tested through Swagger UI.
+
+## Authentication Rules
+
+- Registration creates a regular USER account.
+- Passwords must be stored using secure password hashing.
+- Passwords must be verified during login.
+- Successful login returns a JWT access token.
+- Protected endpoints require a valid JWT.
+- JWT secrets must not be committed to GitHub.
+- Invalid or expired tokens must be rejected.
+- The frontend must handle unauthorized responses.
+
+## Authorization Rules
+
+### ADMIN
+
+- View and manage user accounts.
+- Create, update, and delete exercises.
+- Access fitness records of all users.
+- Manage records according to backend permissions.
+
+### USER
+
+- View available exercises.
+- Manage their own workouts.
+- Manage their own meals.
+- Manage their own hydration records.
+- Manage their own progress records.
+- Manage their own motivational quotes.
+- Access and update their own profile.
+- Cannot access administrator-only functionality.
+- Cannot access another user's private records.
+
+Authorization must always be enforced on the backend.
+
+Hiding frontend buttons is not a replacement
+for backend authorization.
+
+## Logging Rules
+
+Application logs are stored in backend/logs/.
+
+- info.log records API requests and application events.
+- error.log records application errors.
+
+Logging should include relevant information such as:
+
+- Timestamp
+- HTTP method
+- API endpoint
+- HTTP status code
+- User ID
+- User role
+- Request execution time
+- Authentication events
+- External API events and failures
+
+Passwords, JWT tokens, and secrets must never be logged.
+
+Generated log files must not be committed to GitHub.
+
+## HTTP Status Codes
+
+Use appropriate HTTP status codes:
+
+- 200: Successful request
+- 201: Resource created
+- 400: Invalid request data
+- 401: Authentication required or invalid
+- 403: Access denied
+- 404: Resource not found
+- 409: Resource conflict
+- 500: Internal server error
+- 502: Invalid external API response
+- 503: External service unavailable
 
 ## AI Development Rules
 
@@ -68,42 +230,120 @@ Contains application configuration.
 4. Database queries must use prepared statements.
 5. Passwords must be securely hashed.
 6. Sensitive information must never be committed to GitHub.
-7. Backend API responses should use JSON.
-8. Frontend code should communicate with the backend
-   through JavaScript service files.
-9. AI-generated code must be tested before submission.
-10. Identified AI mistakes and their corrections
-    must be documented in docs/AI_LOG.md.
+7. Backend API responses must use JSON.
+8. Frontend API communication must use JavaScript services.
+9. Business logic must remain in backend services.
+10. AI-generated code must be tested before submission.
+11. Authentication and authorization must not be bypassed.
+12. Existing working functionality must be preserved.
+13. AI must not modify GitHub branches, commits, or pull
+    requests without explicit student authorization.
+14. AI mistakes and corrections must be documented
+    in docs/AI_LOG.md.
+15. At least two AI mistakes and their corrections must
+    be documented for each milestone.
+16. Testing results must not be reported as successful
+    unless they have actually been verified.
 
 ## Coding Conventions
 
 - Use descriptive variable and function names.
+- Use PascalCase for PHP class names.
+- Follow existing PHP method naming conventions.
+- Use consistent JavaScript naming conventions.
 - Keep code readable and consistently formatted.
 - Separate frontend and backend responsibilities.
 - Avoid duplicating business logic.
 - Validate input on both client and server.
 - Use appropriate HTTP status codes.
+- Handle errors without exposing sensitive information.
 - Keep configuration and secrets outside version control.
 
-## Milestone 1 Scope
+## Milestone 1
 
-Milestone 1 includes:
-
-- Initial project structure
+- Project folder structure
 - Responsive static frontend
 - SPA navigation
-- Dashboard and entity pages
-- Login and registration interfaces
-- External API placeholder
 - Database ERD
+- Initial project documentation
 
-Database connectivity and authentication
-will be implemented in later milestones.
+## Milestone 2
+
+- MySQL database implementation
+- Database relationships
+- DAO layer
+- BaseDao implementation
+- CRUD operations
+- Prepared statements
+
+## Milestone 3
+
+- Business logic layer
+- Backend input validation
+- FlightPHP REST API routes
+- Swagger / OpenAPI documentation
+- DummyJSON external API integration
+
+## Milestone 4
+
+- User registration and login
+- Secure password hashing
+- JWT authentication
+- Role-based access control
+- Authentication middleware
+- Authorization middleware
+- Error handling middleware
+- Request and application logging
+- Frontend and backend integration
+- AJAX-based CRUD operations
+- Role-based frontend navigation
+- Protected SPA routes
+- External API integration with the frontend
+
+## Milestone 5
+
+Remaining final milestone activities include:
+
+- Final frontend MVC verification
+- Complete validation review
+- Production deployment
+- Public application URL
+- Final application testing
+- Final project documentation
+
+## Testing Rules
+
+Before submission, verify:
+
+- Registration and login
+- JWT authentication
+- ADMIN permissions
+- USER permissions
+- Record ownership restrictions
+- CRUD operations
+- Client-side and server-side validation
+- External API integration
+- Error handling
+- Application logging
+- Swagger documentation
+- SPA navigation
+- Responsive frontend behavior
+
+## Git Workflow
+
+- Perform development and testing locally.
+- Use the appropriate milestone branch.
+- Review changes before committing.
+- Never commit secrets or generated log files.
+- Push changes to the appropriate branch.
+- Use pull requests for milestone submissions.
+- Do not merge submission pull requests without approval.
 
 ## AI Usage Documentation
 
-AI assistance and verified corrections
-should be documented in docs/AI_LOG.md.
+AI assistance, identified mistakes, corrections,
+and verified testing results must be documented
+in docs/AI_LOG.md.
 
 The student is responsible for reviewing,
-testing, and understanding submitted code.
+testing, understanding, and submitting the code.
