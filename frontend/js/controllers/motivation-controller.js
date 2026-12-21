@@ -97,6 +97,8 @@ const MotivationController = {
             "saveRandomQuoteButton"
         );
 
+        if (!button || !saveButton || button.disabled) return;
+
         button.disabled = true;
         saveButton.disabled = true;
 
@@ -115,12 +117,18 @@ const MotivationController = {
 
             if (!button.isConnected) return;
 
+            // VALIDATE EXTERNAL API RESPONSE
+
             if (
+                !result ||
                 typeof result.quote !== "string" ||
-                !result.quote.trim()
+                !result.quote.trim() ||
+                typeof result.author !== "string"
             ) {
 
-                throw new Error("Invalid quote received.");
+                throw new Error(
+                    "Invalid quote received."
+                );
             }
 
             this.randomQuote = result;
@@ -165,7 +173,14 @@ const MotivationController = {
             "generateQuoteButton"
         );
 
+        if (
+            !button ||
+            !generateButton ||
+            button.disabled
+        ) return;
+
         button.disabled = true;
+
         generateButton.disabled = true;
 
         try {
@@ -174,7 +189,9 @@ const MotivationController = {
 
             if (!user) {
 
-                throw new Error("Please log in again.");
+                throw new Error(
+                    "Please log in again."
+                );
             }
 
             let quote = this.randomQuote.quote.trim();
@@ -190,6 +207,13 @@ const MotivationController = {
                 }
             }
 
+            if (!quote) {
+
+                throw new Error(
+                    "Motivational quote is required."
+                );
+            }
+
             if (Array.from(quote).length > 500) {
 
                 throw new Error(
@@ -198,15 +222,24 @@ const MotivationController = {
             }
 
             const data = {
-
                 quote: quote,
-
                 date: this.formatDate(new Date())
             };
 
             if (AuthService.isAdmin()) {
 
                 data.user_id = Number(user.user_id);
+
+                if (
+                    !Number.isInteger(data.user_id) ||
+                    data.user_id < 1 ||
+                    data.user_id > 2147483647
+                ) {
+
+                    throw new Error(
+                        "Invalid user ID."
+                    );
+                }
             }
 
             await MotivationService.create(data);
@@ -280,9 +313,7 @@ const MotivationController = {
             const cell = row.insertCell();
 
             cell.colSpan = isAdmin ? 5 : 4;
-
             cell.className = "text-center";
-
             cell.textContent = "No saved quotes found.";
 
             return;
@@ -325,6 +356,8 @@ const MotivationController = {
             const editButton =
                 document.createElement("button");
 
+            editButton.type = "button";
+
             editButton.className =
                 "btn btn-warning btn-sm me-2";
 
@@ -333,10 +366,13 @@ const MotivationController = {
             editButton.addEventListener("click", () => {
 
                 this.prepareEdit(record.motivation_id);
+
             });
 
             const deleteButton =
                 document.createElement("button");
+
+            deleteButton.type = "button";
 
             deleteButton.className =
                 "btn btn-danger btn-sm";
@@ -346,6 +382,7 @@ const MotivationController = {
             deleteButton.addEventListener("click", () => {
 
                 this.remove(record.motivation_id);
+
             });
 
             actions.append(editButton, deleteButton);
@@ -499,6 +536,10 @@ const MotivationController = {
             "motivationFormMessage"
         );
 
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
+
         const id = document.getElementById(
             "motivationId"
         ).value;
@@ -514,9 +555,15 @@ const MotivationController = {
             ).value
         };
 
+        message.className = "";
+
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
+
+            // FRONTEND VALIDATION
 
             if (!data.quote) {
 
@@ -534,14 +581,34 @@ const MotivationController = {
 
             if (!data.date) {
 
-                throw new Error("Date is required.");
+                throw new Error(
+                    "Date is required."
+                );
             }
+
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error(
+                    "Invalid motivation record ID."
+                );
+            }
+
+            // UPDATE QUOTE
 
             if (id) {
 
                 await MotivationService.update(id, data);
 
             } else {
+
+                // CREATE QUOTE
 
                 if (AuthService.isAdmin()) {
 
@@ -553,11 +620,12 @@ const MotivationController = {
 
                     if (
                         !Number.isInteger(data.user_id) ||
-                        data.user_id <= 0
+                        data.user_id < 1 ||
+                        data.user_id > 2147483647
                     ) {
 
                         throw new Error(
-                            "Please select a user."
+                            "Please select a valid user."
                         );
                     }
                 }
@@ -602,7 +670,6 @@ const MotivationController = {
         if (!confirm(
             "Are you sure you want to delete this quote?"
         )) {
-
             return;
         }
 

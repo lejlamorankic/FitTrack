@@ -128,7 +128,6 @@ const MealController = {
             const values = [meal.meal_id];
 
             if (isAdmin) {
-
                 values.push(meal.user_id);
             }
 
@@ -150,17 +149,23 @@ const MealController = {
             const editButton =
                 document.createElement("button");
 
+            editButton.type = "button";
+
             editButton.className =
                 "btn btn-warning btn-sm me-2";
 
             editButton.textContent = "Edit";
 
             editButton.addEventListener("click", () => {
+
                 this.prepareEdit(meal.meal_id);
+
             });
 
             const deleteButton =
                 document.createElement("button");
+
+            deleteButton.type = "button";
 
             deleteButton.className =
                 "btn btn-danger btn-sm";
@@ -168,7 +173,9 @@ const MealController = {
             deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", () => {
+
                 this.remove(meal.meal_id);
+
             });
 
             actions.append(editButton, deleteButton);
@@ -248,6 +255,7 @@ const MealController = {
         );
 
         message.className = "";
+
         message.replaceChildren();
     },
 
@@ -287,6 +295,7 @@ const MealController = {
             );
 
             userSelect.value = meal.user_id;
+
             userSelect.disabled = true;
 
             document.getElementById("mealModalTitle")
@@ -319,6 +328,10 @@ const MealController = {
             "mealFormMessage"
         );
 
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
+
         const id = document.getElementById(
             "mealId"
         ).value;
@@ -340,31 +353,65 @@ const MealController = {
             ).value
         };
 
+        message.className = "";
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
 
-            if (!data.name || !data.date ||
-                calories.trim() === "") {
+            // FRONTEND VALIDATION
+
+            if (
+                !data.name ||
+                !data.date ||
+                calories.trim() === ""
+            ) {
 
                 throw new Error(
                     "All fields are required."
                 );
             }
 
-            if (!Number.isInteger(data.calories) ||
-                data.calories < 0) {
+            if (Array.from(data.name).length > 100) {
 
                 throw new Error(
-                    "Calories must be a non-negative integer."
+                    "Meal name cannot exceed 100 characters."
                 );
             }
+
+            if (
+                !Number.isInteger(data.calories) ||
+                data.calories < 0 ||
+                data.calories > 2147483647
+            ) {
+
+                throw new Error(
+                    "Calories must be a non-negative integer within the allowed range."
+                );
+            }
+
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error("Invalid meal ID.");
+            }
+
+            // UPDATE MEAL
 
             if (id) {
 
                 await MealService.update(id, data);
 
             } else {
+
+                // CREATE MEAL
 
                 if (AuthService.isAdmin()) {
 
@@ -374,11 +421,14 @@ const MealController = {
                         ).value
                     );
 
-                    if (!Number.isInteger(data.user_id) ||
-                        data.user_id <= 0) {
+                    if (
+                        !Number.isInteger(data.user_id) ||
+                        data.user_id < 1 ||
+                        data.user_id > 2147483647
+                    ) {
 
                         throw new Error(
-                            "Please select a user."
+                            "Please select a valid user."
                         );
                     }
                 }
@@ -393,9 +443,11 @@ const MealController = {
             ).hide();
 
             this.showMessage(
+
                 id
                     ? "Meal updated successfully."
                     : "Meal created successfully.",
+
                 "success"
             );
 
@@ -404,6 +456,7 @@ const MealController = {
         } catch (error) {
 
             message.className = "alert alert-danger";
+
             message.textContent = error.message;
 
         } finally {
@@ -452,6 +505,7 @@ const MealController = {
         if (!message) return;
 
         message.className = `alert alert-${type}`;
+
         message.textContent = text;
     }
 };

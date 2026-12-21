@@ -47,9 +47,16 @@ class ExerciseService
             );
         }
 
-        return $this->exerciseDao->get_by_muscle_group(
-            trim($muscle_group)
-        );
+        $muscle_group = trim($muscle_group);
+
+        if (mb_strlen($muscle_group, 'UTF-8') > 100) {
+            throw new InvalidArgumentException(
+                "Muscle group cannot exceed 100 characters",
+                400
+            );
+        }
+
+        return $this->exerciseDao->get_by_muscle_group($muscle_group);
     }
 
     public function add($data)
@@ -119,7 +126,7 @@ class ExerciseService
         $result = filter_var(
             $id,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
         if ($result === false) {
@@ -163,7 +170,13 @@ class ExerciseService
             }
         }
 
-        foreach (['name', 'muscle_group', 'difficulty'] as $field) {
+        $maxLengths = [
+            'name' => 100,
+            'muscle_group' => 100,
+            'difficulty' => 50
+        ];
+
+        foreach ($maxLengths as $field => $maxLength) {
             if (array_key_exists($field, $exercise)) {
                 if (
                     !is_string($exercise[$field]) ||
@@ -176,6 +189,13 @@ class ExerciseService
                 }
 
                 $exercise[$field] = trim($exercise[$field]);
+
+                if (mb_strlen($exercise[$field], 'UTF-8') > $maxLength) {
+                    throw new InvalidArgumentException(
+                        "$field cannot exceed $maxLength characters",
+                        400
+                    );
+                }
             }
         }
 

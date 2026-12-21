@@ -40,7 +40,9 @@ class MealService
     {
         $meal = $this->validate_data($data);
 
-        return $this->mealDao->add($meal);
+        return $this->write_with_valid_references(
+            fn() => $this->mealDao->add($meal)
+        );
     }
 
     public function update($data, $id)
@@ -56,10 +58,12 @@ class MealService
             );
         }
 
-        return $this->mealDao->update(
-            $meal,
-            $id,
-            'meal_id'
+        return $this->write_with_valid_references(
+            fn() => $this->mealDao->update(
+                $meal,
+                $id,
+                'meal_id'
+            )
         );
     }
 
@@ -74,15 +78,35 @@ class MealService
         );
     }
 
+    private function write_with_valid_references(callable $operation)
+    {
+        try {
+            return $operation();
+        } catch (PDOException $e) {
+            if (
+                (string) $e->getCode() === '23000' &&
+                (int) ($e->errorInfo[1] ?? 0) === 1452
+            ) {
+                throw new InvalidArgumentException(
+                    "Referenced user does not exist",
+                    400,
+                    $e
+                );
+            }
+
+            throw $e;
+        }
+    }
+
     private function validate_id($id): int
     {
         $result = filter_var(
             $id,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
-        if ($result === false) {
+        if ($result === false || (!is_int($id) && !is_string($id))) {
             throw new InvalidArgumentException(
                 "Invalid ID", 400
             );
@@ -136,19 +160,44 @@ class MealService
             }
 
             $meal['name'] = trim($meal['name']);
-        }
 
-        if (array_key_exists('calories', $meal)) {
-            if (!is_numeric($meal['calories']) ||
-                $meal['calories'] < 0) {
+            if (mb_strlen($meal['name'], 'UTF-8') > 100) {
                 throw new InvalidArgumentException(
-                    "Calories must be zero or greater", 400
+                    "Meal name cannot exceed 100 characters", 400
                 );
             }
         }
 
+        if (array_key_exists('calories', $meal)) {
+            $value = $meal['calories'];
+
+            $calories = filter_var(
+                $value,
+                FILTER_VALIDATE_INT,
+                ['options' => [
+                    'min_range' => 0,
+                    'max_range' => 2147483647
+                ]]
+            );
+
+            if (
+                (!is_int($value) && !is_string($value)) ||
+                $calories === false
+            ) {
+                throw new InvalidArgumentException(
+                    "Calories must be a whole number between 0 and 2147483647",
+                    400
+                );
+            }
+
+            $meal['calories'] = $calories;
+        }
+
         if (array_key_exists('date', $meal)) {
-            if (!is_string($meal['date'])) {
+            if (
+                !is_string($meal['date']) ||
+                !preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $meal['date'])
+            ) {
                 throw new InvalidArgumentException(
                     "Invalid date", 400
                 );
@@ -160,7 +209,8 @@ class MealService
             );
 
             if (!$date ||
-                $date->format('Y-m-d') !== $meal['date']) {
+                $date->format('Y-m-d') !== $meal['date'] ||
+                $meal['date'] < '1000-01-01') {
                 throw new InvalidArgumentException(
                     "Date must be YYYY-MM-DD", 400
                 );

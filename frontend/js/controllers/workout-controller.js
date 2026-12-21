@@ -180,17 +180,23 @@ const WorkoutController = {
             const editButton =
                 document.createElement("button");
 
+            editButton.type = "button";
+
             editButton.className =
                 "btn btn-warning btn-sm me-2";
 
             editButton.textContent = "Edit";
 
             editButton.addEventListener("click", () => {
+
                 this.prepareEdit(workout.workout_id);
+
             });
 
             const deleteButton =
                 document.createElement("button");
+
+            deleteButton.type = "button";
 
             deleteButton.className =
                 "btn btn-danger btn-sm";
@@ -198,7 +204,9 @@ const WorkoutController = {
             deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", () => {
+
                 this.remove(workout.workout_id);
+
             });
 
             actions.append(editButton, deleteButton);
@@ -378,6 +386,10 @@ const WorkoutController = {
             "workoutFormMessage"
         );
 
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
+
         const id = document.getElementById(
             "workoutId"
         ).value;
@@ -413,37 +425,84 @@ const WorkoutController = {
             )
         };
 
+        message.className = "";
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
 
+            // FRONTEND VALIDATION
+
             if (!data.name || !data.date) {
+
                 throw new Error(
                     "Name and date are required."
                 );
             }
 
-            if (!Number.isInteger(data.duration) ||
-                data.duration <= 0) {
+            if (Array.from(data.name).length > 100) {
 
                 throw new Error(
-                    "Duration must be a positive integer."
+                    "Workout name cannot exceed 100 characters."
                 );
             }
 
-            if (!Number.isInteger(data.calories) ||
-                data.calories < 0) {
+            if (
+                !Number.isInteger(data.duration) ||
+                data.duration < 1 ||
+                data.duration > 2147483647
+            ) {
 
                 throw new Error(
-                    "Calories must be a non-negative integer."
+                    "Duration must be a positive integer within the allowed range."
                 );
             }
+
+            if (
+                !Number.isInteger(data.calories) ||
+                data.calories < 0 ||
+                data.calories > 2147483647
+            ) {
+
+                throw new Error(
+                    "Calories must be a non-negative integer within the allowed range."
+                );
+            }
+
+            if (
+                data.exercise_id !== null &&
+                (
+                    !Number.isInteger(data.exercise_id) ||
+                    data.exercise_id < 1 ||
+                    data.exercise_id > 2147483647
+                )
+            ) {
+
+                throw new Error("Invalid exercise.");
+            }
+
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error("Invalid workout ID.");
+            }
+
+            // UPDATE WORKOUT
 
             if (id) {
 
                 await WorkoutService.update(id, data);
 
             } else {
+
+                // CREATE WORKOUT
 
                 if (AuthService.isAdmin()) {
 
@@ -453,11 +512,14 @@ const WorkoutController = {
                         ).value
                     );
 
-                    if (!Number.isInteger(data.user_id) ||
-                        data.user_id <= 0) {
+                    if (
+                        !Number.isInteger(data.user_id) ||
+                        data.user_id < 1 ||
+                        data.user_id > 2147483647
+                    ) {
 
                         throw new Error(
-                            "Please select a user."
+                            "Please select a valid user."
                         );
                     }
                 }
@@ -472,9 +534,11 @@ const WorkoutController = {
             ).hide();
 
             this.showMessage(
+
                 id
                     ? "Workout updated successfully."
                     : "Workout created successfully.",
+
                 "success"
             );
 
@@ -483,6 +547,7 @@ const WorkoutController = {
         } catch (error) {
 
             message.className = "alert alert-danger";
+
             message.textContent = error.message;
 
         } finally {
@@ -531,6 +596,7 @@ const WorkoutController = {
         if (!message) return;
 
         message.className = `alert alert-${type}`;
+
         message.textContent = text;
     }
 };

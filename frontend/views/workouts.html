@@ -76,7 +76,6 @@
             <table class="table table-bordered table-hover">
 
                 <thead class="table-dark">
-
                     <tr>
                         <th>ID</th>
 
@@ -113,7 +112,6 @@
     </div>
 
 </div>
-
 
 <!-- ADD / EDIT WORKOUT MODAL -->
 
@@ -194,6 +192,7 @@
                             id="workoutName"
                             class="form-control"
                             placeholder="Enter workout name"
+                            maxlength="100"
                             required>
 
                     </div>
@@ -234,6 +233,8 @@
                             type="date"
                             id="workoutDate"
                             class="form-control"
+                            min="1000-01-01"
+                            max="9999-12-31"
                             required>
 
                     </div>
@@ -253,6 +254,7 @@
                             id="workoutDuration"
                             class="form-control"
                             min="1"
+                            max="2147483647"
                             step="1"
                             placeholder="Enter duration"
                             required>
@@ -274,6 +276,7 @@
                             id="workoutCalories"
                             class="form-control"
                             min="0"
+                            max="2147483647"
                             step="1"
                             value="0"
                             required>

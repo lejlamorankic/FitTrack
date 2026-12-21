@@ -35,8 +35,7 @@ class AuthService
             !is_array($data) ||
             !isset($data['email'], $data['password']) ||
             !is_string($data['email']) ||
-            !is_string($data['password']) ||
-            !filter_var($data['email'], FILTER_VALIDATE_EMAIL)
+            !is_string($data['password'])
         ) {
             throw new InvalidArgumentException(
                 'Valid email and password required',
@@ -44,12 +43,26 @@ class AuthService
             );
         }
 
-        $user = $this->user_dao->get_by_email(
-            trim($data['email'])
-        );
+        $email = trim($data['email']);
+        $password = $data['password'];
+
+        if (
+            mb_strlen($email, 'UTF-8') > 100 ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+            $password === '' ||
+            strlen($password) > 72 ||
+            strpos($password, "\0") !== false
+        ) {
+            throw new InvalidArgumentException(
+                'Valid email and password required',
+                400
+            );
+        }
+
+        $user = $this->user_dao->get_by_email($email);
 
         if (!$user || !password_verify(
-            $data['password'],
+            $password,
             $user['password']
         )) {
             throw new RuntimeException(

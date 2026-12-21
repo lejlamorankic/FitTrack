@@ -90,7 +90,8 @@ require_once __DIR__ . '/routes/ProgressRoutes.php';
 require_once __DIR__ . '/routes/ExerciseRoutes.php';
 require_once __DIR__ . '/routes/AuthRoutes.php';
 
-// =====================================
+
+
 // HOME
 // =====================================
 
@@ -100,61 +101,6 @@ Flight::route('GET /', function () {
         'message' => 'Welcome to FitTrack API'
     ], 200);
 });
-
-// =====================================
-// OPENAPI JSON
-// =====================================
-
-Flight::route('GET /openapi.json', function () {
-
-    $file = __DIR__ . '/openapi.json';
-
-    if (!is_file($file)) {
-        Flight::json([
-            'error' => 'OpenAPI documentation not found'
-        ], 404);
-        return;
-    }
-
-    $json = file_get_contents($file);
-    $data = json_decode($json, true);
-
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        Flight::json([
-            'error' => 'Invalid OpenAPI JSON',
-            'details' => json_last_error_msg()
-        ], 500);
-        return;
-    }
-
-    Flight::json($data, 200);
-});
-
-// =====================================
-// SWAGGER UI
-// =====================================
-
-
-Flight::route('GET /swagger', function () {
-    $file = __DIR__ . '/swagger-ui/index.html';
-
-    if (!is_file($file)) {
-        Flight::json([
-            'error' => 'Swagger UI file not found'
-        ], 404);
-        return;
-    }
-
-    Flight::response()->clearBody();
-    Flight::response()->status(200);
-    Flight::response()->header(
-        'Content-Type',
-        'text/html; charset=utf-8'
-    );
-
-    Flight::response()->write(file_get_contents($file));
-});
-
 
 // =====================================
 // START APPLICATION

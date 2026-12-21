@@ -130,7 +130,6 @@ const HydrationController = {
             const values = [record.hydration_id];
 
             if (isAdmin) {
-
                 values.push(record.user_id);
             }
 
@@ -142,6 +141,7 @@ const HydrationController = {
             values.forEach(value => {
 
                 const cell = row.insertCell();
+
                 cell.textContent = value;
             });
 
@@ -150,17 +150,23 @@ const HydrationController = {
             const editButton =
                 document.createElement("button");
 
+            editButton.type = "button";
+
             editButton.className =
                 "btn btn-warning btn-sm me-2";
 
             editButton.textContent = "Edit";
 
             editButton.addEventListener("click", () => {
+
                 this.prepareEdit(record.hydration_id);
+
             });
 
             const deleteButton =
                 document.createElement("button");
+
+            deleteButton.type = "button";
 
             deleteButton.className =
                 "btn btn-danger btn-sm";
@@ -168,7 +174,9 @@ const HydrationController = {
             deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", () => {
+
                 this.remove(record.hydration_id);
+
             });
 
             actions.append(editButton, deleteButton);
@@ -303,6 +311,7 @@ const HydrationController = {
         );
 
         message.className = "";
+
         message.replaceChildren();
     },
 
@@ -340,6 +349,7 @@ const HydrationController = {
             );
 
             userSelect.value = record.user_id;
+
             userSelect.disabled = true;
 
             document.getElementById("hydrationModalTitle")
@@ -372,6 +382,10 @@ const HydrationController = {
             "hydrationFormMessage"
         );
 
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
+
         const id = document.getElementById(
             "hydrationId"
         ).value;
@@ -389,15 +403,23 @@ const HydrationController = {
             ).value
         };
 
+        message.className = "";
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
 
-            if (!Number.isInteger(data.amount_ml) ||
-                data.amount_ml <= 0) {
+            // FRONTEND VALIDATION
+
+            if (
+                !Number.isInteger(data.amount_ml) ||
+                data.amount_ml < 1 ||
+                data.amount_ml > 2147483647
+            ) {
 
                 throw new Error(
-                    "Water amount must be greater than 0 ml."
+                    "Water amount must be a positive integer within the allowed range."
                 );
             }
 
@@ -408,11 +430,29 @@ const HydrationController = {
                 );
             }
 
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error(
+                    "Invalid hydration record ID."
+                );
+            }
+
+            // UPDATE RECORD
+
             if (id) {
 
                 await HydrationService.update(id, data);
 
             } else {
+
+                // CREATE RECORD
 
                 if (AuthService.isAdmin()) {
 
@@ -422,11 +462,14 @@ const HydrationController = {
                         ).value
                     );
 
-                    if (!Number.isInteger(data.user_id) ||
-                        data.user_id <= 0) {
+                    if (
+                        !Number.isInteger(data.user_id) ||
+                        data.user_id < 1 ||
+                        data.user_id > 2147483647
+                    ) {
 
                         throw new Error(
-                            "Please select a user."
+                            "Please select a valid user."
                         );
                     }
                 }
@@ -441,9 +484,11 @@ const HydrationController = {
             ).hide();
 
             this.showMessage(
+
                 id
                     ? "Water intake updated successfully."
                     : "Water intake added successfully.",
+
                 "success"
             );
 
@@ -452,6 +497,7 @@ const HydrationController = {
         } catch (error) {
 
             message.className = "alert alert-danger";
+
             message.textContent = error.message;
 
         } finally {
@@ -468,7 +514,6 @@ const HydrationController = {
         if (!confirm(
             "Are you sure you want to delete this record?"
         )) {
-
             return;
         }
 
@@ -501,6 +546,7 @@ const HydrationController = {
         if (!message) return;
 
         message.className = `alert alert-${type}`;
+
         message.textContent = text;
     }
 };

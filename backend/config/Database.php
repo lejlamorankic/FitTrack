@@ -1,16 +1,16 @@
 <?php
 
+require_once __DIR__ . '/AppConfig.php';
+
 class Database
 {
     public static function connect()
     {
-        $config = require __DIR__ . '/config.php';
-
-        $host = $config['host'];
-        $port = $config['port'];
-        $dbname = $config['dbname'];
-        $username = $config['username'];
-        $password = $config['password'];
+        $host = AppConfig::get('host');
+        $port = AppConfig::get('port');
+        $dbname = AppConfig::get('dbname');
+        $username = AppConfig::get('username');
+        $password = AppConfig::get('password');
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 

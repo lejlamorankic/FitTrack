@@ -148,7 +148,9 @@ class MotivationService
     {
         $motivation = $this->validate_data($data);
 
-        return $this->motivationDao->add($motivation);
+        return $this->write_with_valid_references(
+            fn() => $this->motivationDao->add($motivation)
+        );
     }
 
     public function update($data, $id)
@@ -169,10 +171,12 @@ class MotivationService
             );
         }
 
-        return $this->motivationDao->update(
-            $motivation,
-            $id,
-            'motivation_id'
+        return $this->write_with_valid_references(
+            fn() => $this->motivationDao->update(
+                $motivation,
+                $id,
+                'motivation_id'
+            )
         );
     }
 
@@ -188,15 +192,35 @@ class MotivationService
         );
     }
 
+    private function write_with_valid_references(callable $operation)
+    {
+        try {
+            return $operation();
+        } catch (PDOException $e) {
+            if (
+                (string) $e->getCode() === '23000' &&
+                (int) ($e->errorInfo[1] ?? 0) === 1452
+            ) {
+                throw new InvalidArgumentException(
+                    "Referenced user does not exist",
+                    400,
+                    $e
+                );
+            }
+
+            throw $e;
+        }
+    }
+
     private function validate_id($id): int
     {
         $result = filter_var(
             $id,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
-        if ($result === false) {
+        if ($result === false || (!is_int($id) && !is_string($id))) {
             throw new InvalidArgumentException(
                 "Invalid motivation ID",
                 400
@@ -254,20 +278,22 @@ class MotivationService
                 );
             }
 
-            if (mb_strlen($motivation['quote']) > 500) {
+            $motivation['quote'] = trim($motivation['quote']);
+
+            if (mb_strlen($motivation['quote'], 'UTF-8') > 500) {
                 throw new InvalidArgumentException(
                     "Quote cannot exceed 500 characters",
                     400
                 );
             }
 
-            $motivation['quote'] = trim(
-                $motivation['quote']
-            );
         }
 
         if (array_key_exists('date', $motivation)) {
-            if (!is_string($motivation['date'])) {
+            if (
+                !is_string($motivation['date']) ||
+                !preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $motivation['date'])
+            ) {
                 throw new InvalidArgumentException(
                     "Invalid date",
                     400
@@ -281,7 +307,8 @@ class MotivationService
 
             if (
                 !$date ||
-                $date->format('Y-m-d') !== $motivation['date']
+                $date->format('Y-m-d') !== $motivation['date'] ||
+                $motivation['date'] < '1000-01-01'
             ) {
                 throw new InvalidArgumentException(
                     "Date must be YYYY-MM-DD",

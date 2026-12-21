@@ -45,7 +45,9 @@ class ProgressService
     {
         $progress = $this->validate_data($data);
 
-        return $this->progressDao->add($progress);
+        return $this->write_with_valid_references(
+            fn() => $this->progressDao->add($progress)
+        );
     }
 
     public function update($data, $id)
@@ -64,10 +66,12 @@ class ProgressService
             );
         }
 
-        return $this->progressDao->update(
-            $progress,
-            $id,
-            'progress_id'
+        return $this->write_with_valid_references(
+            fn() => $this->progressDao->update(
+                $progress,
+                $id,
+                'progress_id'
+            )
         );
     }
 
@@ -82,15 +86,35 @@ class ProgressService
         );
     }
 
+    private function write_with_valid_references(callable $operation)
+    {
+        try {
+            return $operation();
+        } catch (PDOException $e) {
+            if (
+                (string) $e->getCode() === '23000' &&
+                (int) ($e->errorInfo[1] ?? 0) === 1452
+            ) {
+                throw new InvalidArgumentException(
+                    "Referenced user does not exist",
+                    400,
+                    $e
+                );
+            }
+
+            throw $e;
+        }
+    }
+
     private function validate_id($id): int
     {
         $result = filter_var(
             $id,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
-        if ($result === false) {
+        if ($result === false || (!is_int($id) && !is_string($id))) {
             throw new InvalidArgumentException(
                 "Invalid progress ID", 400
             );
@@ -136,17 +160,27 @@ class ProgressService
         }
 
         if (array_key_exists('weight_kg', $progress)) {
-            if (!is_numeric($progress['weight_kg']) ||
-                !is_finite((float)$progress['weight_kg']) ||
-                (float)$progress['weight_kg'] <= 0 ||
-                (float)$progress['weight_kg'] > 500) {
+            if (!is_numeric($progress['weight_kg'])) {
                 throw new InvalidArgumentException(
-                    "Weight must be between 0 and 500 kg",
+                    "Weight must be a number", 400
+                );
+            }
+
+            $weight = (float) $progress['weight_kg'];
+
+            if (
+                !is_finite($weight) ||
+                $weight < 0.01 ||
+                $weight > 500 ||
+                abs($weight - round($weight, 2)) > 0.000000001
+            ) {
+                throw new InvalidArgumentException(
+                    "Weight must be between 0.01 and 500 kg with up to two decimal places",
                     400
                 );
             }
 
-            $progress['weight_kg'] = (float)$progress['weight_kg'];
+            $progress['weight_kg'] = round($weight, 2);
         }
 
         if (array_key_exists('notes', $progress)) {
@@ -159,11 +193,23 @@ class ProgressService
 
             if (is_string($progress['notes'])) {
                 $progress['notes'] = trim($progress['notes']);
+
+                if (mb_strlen($progress['notes'], 'UTF-8') > 1000) {
+                    throw new InvalidArgumentException(
+                        "Notes cannot exceed 1000 characters", 400
+                    );
+                }
             }
         }
 
         if (array_key_exists('recorded_at', $progress)) {
-            if (!is_string($progress['recorded_at'])) {
+            if (
+                !is_string($progress['recorded_at']) ||
+                !preg_match(
+                    '/^[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{2}:[0-9]{2}:[0-9]{2})?$/D',
+                    $progress['recorded_at']
+                )
+            ) {
                 throw new InvalidArgumentException(
                     "Invalid recorded_at", 400
                 );
@@ -187,7 +233,8 @@ class ProgressService
             $validDateTime = $dateTime &&
                 $dateTime->format('Y-m-d H:i:s') === $value;
 
-            if (!$validDate && !$validDateTime) {
+            if ((!$validDate && !$validDateTime) ||
+                substr($value, 0, 10) < '1000-01-01') {
                 throw new InvalidArgumentException(
                     "recorded_at must be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS",
                     400

@@ -43,6 +43,7 @@ const UserController = {
             tbody.replaceChildren();
 
             const cell = tbody.insertRow().insertCell();
+
             cell.colSpan = 5;
             cell.className = "text-center";
             cell.textContent = "Unable to load users.";
@@ -80,9 +81,10 @@ const UserController = {
                 user.name,
                 user.email,
                 user.role
-
             ].forEach(value => {
+
                 row.insertCell().textContent = value;
+
             });
 
             const actions = row.insertCell();
@@ -100,8 +102,11 @@ const UserController = {
                 editButton.disabled = true;
 
                 try {
+
                     await this.prepareEdit(user.user_id);
+
                 } finally {
+
                     editButton.disabled = false;
                 }
             });
@@ -114,9 +119,13 @@ const UserController = {
             deleteButton.className = "btn btn-danger btn-sm";
             deleteButton.textContent = "Delete";
 
-            if (Number(user.user_id) === Number(currentUser?.user_id)) {
+            if (
+                Number(user.user_id) ===
+                Number(currentUser?.user_id)
+            ) {
 
                 deleteButton.disabled = true;
+
                 deleteButton.title =
                     "You cannot delete your own account here.";
             }
@@ -140,7 +149,8 @@ const UserController = {
 
         form.reset();
 
-        document.getElementById("managedUserId").value = "";
+        document.getElementById("managedUserId")
+            .value = "";
 
         document.getElementById("userModalTitle")
             .textContent = "Add New User";
@@ -216,7 +226,11 @@ const UserController = {
         } catch (error) {
 
             if (form.isConnected) {
-                this.showMessage(error.message, "danger");
+
+                this.showMessage(
+                    error.message,
+                    "danger"
+                );
             }
         }
     },
@@ -240,17 +254,21 @@ const UserController = {
 
         if (!form.reportValidity()) return;
 
-        const id = document.getElementById("managedUserId").value;
+        const id = document.getElementById(
+            "managedUserId"
+        ).value;
+
+        const name = document.getElementById(
+            "managedUserName"
+        ).value.trim();
+
+        const emailInput = document.getElementById(
+            "managedUserEmail"
+        );
 
         const data = {
-
-            name: document.getElementById(
-                "managedUserName"
-            ).value.trim(),
-
-            email: document.getElementById(
-                "managedUserEmail"
-            ).value.trim()
+            name: name,
+            email: emailInput.value.trim()
         };
 
         this.clearMessage("userFormMessage");
@@ -259,8 +277,20 @@ const UserController = {
 
         try {
 
-            if (!data.name || !data.email) {
-                throw new Error("Name and email are required.");
+            // FRONTEND VALIDATION
+
+            validateAccountName(name);
+
+            validateAccountEmail(emailInput);
+
+            if (
+                id &&
+                (
+                    !Number.isSafeInteger(Number(id)) ||
+                    Number(id) < 1
+                )
+            ) {
+                throw new Error("Invalid user ID.");
             }
 
             // UPDATE EXISTING USER
@@ -271,7 +301,10 @@ const UserController = {
 
                 const currentUser = AuthService.getUser();
 
-                if (Number(id) === Number(currentUser?.user_id)) {
+                if (
+                    Number(id) ===
+                    Number(currentUser?.user_id)
+                ) {
 
                     sessionStorage.setItem(
                         "user",
@@ -290,12 +323,10 @@ const UserController = {
                     "managedUserPassword"
                 ).value;
 
-                if (data.password.length < 8) {
-
-                    throw new Error(
-                        "Password must be at least 8 characters."
-                    );
-                }
+                validateAccountPassword(
+                    data.password,
+                    8
+                );
 
                 await UserService.create(data);
             }
@@ -343,7 +374,10 @@ const UserController = {
 
         const currentUser = AuthService.getUser();
 
-        if (Number(id) === Number(currentUser?.user_id)) return;
+        if (
+            Number(id) ===
+            Number(currentUser?.user_id)
+        ) return;
 
         if (!confirm(
             "Delete this user and all their associated fitness records?"
@@ -367,7 +401,11 @@ const UserController = {
         } catch (error) {
 
             if (button.isConnected) {
-                this.showMessage(error.message, "danger");
+
+                this.showMessage(
+                    error.message,
+                    "danger"
+                );
             }
 
         } finally {

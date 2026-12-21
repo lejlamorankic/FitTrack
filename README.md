@@ -1,12 +1,15 @@
-
 # FitTrack – Fitness Tracking Web Application
+
+**Live Application:** https://ingenious-happiness-production-3cdf7a22.up.railway.app
+
+**Live API Documentation (Swagger):** https://ingenious-happiness-production-3cdf7a22.up.railway.app/api/public/v1/docs/
 
 **GitHub Repository:** https://github.com/lejlamorankic/FitTrack
 
 **Course:** Web Programming  
 **University:** International Burch University  
 **Project:** Semester Project  
-**Current Milestone:** Milestone 4  
+**Current Milestone:** Milestone 5  
 **Author:** Lejla Morankic
 
 ---
@@ -94,6 +97,11 @@ The main objectives of FitTrack are to:
 - GitHub
 - Microsoft Edge Developer Tools
 
+### Deployment
+
+- Docker (PHP 8.2 with Apache)
+- Railway
+
 ---
 
 ## 4. Project Structure
@@ -108,8 +116,10 @@ FitTrack/
 │   │   ├── config/
 │   │   │   └── api.js
 │   │   ├── utils/
-│   │   │   └── rest-client.js
+│   │   │   ├── rest-client.js
+│   │   │   └── validators.js
 │   │   ├── services/
+│   │   │   ├── view-service.js
 │   │   │   ├── auth-service.js
 │   │   │   ├── user-service.js
 │   │   │   ├── profile-service.js
@@ -120,6 +130,9 @@ FitTrack/
 │   │   │   ├── progress-service.js
 │   │   │   └── motivation-service.js
 │   │   ├── controllers/
+│   │   │   ├── auth-controller.js
+│   │   │   ├── profile-controller.js
+│   │   │   ├── user-controller.js
 │   │   │   ├── dashboard-controller.js
 │   │   │   ├── exercise-controller.js
 │   │   │   ├── workout-controller.js
@@ -138,11 +151,13 @@ FitTrack/
 │   │   ├── progress.html
 │   │   ├── motivation.html
 │   │   ├── profile.html
+│   │   ├── users.html
 │   │   ├── login.html
 │   │   └── register.html
 │   └── index.html
 ├── backend/
 │   ├── config/
+│   │   ├── AppConfig.php
 │   │   ├── Database.php
 │   │   ├── config.example.php
 │   │   ├── config.php
@@ -198,6 +213,8 @@ FitTrack/
 │   │       └── docs/
 │   │           ├── index.html
 │   │           └── swagger.php
+│   ├── setup/
+│   │   └── init-db.php
 │   ├── logs/
 │   │   └── .gitkeep
 │   ├── vendor/
@@ -208,11 +225,16 @@ FitTrack/
 │   └── server.php
 ├── database/
 │   └── fittrack.sql
+├── docker/
+│   ├── apache.conf
+│   └── start.sh
 ├── docs/
 │   ├── erd.md
 │   └── AI_LOG.md
+├── .dockerignore
 ├── .gitignore
 ├── AGENTS.md
+├── Dockerfile
 └── README.md
 ```
 
@@ -279,11 +301,12 @@ Responsibilities are separated into:
 - Services: Communication with backend API endpoints.
 - RestClient: Centralized HTTP requests, JWT headers, and error handling.
 - API configuration: Centralized backend URL.
-- SPA router: Navigation, authentication guards, and page loading.
+- Validators: Shared account validation functions used by the authentication, profile, and user controllers.
+- SPA router: Navigation, authentication guards, and page initialization.
 
-Authentication and profile interactions are currently handled in `spa.js` using their respective frontend services.
+Authentication and profile interactions are handled by `auth-controller.js` and `profile-controller.js`.
 
-Business API requests are routed through frontend services and the shared RestClient.
+Only frontend services communicate with the backend, through the shared RestClient. Views and controllers do not contain direct AJAX calls. HTML templates are loaded by `view-service.js`.
 
 ---
 
@@ -315,6 +338,7 @@ The application loads page templates dynamically using the Fetch API without req
 | `#progress` | Progress | Required |
 | `#motivation` | Motivation | Required |
 | `#profile` | My Profile | Required |
+| `#users` | User Management | ADMIN only |
 | `#login` | Login | Public |
 | `#register` | Registration | Public |
 
@@ -617,8 +641,8 @@ development and project demonstration.
 Both accounts are included in database/fittrack.sql
 and have been tested successfully.
 
-These accounts are intended for local demonstration
-only and must not be used in production.
+The same accounts are available on the deployed application.
+They are public demonstration accounts and contain only sample data.
 
 ### 10.1 Clone the Repository
 
@@ -760,7 +784,9 @@ The frontend backend URL is configured in:
 
 ```javascript
 const ApiConfig = {
-    BASE_URL: "http://localhost:8000"
+    BASE_URL: window.location.port === "5500"
+        ? "http://localhost:8000"
+        : "/api"
 };
 ```
 
@@ -769,7 +795,7 @@ The local backend permits frontend requests from:
 - http://localhost:5500
 - http://127.0.0.1:5500
 
-The API URL and CORS configuration must be updated for production deployment.
+In production, the frontend and the API are served from the same domain, so the API URL is `/api` and no CORS configuration is required.
 
 ### 10.9 Initial Application Access
 
@@ -784,6 +810,31 @@ After starting both servers:
 Administrator access requires an existing ADMIN account with a valid password hash.
 
 Public registration always creates a regular USER account.
+
+### 10.10 Deployment
+
+The application is deployed on Railway as one Docker container and one MySQL database.
+
+| Path | Content |
+|---|---|
+| `/` | Frontend |
+| `/api` | REST API |
+| `/api/public/v1/docs/` | Swagger documentation |
+
+Configuration values are read by `backend/config/AppConfig.php`. Locally they come from `config.php`. On the server they come from environment variables, which override `config.php`.
+
+| Variable | Description |
+|---|---|
+| `DB_HOST` | Database host |
+| `DB_PORT` | Database port |
+| `DB_NAME` | Database name |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `JWT_SECRET` | Private JWT key, at least 32 characters |
+
+When the container starts, `backend/setup/init-db.php` imports `database/fittrack.sql` if the database is empty. An existing database is not changed.
+
+Log files inside the container are lost on a new deployment, so in production every entry is also written to the hosting platform's log.
 
 ---
 
@@ -1078,7 +1129,10 @@ The updated Swagger documentation was successfully generated and displayed local
 | 401 Unauthorized | Missing, invalid, or expired authentication |
 | 403 Forbidden | Insufficient permissions |
 | 404 Not Found | Requested resource does not exist |
+| 409 Conflict | Resource is used by other records |
 | 500 Internal Server Error | Unexpected server error |
+| 502 Bad Gateway | External API returned an invalid response |
+| 503 Service Unavailable | External API is unavailable |
 
 Error responses are returned in JSON format.
 
@@ -1102,13 +1156,13 @@ Validation is implemented in the backend service layer and frontend forms.
 
 | Resource | Validation |
 |---|---|
-| Users | Name, email, password length, duplicate email |
-| Exercises | Name, muscle group, difficulty |
-| Workouts | Name, positive duration, non-negative calories, valid date |
-| Meals | Name, non-negative calories, valid date |
-| Hydration | Positive integer water amount, valid date |
-| Progress | Positive weight up to 500 kg, valid recording date |
-| Motivation | Non-empty quote, maximum 500 characters, valid date |
+| Users | Name and email up to 100 characters, valid and unique email, password from 8 characters to 72 bytes |
+| Exercises | Name and muscle group up to 100 characters, allowed difficulty |
+| Workouts | Name up to 100 characters, positive whole duration, non-negative whole calories, valid date, existing exercise |
+| Meals | Name up to 100 characters, non-negative whole calories, valid date |
+| Hydration | Positive whole water amount, valid date |
+| Progress | Weight from 0.01 to 500 kg with up to two decimals, notes up to 1000 characters, valid date |
+| Motivation | Non-empty quote up to 500 characters, valid date |
 
 Exercise difficulty values:
 
@@ -1123,7 +1177,8 @@ Frontend validation includes:
 - Required form fields.
 - Email input validation.
 - Password confirmation.
-- Minimum password length.
+- Minimum and maximum password length.
+- Maximum text lengths.
 - Positive numeric values.
 - Non-negative calorie values.
 - Date inputs.
@@ -1201,7 +1256,7 @@ FitTrack implements the following security measures:
 - Request and error logging.
 - Environment-based JWT secret configuration.
 - Local CORS configuration.
-- Apache access restriction configuration.
+- Apache configuration that sends every backend request to `index.php`, so logs and configuration files cannot be downloaded.
 - Frontend authentication guards.
 
 The `.gitignore` file excludes sensitive and unnecessary files.
@@ -1222,7 +1277,7 @@ Real database credentials, JWT secrets, and private passwords must never be comm
 
 The local PHP built-in server is intended for development only.
 
-Production deployment requires HTTPS, secure server configuration, appropriate document-root restrictions, and protected environment variables.
+In production, HTTPS is provided by the hosting platform and secrets are stored in its environment variables.
 
 ---
 
@@ -1313,6 +1368,20 @@ Testing was performed manually using Swagger UI and the local frontend.
 A complete automated regression test suite has not been implemented.
 
 Individual administrative CRUD operations for every resource and token expiration behavior require additional verification before final deployment.
+
+### Milestone 5 Testing
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Invalid data sent to the API for all entities | 400 | Passed |
+| Invalid data entered in the frontend forms | Request not sent | Passed |
+| Creating records for all entities through the forms | Record saved | Passed |
+| Duplicate email in user management | Error message | Passed |
+| Configuration from `config.php` only | Login works | Passed |
+| Configuration from environment variables only | Login works | Passed |
+| Import into an empty MySQL database | Tables and data created | Passed |
+| Second start with an existing database | No changes | Passed |
+| Requesting logs and configuration files through `/api` | 404 | Passed |
 
 ---
 
@@ -1412,36 +1481,21 @@ Additional frontend work completed during Milestone 4:
 
 ### Milestone 5 – Finalization and Deployment
 
-Remaining work:
-
-- Review and finalize frontend MVC organization.
-- Complete frontend and backend validation review.
-- Perform additional integration and security testing.
-- Review remaining interface limitations.
-- Configure the production database.
-- Configure production environment variables.
-- Configure HTTPS and production CORS.
-- Deploy the application.
-- Provide a public application URL.
-- Complete final documentation.
+- Authentication and profile code moved from `spa.js` to controllers.
+- Shared account validators.
+- HTML templates loaded through a frontend service.
+- Extended client-side and server-side validation.
+- Configuration through environment variables.
+- Docker and Apache configuration.
+- Automatic import of the database on the first start.
+- Swagger documentation that works locally and in production.
+- Deployment on Railway.
 
 ---
 
 ## 21. Current Limitations
 
-The database, DAO layer, service layer, REST API, authentication, authorization, logging, Swagger documentation, and core frontend integration are implemented.
-
-The following areas require further work or verification:
-
-- Complete automated regression testing.
-- Additional administrative CRUD testing.
-- Additional record ownership and security testing.
-- Token expiration testing.
-- Final frontend MVC review.
-- Final frontend validation review.
-- Production server configuration.
-- Production deployment.
-- Public application URL.
+Automated regression tests are not implemented. Testing is performed manually.
 
 The application currently uses fixed workout and hydration goals.
 
@@ -1451,13 +1505,11 @@ Persistent remember-me authentication is not implemented.
 
 The external API requires an active internet connection.
 
-The current application is configured for local development.
-
 ---
 
 ## 22. AI Usage
 
-ChatGPT was used as a development assistant during the project.
+ChatGPT and Claude were used as development assistants during the project.
 
 AI assistance included:
 
@@ -1502,4 +1554,4 @@ Web Programming – Semester Project
 
 ---
 
-**Project Status:** Milestone 4 authentication, authorization, logging, REST API documentation, and core frontend integration are implemented. Local manual testing has been performed. Final verification and production deployment remain planned for Milestone 5.
+**Project Status:** Milestones 1–5 are implemented and the application is deployed.

@@ -42,6 +42,11 @@ Administrators can manage user accounts and exercises.
 - Role-based access control (RBAC)
 - ADMIN and USER roles
 
+### Deployment
+
+- Docker (PHP 8.2 with Apache)
+- Railway
+
 ### External API
 
 - DummyJSON Quotes API
@@ -77,6 +82,9 @@ Located in frontend/js/controllers/.
 Handle user interactions, form submissions,
 dynamic rendering, and communication with services.
 
+Every page has its own controller, including login,
+registration, and profile.
+
 ### Frontend Services
 
 Located in frontend/js/services/.
@@ -84,12 +92,26 @@ Located in frontend/js/services/.
 Handle communication with backend REST API endpoints
 through the shared REST client.
 
+Only frontend services communicate with the backend.
+Views and controllers must not call fetch directly.
+
+view-service.js loads the HTML templates.
+
+### Frontend Utilities
+
+Located in frontend/js/utils/.
+
+- rest-client.js: sends HTTP requests with the JWT header.
+- validators.js: shared account validation functions.
+
 ### SPA Navigation
 
 Located in frontend/js/spa.js.
 
-Handles dynamic page loading, authentication checks,
-route protection, and role-based navigation.
+Handles page navigation, authentication checks,
+route protection, and controller initialization.
+
+It must not contain form handling or API requests.
 
 ### Backend Routes
 
@@ -131,7 +153,22 @@ Located in backend/config/.
 
 Contains database, JWT, and external API configuration.
 
+AppConfig.php reads config.php during local development.
+On the server, environment variables override config.php.
+
+Never create a file named Config.php. Windows does not
+distinguish it from the private config.php file.
+
 Sensitive configuration must remain outside version control.
+
+### Deployment Files
+
+- Dockerfile: builds the PHP and Apache image.
+- docker/apache.conf: serves the frontend on / and the API on /api.
+- docker/start.sh: sets the port, prepares the database, and starts Apache.
+- backend/setup/init-db.php: imports fittrack.sql into an empty database.
+
+init-db.php must never change a database that already has tables.
 
 ### Utilities
 
@@ -302,14 +339,14 @@ Use appropriate HTTP status codes:
 
 ## Milestone 5
 
-Remaining final milestone activities include:
-
-- Final frontend MVC verification
-- Complete validation review
-- Production deployment
-- Public application URL
-- Final application testing
-- Final project documentation
+- Frontend MVC: authentication and profile controllers
+- Shared account validators
+- Extended client-side and server-side validation
+- Environment-based configuration
+- Docker and Apache configuration
+- Automatic database import
+- Swagger documentation for local and production use
+- Deployment on Railway
 
 ## Testing Rules
 
