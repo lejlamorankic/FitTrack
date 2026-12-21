@@ -45,7 +45,9 @@ class HydrationService
     {
         $hydration = $this->validate_data($data);
 
-        return $this->hydrationDao->add($hydration);
+        return $this->write_with_valid_references(
+            fn() => $this->hydrationDao->add($hydration)
+        );
     }
 
     public function update($data, $id)
@@ -64,10 +66,12 @@ class HydrationService
             );
         }
 
-        return $this->hydrationDao->update(
-            $hydration,
-            $id,
-            'hydration_id'
+        return $this->write_with_valid_references(
+            fn() => $this->hydrationDao->update(
+                $hydration,
+                $id,
+                'hydration_id'
+            )
         );
     }
 
@@ -82,15 +86,35 @@ class HydrationService
         );
     }
 
+    private function write_with_valid_references(callable $operation)
+    {
+        try {
+            return $operation();
+        } catch (PDOException $e) {
+            if (
+                (string) $e->getCode() === '23000' &&
+                (int) ($e->errorInfo[1] ?? 0) === 1452
+            ) {
+                throw new InvalidArgumentException(
+                    "Referenced user does not exist",
+                    400,
+                    $e
+                );
+            }
+
+            throw $e;
+        }
+    }
+
     private function validate_id($id): int
     {
         $result = filter_var(
             $id,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
-        if ($result === false) {
+        if ($result === false || (!is_int($id) && !is_string($id))) {
             throw new InvalidArgumentException(
                 "Invalid ID", 400
             );
@@ -135,14 +159,23 @@ class HydrationService
         }
 
         if (array_key_exists('amount_ml', $hydration)) {
+            $value = $hydration['amount_ml'];
+
             $amount = filter_var(
-                $hydration['amount_ml'],
-                FILTER_VALIDATE_INT
+                $value,
+                FILTER_VALIDATE_INT,
+                ['options' => [
+                    'min_range' => 1,
+                    'max_range' => 2147483647
+                ]]
             );
 
-            if ($amount === false || $amount <= 0) {
+            if (
+                (!is_int($value) && !is_string($value)) ||
+                $amount === false
+            ) {
                 throw new InvalidArgumentException(
-                    "Water amount must be greater than 0 ml",
+                    "Water amount must be a positive whole number within the database range",
                     400
                 );
             }
@@ -151,7 +184,10 @@ class HydrationService
         }
 
         if (array_key_exists('date', $hydration)) {
-            if (!is_string($hydration['date'])) {
+            if (
+                !is_string($hydration['date']) ||
+                !preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $hydration['date'])
+            ) {
                 throw new InvalidArgumentException(
                     "Invalid date", 400
                 );
@@ -163,7 +199,8 @@ class HydrationService
             );
 
             if (!$date ||
-                $date->format('Y-m-d') !== $hydration['date']) {
+                $date->format('Y-m-d') !== $hydration['date'] ||
+                $hydration['date'] < '1000-01-01') {
                 throw new InvalidArgumentException(
                     "Date must be YYYY-MM-DD", 400
                 );

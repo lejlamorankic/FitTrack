@@ -16,7 +16,6 @@
     and reach your hydration goals.
 </div>
 
-
 <!-- HYDRATION STATISTICS -->
 
 <div class="row mb-3">
@@ -55,7 +54,6 @@
     </div>
 
 </div>
-
 
 <!-- DAILY HYDRATION PROGRESS -->
 
@@ -101,7 +99,6 @@
                 aria-valuemax="100">
 
                 0%
-
             </div>
 
         </div>
@@ -117,7 +114,6 @@
     </div>
 
 </div>
-
 
 <!-- WATER INTAKE HISTORY -->
 
@@ -160,9 +156,7 @@
                         <th
                             id="hydrationUserHeader"
                             class="d-none">
-
                             User ID
-
                         </th>
 
                         <th>Amount (ml)</th>
@@ -195,7 +189,6 @@
 
 </div>
 
-
 <!-- ADD / EDIT WATER MODAL -->
 
 <div
@@ -216,7 +209,6 @@
                     id="hydrationModalTitle">
 
                     Add Water Intake
-
                 </h5>
 
                 <button
@@ -238,7 +230,6 @@
                         type="hidden"
                         id="hydrationId">
 
-
                     <!-- ADMIN USER SELECTION -->
 
                     <div
@@ -250,7 +241,6 @@
                             class="form-label">
 
                             User
-
                         </label>
 
                         <select
@@ -265,7 +255,6 @@
 
                     </div>
 
-
                     <!-- WATER AMOUNT -->
 
                     <div class="mb-3">
@@ -275,7 +264,6 @@
                             class="form-label">
 
                             Water Amount (ml)
-
                         </label>
 
                         <input
@@ -283,12 +271,12 @@
                             id="waterAmount"
                             class="form-control"
                             min="1"
+                            max="2147483647"
                             step="1"
                             placeholder="Enter amount in ml"
                             required>
 
                     </div>
-
 
                     <!-- DATE -->
 
@@ -299,13 +287,14 @@
                             class="form-label">
 
                             Date
-
                         </label>
 
                         <input
                             type="date"
                             id="waterDate"
                             class="form-control"
+                            min="1000-01-01"
+                            max="9999-12-31"
                             required>
 
                     </div>

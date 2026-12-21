@@ -1,0 +1,9 @@
+.git
+.github
+.vscode
+**/vendor
+**/logs/*.log
+backend/config/config.php
+backend/test_*.php
+docs
+*.md

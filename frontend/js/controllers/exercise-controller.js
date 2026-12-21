@@ -2,9 +2,7 @@ const ExerciseController = {
 
     exercises: [],
 
-    // =====================================
     // INITIALIZATION
-    // =====================================
 
     async init() {
 
@@ -38,9 +36,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // LOAD EXERCISES
-    // =====================================
 
     async load() {
 
@@ -69,9 +65,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // RENDER TABLE
-    // =====================================
 
     render(exercises) {
 
@@ -106,7 +100,6 @@ const ExerciseController = {
                 exercise.name,
                 exercise.muscle_group,
                 exercise.difficulty
-
             ].forEach(value => {
 
                 const cell = row.insertCell();
@@ -121,17 +114,23 @@ const ExerciseController = {
                 const editButton =
                     document.createElement("button");
 
+                editButton.type = "button";
+
                 editButton.className =
                     "btn btn-warning btn-sm me-2";
 
                 editButton.textContent = "Edit";
 
                 editButton.addEventListener("click", () => {
+
                     this.prepareEdit(exercise.exercise_id);
+
                 });
 
                 const deleteButton =
                     document.createElement("button");
+
+                deleteButton.type = "button";
 
                 deleteButton.className =
                     "btn btn-danger btn-sm";
@@ -139,7 +138,9 @@ const ExerciseController = {
                 deleteButton.textContent = "Delete";
 
                 deleteButton.addEventListener("click", () => {
+
                     this.remove(exercise.exercise_id);
+
                 });
 
                 actions.append(editButton, deleteButton);
@@ -148,9 +149,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // MUSCLE GROUP FILTER
-    // =====================================
 
     populateFilter() {
 
@@ -177,12 +176,15 @@ const ExerciseController = {
         groups.forEach(group => {
 
             select.add(new Option(group, group));
+
         });
 
         if (groups.includes(previousValue)) {
+
             select.value = previousValue;
         }
     },
+
 
     async filter() {
 
@@ -200,8 +202,10 @@ const ExerciseController = {
                 ? await ExerciseService.getByMuscleGroup(group)
                 : this.exercises;
 
-            if (!select.isConnected ||
-                select.value !== group) return;
+            if (
+                !select.isConnected ||
+                select.value !== group
+            ) return;
 
             this.render(exercises);
 
@@ -212,9 +216,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // PREPARE ADD MODAL
-    // =====================================
 
     prepareAdd() {
 
@@ -235,9 +237,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // PREPARE EDIT MODAL
-    // =====================================
 
     async prepareEdit(id) {
 
@@ -283,9 +283,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // CREATE OR UPDATE
-    // =====================================
 
     async save(event) {
 
@@ -302,6 +300,10 @@ const ExerciseController = {
         const message = document.getElementById(
             "exerciseFormMessage"
         );
+
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
 
         const id = document.getElementById(
             "exerciseId"
@@ -322,14 +324,62 @@ const ExerciseController = {
             ).value
         };
 
+        message.className = "";
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
 
+            // FRONTEND VALIDATION
+
             if (!data.name || !data.muscle_group) {
 
-                throw new Error("All fields are required.");
+                throw new Error(
+                    "All fields are required."
+                );
             }
+
+            if (Array.from(data.name).length > 100) {
+
+                throw new Error(
+                    "Exercise name cannot exceed 100 characters."
+                );
+            }
+
+            if (Array.from(data.muscle_group).length > 100) {
+
+                throw new Error(
+                    "Muscle group cannot exceed 100 characters."
+                );
+            }
+
+            const allowedDifficulties = [
+                "beginner",
+                "intermediate",
+                "advanced"
+            ];
+
+            if (!allowedDifficulties.includes(data.difficulty)) {
+
+                throw new Error(
+                    "Please select a valid difficulty."
+                );
+            }
+
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error("Invalid exercise ID.");
+            }
+
+            // UPDATE OR CREATE EXERCISE
 
             if (id) {
 
@@ -349,9 +399,11 @@ const ExerciseController = {
             modal.hide();
 
             this.showMessage(
+
                 id
                     ? "Exercise updated successfully."
                     : "Exercise created successfully.",
+
                 "success"
             );
 
@@ -369,9 +421,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // DELETE EXERCISE
-    // =====================================
 
     async remove(id) {
 
@@ -401,9 +451,7 @@ const ExerciseController = {
     },
 
 
-    // =====================================
     // DISPLAY MESSAGES
-    // =====================================
 
     showMessage(text, type) {
 
@@ -414,7 +462,6 @@ const ExerciseController = {
         if (!message) return;
 
         message.className = `alert alert-${type}`;
-
         message.textContent = text;
     }
 };

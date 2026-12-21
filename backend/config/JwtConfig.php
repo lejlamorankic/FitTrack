@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/AppConfig.php';
+
 class JwtConfig
 {
     public const ALGORITHM = 'HS256';
@@ -7,23 +9,9 @@ class JwtConfig
 
     public static function secret(): string
     {
-        $file = __DIR__ . '/config.php';
+        $secret = AppConfig::get('jwt_secret');
 
-        if (!is_file($file)) {
-            throw new RuntimeException(
-                'Configuration file not found',
-                500
-            );
-        }
-
-        $config = require $file;
-
-        $secret = $config['jwt_secret'] ?? null;
-
-        if (
-            !is_string($secret) ||
-            strlen($secret) < 32
-        ) {
+        if (strlen($secret) < 32) {
             throw new RuntimeException(
                 'JWT secret is not configured',
                 500

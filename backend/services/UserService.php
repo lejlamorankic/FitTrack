@@ -34,7 +34,7 @@ class UserService
 
     public function add($data)
     {
-        $this->validate_user($data);
+        $data = $this->validate_user($data);
 
         if ($this->userDao->get_by_email($data['email'])) {
             throw new InvalidArgumentException(
@@ -43,8 +43,8 @@ class UserService
         }
 
         $user = [
-            'name' => trim($data['name']),
-            'email' => trim($data['email']),
+            'name' => $data['name'],
+            'email' => $data['email'],
             'password' => password_hash(
                 $data['password'],
                 PASSWORD_DEFAULT
@@ -78,24 +78,12 @@ class UserService
             );
         }
 
-        if (isset($update['name'])) {
-            if (!is_string($update['name']) ||
-                trim($update['name']) === '') {
-                throw new InvalidArgumentException(
-                    "Name is required", 400
-                );
-            }
-
-            $update['name'] = trim($update['name']);
+        if (array_key_exists('name', $update)) {
+            $update['name'] = $this->validate_name($update['name']);
         }
 
-        if (isset($update['email'])) {
-            if (!is_string($update['email']) ||
-                !filter_var($update['email'], FILTER_VALIDATE_EMAIL)) {
-                throw new InvalidArgumentException(
-                    "Invalid email address", 400
-                );
-            }
+        if (array_key_exists('email', $update)) {
+            $update['email'] = $this->validate_email($update['email']);
 
             $existing = $this->userDao->get_by_email(
                 $update['email']
@@ -126,18 +114,66 @@ class UserService
     private function validate_user($data)
     {
         if (!is_array($data) ||
-            !isset($data['name'], $data['email'], $data['password']) ||
-            !is_string($data['name']) ||
-            trim($data['name']) === '' ||
-            !is_string($data['email']) ||
-            !filter_var($data['email'], FILTER_VALIDATE_EMAIL) ||
-            !is_string($data['password']) ||
-            strlen($data['password']) < 8) {
+            !isset($data['name'], $data['email'], $data['password'])) {
             throw new InvalidArgumentException(
-                "Valid name, email and password (min 8 characters) required",
+                "Name, email and password are required",
                 400
             );
         }
+
+        $data['name'] = $this->validate_name($data['name']);
+        $data['email'] = $this->validate_email($data['email']);
+
+        if (!is_string($data['password']) ||
+            mb_strlen($data['password'], 'UTF-8') < 8 ||
+            strlen($data['password']) > 72 ||
+            strpos($data['password'], "\0") !== false) {
+            throw new InvalidArgumentException(
+                "Password must contain at least 8 characters and at most 72 bytes",
+                400
+            );
+        }
+
+        return $data;
+    }
+
+    private function validate_name($name): string
+    {
+        if (!is_string($name) || trim($name) === '') {
+            throw new InvalidArgumentException(
+                "Name is required", 400
+            );
+        }
+
+        $name = trim($name);
+
+        if (mb_strlen($name, 'UTF-8') > 100) {
+            throw new InvalidArgumentException(
+                "Name cannot exceed 100 characters", 400
+            );
+        }
+
+        return $name;
+    }
+
+    private function validate_email($email): string
+    {
+        if (!is_string($email)) {
+            throw new InvalidArgumentException(
+                "Invalid email address", 400
+            );
+        }
+
+        $email = trim($email);
+
+        if (mb_strlen($email, 'UTF-8') > 100 ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException(
+                "Email must be valid and cannot exceed 100 characters", 400
+            );
+        }
+
+        return $email;
     }
 
     private function validate_id($id): int

@@ -187,6 +187,7 @@ class WorkoutPaths
                 required: [
                     'name',
                     'duration',
+                    'calories',
                     'date'
                 ],
                 properties: [

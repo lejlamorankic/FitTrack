@@ -16,16 +16,13 @@
     your fitness journey.
 </div>
 
-
 <!-- RANDOM QUOTE - EXTERNAL API -->
 
 <div class="card mb-4">
 
     <div class="card-header">
-
         <i class="fas fa-quote-left me-1"></i>
         Random Motivational Quote
-
     </div>
 
     <div class="card-body text-center py-5">
@@ -75,7 +72,6 @@
 
 </div>
 
-
 <!-- STATISTICS -->
 
 <div class="row mb-3">
@@ -83,15 +79,12 @@
     <div class="col-md-6">
 
         <div class="card bg-primary text-white mb-3">
-
             <div class="card-body">
 
                 <h6>Saved Quotes</h6>
-
                 <h2 id="totalQuotes">0</h2>
 
             </div>
-
         </div>
 
     </div>
@@ -99,21 +92,17 @@
     <div class="col-md-6">
 
         <div class="card bg-success text-white mb-3">
-
             <div class="card-body">
 
                 <h6>Quotes Saved Today</h6>
-
                 <h2 id="todayQuotes">0</h2>
 
             </div>
-
         </div>
 
     </div>
 
 </div>
-
 
 <!-- SAVED MOTIVATIONAL QUOTES -->
 
@@ -124,9 +113,7 @@
         <i class="fas fa-bookmark me-1"></i>
 
         <span id="motivationTableTitle">
-
             My Saved Quotes
-
         </span>
 
     </div>
@@ -160,7 +147,6 @@
                             class="d-none">
 
                             User ID
-
                         </th>
 
                         <th>Quote</th>
@@ -193,7 +179,6 @@
 
 </div>
 
-
 <!-- ADD / EDIT MOTIVATION MODAL -->
 
 <div
@@ -214,7 +199,6 @@
                     id="motivationModalTitle">
 
                     Add Motivational Quote
-
                 </h5>
 
                 <button
@@ -222,7 +206,6 @@
                     class="btn-close"
                     data-bs-dismiss="modal"
                     aria-label="Close">
-
                 </button>
 
             </div>
@@ -237,7 +220,6 @@
                         type="hidden"
                         id="motivationId">
 
-
                     <!-- ADMIN USER SELECTION -->
 
                     <div
@@ -249,7 +231,6 @@
                             class="form-label">
 
                             User
-
                         </label>
 
                         <select
@@ -264,7 +245,6 @@
 
                     </div>
 
-
                     <!-- QUOTE -->
 
                     <div class="mb-3">
@@ -274,7 +254,6 @@
                             class="form-label">
 
                             Motivational Quote
-
                         </label>
 
                         <textarea
@@ -293,7 +272,6 @@
 
                     </div>
 
-
                     <!-- DATE -->
 
                     <div class="mb-3">
@@ -303,13 +281,14 @@
                             class="form-label">
 
                             Date
-
                         </label>
 
                         <input
                             type="date"
                             id="motivationDate"
                             class="form-control"
+                            min="1000-01-01"
+                            max="9999-12-31"
                             required>
 
                     </div>
@@ -326,7 +305,6 @@
                     data-bs-dismiss="modal">
 
                     Cancel
-
                 </button>
 
                 <button
@@ -336,7 +314,6 @@
                     class="btn btn-primary">
 
                     Save Quote
-
                 </button>
 
             </div>

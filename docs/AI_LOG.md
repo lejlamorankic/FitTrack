@@ -6,10 +6,10 @@
 **Course:** Web Programming  
 **University:** International Burch University  
 **Student:** Lejla Morankic  
-**Milestones Covered:** Milestones 1–4  
-**Current Milestone:** Milestone 4  
-**AI Tool:** ChatGPT  
-**Last Updated:** December 13, 2026
+**Milestones Covered:** Milestones 1–5  
+**Current Milestone:** Milestone 5  
+**AI Tools:** ChatGPT (Milestones 1–5), Claude (Milestone 5)  
+**Last Updated:** December 21, 2026
 
 ---
 
@@ -17,6 +17,8 @@
 
 ChatGPT was used as a development assistant throughout
 the development of the FitTrack application.
+
+Claude was additionally used in Milestone 5.
 
 AI assistance supported:
 
@@ -1192,7 +1194,119 @@ on the implemented application functionality.
 
 ---
 
-## 6. Testing and Verification Summary
+## 6. Milestone 5 – Frontend MVC, Validations and Deployment
+
+### AI Tools Used
+
+ChatGPT was used for extending the frontend
+and backend validation.
+
+Claude was used for the final frontend MVC organization,
+validation testing, deployment configuration,
+and documentation.
+
+### AI-Assisted Implementation
+
+#### Validations
+
+- Maximum lengths, numeric ranges, and date limits
+  were added to forms, controllers, and backend services.
+- References to records that do not exist return HTTP 400.
+
+#### Frontend MVC
+
+- Login, registration, and logout code was moved
+  from spa.js to auth-controller.js.
+- Profile code was moved to profile-controller.js.
+- Shared validation functions were moved to validators.js.
+- HTML templates are loaded through view-service.js.
+
+#### Deployment
+
+- AppConfig.php reads config.php locally
+  and environment variables on the server.
+- A Dockerfile, Apache configuration, and start script
+  were created for Railway.
+- init-db.php imports the database on the first start.
+- Swagger uses the address of the current server.
+
+### Important AI Prompts
+
+1. "Add and review validation in all forms and services."
+
+2. "Review the project and complete Milestone 5."
+
+3. "Do not change Git or the project directly.
+   Work together with me."
+
+4. "Correct spa.js and return the file."
+
+5. "Continue step by step, one file at a time."
+
+### AI Mistakes and Corrections
+
+#### Issue 1 – Configuration Filename Conflict
+
+**AI Suggestion:** Claude created a new class
+in a file named Config.php.
+
+**Problem:** Windows does not distinguish Config.php
+from config.php. The new file would have replaced
+the private file with the database password and JWT secret.
+
+**Detection:** A Git ignore check showed that the new file
+matched the rule for config.php. It was found
+before the file was added to the project.
+
+**Correction:** The class and the file were renamed
+to AppConfig. The rule was added to AGENTS.md.
+
+**Result:** The private configuration is preserved
+and both files can exist in the same folder.
+
+#### Issue 2 – Apache Redirect Loop
+
+**AI Suggestion:** The first Apache configuration sent
+every backend request to index.php with one rewrite rule.
+
+**Problem:** The rule was also applied to index.php itself,
+so every API request returned HTTP 500.
+
+**Detection:** The configuration was tested on Apache
+before deployment, and all /api addresses failed.
+
+**Correction:** A rule that excludes index.php was added
+before the general rule.
+
+**Result:** API requests work, while logs and configuration
+files still cannot be downloaded.
+
+#### Issue 3 – Inconsistent Workout Validation
+
+**Problem:** After the AI-assisted validation changes,
+calories were required in the workout form,
+but the backend accepted a workout without them.
+
+**Detection:** Requests with one missing field at a time
+were sent directly to the API. The request without
+calories returned HTTP 201 instead of 400.
+
+**Correction:** Calories were added to the required fields
+in WorkoutService.php and in the Swagger documentation.
+
+**Result:** The form and the backend use the same rule.
+
+### Milestone 5 Status
+
+- Frontend MVC completed.
+- Client-side and server-side validation completed.
+- Deployment configuration completed.
+- Application deployed on Railway.
+- Documentation updated.
+
+---
+
+## 7. Testing and Verification Summary
 
 | Area | Verification Status |
 |---|---|
@@ -1232,7 +1346,10 @@ on the implemented application functionality.
 | Administrator user update | Final verification required |
 | Full cross-user ownership regression | Final verification required |
 | JWT expiration behavior | Additional verification required |
-| Production deployment | Planned for Milestone 5 |
+| Frontend and backend validation | Tested |
+| Configuration through environment variables | Tested |
+| Import into an empty database | Tested |
+| Production deployment | Deployed on Railway |
 
 Testing was primarily performed manually using
 Swagger UI, the local development environment,
@@ -1243,7 +1360,7 @@ regression test suite.
 
 ---
 
-## 7. Current Project Status
+## 8. Current Project Status
 
 ### Milestone 1
 
@@ -1298,36 +1415,20 @@ regression test suite.
 - AGENTS.md updated.
 - AI_LOG.md updated.
 
-### Remaining Milestone 4 Verification
+### Milestone 5
 
-- Complete final frontend regression testing.
-- Verify remaining administrator CRUD operations.
-- Verify protected routes and record ownership restrictions.
-- Verify the latest Swagger documentation.
-- Perform final PHP syntax verification.
-- Inspect Git tracking and staged files.
-- Commit and push corrections to the milestone4 branch.
-
-A Milestone 4 pull request has already been opened.
-
-The latest local corrections must be committed and pushed
-to update the existing pull request.
-
-### Planned Milestone 5 Activities
-
-- Final frontend MVC verification.
-- Additional frontend and backend validation.
-- Additional integration and security testing.
-- Review remaining interface limitations.
-- Production database configuration.
-- Production environment configuration.
-- Application deployment.
-- Public application URL.
-- Final README and project documentation.
+- Authentication and profile controllers implemented.
+- Shared validators implemented.
+- Frontend and backend validation extended.
+- Environment-based configuration implemented.
+- Docker and Apache configuration implemented.
+- Automatic database import implemented.
+- Application deployed on Railway.
+- README.md, AGENTS.md, and AI_LOG.md updated.
 
 ---
 
-## 8. Student Responsibilities
+## 9. Student Responsibilities
 
 The student is responsible for:
 
@@ -1350,10 +1451,11 @@ for the submitted implementation.
 
 ---
 
-## 9. Conclusion
+## 10. Conclusion
 
 ChatGPT supported the development of FitTrack
-throughout Milestones 1–4.
+throughout Milestones 1–5, and Claude supported
+Milestone 5.
 
 AI assistance contributed to project architecture,
 frontend development, database implementation,
@@ -1372,5 +1474,5 @@ Milestone 4 includes authentication, authorization,
 middleware, logging, and full frontend integration
 with the REST backend.
 
-Final verification and Git submission activities
-must be completed before the milestone deadline.
+Milestone 5 includes the final frontend MVC structure,
+extended validation, and the deployed application.

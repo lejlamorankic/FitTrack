@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../../vendor/autoload.php';
 
+use OpenApi\Annotations\Server;
 use OpenApi\Generator;
 
 $files = [
@@ -27,6 +28,23 @@ foreach ($files as $file) {
 
 // Generate OpenAPI documentation
 $openapi = (new Generator())->generate($files);
+
+// Point Swagger to the server that is serving this page
+$scheme = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? 'http';
+$scheme = $scheme === 'https' ? 'https' : 'http';
+
+$base = str_replace(
+    '/public/v1/docs/swagger.php',
+    '',
+    parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
+);
+
+$openapi->servers = [
+    new Server([
+        'url' => $scheme . '://' . $_SERVER['HTTP_HOST'] . $base,
+        'description' => 'Current server'
+    ])
+];
 
 // Return JSON
 header('Content-Type: application/json; charset=utf-8');

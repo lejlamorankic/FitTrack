@@ -3,8 +3,15 @@
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 // Swagger UI
-if ($path === '/public/v1/docs' ||
-    $path === '/public/v1/docs/') {
+if ($path === '/public/v1/docs') {
+
+    // The trailing slash is needed for the relative swagger.php URL
+    header('Location: /public/v1/docs/');
+
+    return true;
+}
+
+if ($path === '/public/v1/docs/') {
 
     header('Content-Type: text/html; charset=utf-8');
 

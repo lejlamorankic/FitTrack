@@ -165,6 +165,7 @@ const ProgressController = {
             values.forEach(value => {
 
                 const cell = row.insertCell();
+
                 cell.textContent = value;
             });
 
@@ -173,17 +174,23 @@ const ProgressController = {
             const editButton =
                 document.createElement("button");
 
+            editButton.type = "button";
+
             editButton.className =
                 "btn btn-warning btn-sm me-2";
 
             editButton.textContent = "Edit";
 
             editButton.addEventListener("click", () => {
+
                 this.prepareEdit(record.progress_id);
+
             });
 
             const deleteButton =
                 document.createElement("button");
+
+            deleteButton.type = "button";
 
             deleteButton.className =
                 "btn btn-danger btn-sm";
@@ -191,7 +198,9 @@ const ProgressController = {
             deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", () => {
+
                 this.remove(record.progress_id);
+
             });
 
             actions.append(editButton, deleteButton);
@@ -325,7 +334,6 @@ const ProgressController = {
         const start = this.formatDate(monday);
         const end = this.formatDate(sunday);
 
-
         // WEEKLY WORKOUTS
 
         const weeklyWorkouts = this.workouts.filter(
@@ -343,7 +351,6 @@ const ProgressController = {
             weeklyWorkouts,
             this.weeklyGoal
         );
-
 
         // DAILY HYDRATION
 
@@ -435,6 +442,7 @@ const ProgressController = {
         );
 
         message.className = "";
+
         message.replaceChildren();
     },
 
@@ -477,6 +485,7 @@ const ProgressController = {
             );
 
             userSelect.value = record.user_id;
+
             userSelect.disabled = true;
 
             document.getElementById("progressModalTitle")
@@ -509,6 +518,10 @@ const ProgressController = {
             "progressFormMessage"
         );
 
+        if (!button || button.disabled) return;
+
+        if (!form.reportValidity()) return;
+
         const id = document.getElementById(
             "progressId"
         ).value;
@@ -530,16 +543,44 @@ const ProgressController = {
             ).value
         };
 
+        message.className = "";
+        message.textContent = "";
+
         button.disabled = true;
 
         try {
 
-            if (!Number.isFinite(data.weight_kg) ||
-                data.weight_kg <= 0 ||
-                data.weight_kg > 500) {
+            // FRONTEND VALIDATION
+
+            if (
+                !Number.isFinite(data.weight_kg) ||
+                data.weight_kg < 0.01 ||
+                data.weight_kg > 500
+            ) {
 
                 throw new Error(
-                    "Weight must be greater than 0 and at most 500 kg."
+                    "Weight must be between 0.01 and 500 kg."
+                );
+            }
+
+            const roundedWeight =
+                Math.round(data.weight_kg * 100) / 100;
+
+            if (
+                Math.abs(
+                    data.weight_kg - roundedWeight
+                ) > 0.000000001
+            ) {
+
+                throw new Error(
+                    "Weight can contain at most two decimal places."
+                );
+            }
+
+            if (Array.from(data.notes).length > 1000) {
+
+                throw new Error(
+                    "Notes cannot exceed 1000 characters."
                 );
             }
 
@@ -549,6 +590,22 @@ const ProgressController = {
                     "Date is required."
                 );
             }
+
+            if (
+                id &&
+                (
+                    !Number.isInteger(Number(id)) ||
+                    Number(id) < 1 ||
+                    Number(id) > 2147483647
+                )
+            ) {
+
+                throw new Error(
+                    "Invalid progress record ID."
+                );
+            }
+
+            // UPDATE RECORD
 
             if (id) {
 
@@ -562,12 +619,15 @@ const ProgressController = {
                     String(original.recorded_at).slice(0, 10) ===
                     data.recorded_at
                 ) {
+
                     data.recorded_at = original.recorded_at;
                 }
 
                 await ProgressService.update(id, data);
 
             } else {
+
+                // CREATE RECORD
 
                 if (AuthService.isAdmin()) {
 
@@ -577,11 +637,14 @@ const ProgressController = {
                         ).value
                     );
 
-                    if (!Number.isInteger(data.user_id) ||
-                        data.user_id <= 0) {
+                    if (
+                        !Number.isInteger(data.user_id) ||
+                        data.user_id < 1 ||
+                        data.user_id > 2147483647
+                    ) {
 
                         throw new Error(
-                            "Please select a user."
+                            "Please select a valid user."
                         );
                     }
                 }
@@ -596,9 +659,11 @@ const ProgressController = {
             ).hide();
 
             this.showMessage(
+
                 id
                     ? "Progress updated successfully."
                     : "Progress added successfully.",
+
                 "success"
             );
 
@@ -607,6 +672,7 @@ const ProgressController = {
         } catch (error) {
 
             message.className = "alert alert-danger";
+
             message.textContent = error.message;
 
         } finally {
@@ -623,7 +689,6 @@ const ProgressController = {
         if (!confirm(
             "Are you sure you want to delete this progress entry?"
         )) {
-
             return;
         }
 
@@ -656,6 +721,7 @@ const ProgressController = {
         if (!message) return;
 
         message.className = `alert alert-${type}`;
+
         message.textContent = text;
     }
 };

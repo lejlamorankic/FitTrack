@@ -34,5 +34,10 @@ class Logger
             $line,
             FILE_APPEND | LOCK_EX
         );
+
+        // On the server, also show the entry in the platform's log
+        if (getenv('APP_ENV') === 'production') {
+            error_log(trim($line));
+        }
     }
 }
